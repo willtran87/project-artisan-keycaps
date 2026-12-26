@@ -4,9 +4,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 
-test('the front page opens the game', () => {
-  assert.match(read('index.html'), /location\.replace\('play\.html'/);
-  assert.match(read('play.html'), /src="src\/play\.js"/);
+test('the game is the front page, and links to where it used to be still work', () => {
+  assert.match(read('index.html'), /src="src\/play\.js"/);
+  const old = read('play.html');
+  assert.match(old, /game = '\.\/' \+ location\.search/);
+  assert.match(old, /location\.replace\(game \+ location\.hash\)/);
+  assert.match(old, /cache: 'reload'/, 'a front page from before leads back here, for ever');
 });
 
 test('every page that a page or the credits link to is there', () => {
@@ -18,7 +21,7 @@ test('every page that a page or the credits link to is there', () => {
 });
 
 test('nothing of the game shows before it is ready', () => {
-  const page = read('play.html'), script = read('src/play.js'), body = page.slice(page.indexOf('<body'));
+  const page = read('index.html'), script = read('src/play.js'), body = page.slice(page.indexOf('<body'));
   // The dark comes first and lies over everything, and the code takes it away once the first screen is there.
   assert.ok(body.indexOf('id="boot"') > 0 && body.indexOf('id="boot"') < body.indexOf('id="mat"') && /class="dusk boot"/.test(body));
   assert.match(read('styles/opening.css'), /\.dusk \{ position: fixed; inset: 0; z-index: \d+; background: #0b0618;/);

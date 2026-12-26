@@ -72,7 +72,7 @@ Every push to `main` packs the game and publishes it, see [pages.yml](.github/wo
 
 ### Where things are
 
-The pages are in the top folder: `play.html` is the game, `tray.html` shows every cap, `sets.html` every keycap set, and `turn.html` one cap from all sides.
+The pages are in the top folder: `index.html` is the game (`play.html`, where it used to be, leads there), `tray.html` shows every cap, `sets.html` every keycap set, and `turn.html` one cap from all sides.
 
 | Folder | |
 |---|---|

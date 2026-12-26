@@ -4,57 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6b173b">
-  <meta name="color-scheme" content="dark">
   <title>Resin Lyfe</title>
   <link rel="icon" href="assets/favicon.ico?v=3" sizes="16x16 32x32 48x48">
-  <link rel="preload" href="assets/legend.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles/style.css">
-  <link rel="stylesheet" href="styles/hand.css">
-  <link rel="stylesheet" href="styles/play.css">
-  <link rel="stylesheet" href="styles/setshop.css">
-  <link rel="stylesheet" href="styles/trade.css">
-  <link rel="stylesheet" href="styles/menus.css">
-  <link rel="stylesheet" href="styles/opening.css">
-  <link rel="stylesheet" href="styles/film.css">
-  <link rel="stylesheet" href="styles/hall.css">
-  <link rel="stylesheet" href="styles/pickup.css">
-  <link rel="stylesheet" href="styles/collection.css">
-  <style>html { background: #0b0618; }</style>
+  <!-- The game used to be here, and old links still are. It is the front page now.
+       A browser may have kept the old front page, which leads back here, so it gets a new one first. -->
   <script>
-    // Animation may be turned off in the options. src/motion.js does the same, but later.
-    try { document.documentElement.toggleAttribute('data-still', localStorage.getItem('grail-season-motion') === 'off'); } catch { /* no storage: leave it on */ }
-    // If the game can't start, say so. Otherwise the keys below would go on for ever.
-    addEventListener('error', ({ target }) => { if (target === window || target.localName === 'script') document.getElementById('boot')?.classList.add('broke'); }, true);
+    const game = './' + location.search, go = () => location.replace(game + location.hash);
+    fetch(game, { cache: 'reload' }).then(go, go);
   </script>
+  <style>html { background: #0b0618; color: #fff1e6; font: 1.1rem/1.5 sans-serif; text-align: center; } a { color: inherit; }</style>
 </head>
-<body class="play">
-  <!-- In front of everything until the game is ready. src/play.js takes it away. -->
-  <div class="dusk boot" id="boot" role="status">
-    <span class="hush">Loading</span>
-    <div class="typing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p>Something didn't load. Reload the page to try again.</p>
-    <noscript><style>.typing { display: none; }</style>Resin Lyfe needs JavaScript. Turn it on, then reload the page.</noscript>
-  </div>
-  <canvas class="live" id="mat" aria-hidden="true"></canvas>
-  <!-- A stage of a fixed size, scaled to fit the window. See src/frame.js. -->
-  <main class="frame" id="frame" tabindex="-1">
-    <header class="hud" id="hud"></header>
-    <section class="room" id="room" aria-label="Your desk">
-      <canvas id="diorama" width="300" height="282" role="img" aria-label="You at your desk, with the page open on your monitor"></canvas>
-      <button class="key" id="look" data-key="wardrobe" type="button"><span>Change your look</span></button>
-      <button class="key" id="collect" data-key="collection" type="button"><span>Collection<b></b></span></button>
-    </section>
-    <section class="browser" id="page" aria-label="On your monitor"></section>
-    <section class="dock" id="dock" aria-label="What comes next"></section>
-    <aside class="side" id="side" aria-label="Your keyboard"></aside>
-    <div class="scene" id="scene"></div>
-    <nav class="panels" id="panels" aria-label="What to show"></nav>
-    <p class="say" id="say" role="status"></p>
-    <footer>
-      Sculpts and names belong to their makers, who did not make or endorse this game. Prices, odds and posts are estimated or invented. See Credits.
-    </footer>
-    <section class="menu" id="menu" hidden></section>
-  </main>
-  <script type="module" src="src/play.js"></script>
+<body>
+  <noscript><p>Resin Lyfe needs JavaScript. Turn it on, then <a href="./">open the game</a>.</p></noscript>
 </body>
 </html>

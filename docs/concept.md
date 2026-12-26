@@ -823,7 +823,7 @@ A menu is a small keyboard, with a key for each thing you can do and a display t
 - **Options** are the volume, the music and its genre, animation and full screen. Turning animation off does the same as asking the computer for less motion. **Reset all progress** is there too. It asks first, then deletes the season and the collection. Your look and the options stay.
 - Replaying a season gives the same makers and the same first week. Later weeks depend on what you do.
 - **New game** begins from nothing, and so does Start over. You don't need either to go on, so both ask first.
-- Saves still use the game's first name (`grail-season`), so older seasons load. `play.html?play` skips the title screen and the opening story, for testing.
+- Saves still use the game's first name (`grail-season`), so older seasons load. `index.html?play` skips the title screen and the opening story, for testing.
 
 Pressing a key twice quickly only counts twice if it is still the same key. Otherwise a double-click on "Go to the market" would land on "Go to the meetup", which takes its place. Holding Enter down counts as one press.
 
@@ -868,7 +868,7 @@ Every time the game is opened, an 86-second film plays before the title: caps ar
 - About forty caps are in it, listed under `CAPS` in `tools/film.mjs`, and only two come back. The one everybody wants is also the first one you lose, and the one you win goes from the parcel to your board to the meetup. A test checks this.
 - `src/story/film-score.js` is the score, played by the band in `src/sound/band.js`. The drums are the game's own keyboard. It is recorded a few bars ahead while the film plays, so there are no sound files.
 - `npm run film` bakes the six sets and the caps into `assets/film.bin`, from the same sculpts, key shapes and legends as the game. Bake again after changing a sculpt that is in the film. The room, the player and the cat come from `assets/room.bin`, `assets/you.bin` and `assets/life.bin`. The crowd is `assets/filmfolk.bin`, from `ONLY=filmfolk npm run hall`: the people of `assets/crowd.bin`, but standing and down to their shoes, because in the film no keyboard hides their legs. Bake again after changing the OEM key shapes in `src/gear/keysets/keysets.js` too.
-- Nothing remembers that the film was seen, so it is there on every load. Scripts that need the title screen press Esc first, and `play.html?play` goes past both.
+- Nothing remembers that the film was seen, so it is there on every load. Scripts that need the title screen press Esc first, and `index.html?play` goes past both.
 
 **What they say about your board.** When you show it, the people from the hall come over, and strangers with them, and they talk about what is on it.
 
@@ -988,9 +988,9 @@ After the first convention there is a second story, in eight scenes, told by `sr
 - `src/story/lastnight.js` works out who is there, from the season's seed and the people you know (`S.met`: when, where and how often you met). If you know fewer than five, the rest are regulars from the forum. A save from before the game kept that has their names, but not the places.
 - The lights go down slowly before it and come up slowly after it (`slowly()` in `src/play.js`), and one scene fades into the next. With animation turned off there is only a cut.
 - It is told a little more slowly than the opening.
-- The page itself also begins in that dark, with five keys that somebody is typing on (`#boot` in `play.html`), until `src/play.js` has drawn the first screen. Nothing else may show before that: without the code there are no colours and no keycaps, so any words on the page would lie about on white. If the code doesn't come, it says so.
+- The page itself also begins in that dark, with five keys that somebody is typing on (`#boot` in `index.html`), until `src/play.js` has drawn the first screen. Nothing else may show before that: without the code there are no colours and no keycaps, so any words on the page would lie about on white. If the code doesn't come, it says so.
 - `src/story/story.js` tells both stories: the scenes, the keys, the words that come one at a time, and the crowd and the halls behind them. A new story is a list of scenes for it.
-- `play.html?closing` plays it by itself, and `play.html?opening` the other one, with a made-up game (`src/story/preview.js`). Nothing about it is saved, and your own game isn't touched. Add `&seed=5` for other people, places and keycaps.
+- `index.html?closing` plays it by itself, and `index.html?opening` the other one, with a made-up game (`src/story/preview.js`). Nothing about it is saved, and your own game isn't touched. Add `&seed=5` for other people, places and keycaps.
 
 ---
 
@@ -1037,7 +1037,7 @@ Checked on Steam, 2026-12-24.
 Each step answers one question. Stop and rethink if the answer is no.
 
 1. **Cap generator gallery.** Built, at `tray.html`. *Do you want to own these?*
-2. **Raffle loop.** Built, at `play.html`, which the front page opens. *Does over-entering feel tempting and dangerous?* The numbers say yes (below). Whether it feels that way needs people to play it.
+2. **Raffle loop.** Built, at `index.html`, the front page. *Does over-entering feel tempting and dangerous?* The numbers say yes (below). Whether it feels that way needs people to play it.
 3. **One flex-off** against one rival. *Is there a real choice at every reveal?*
 4. **Join them into seasons that go on.** Built, without the rivals. *Do you want to come back next season?*
 

@@ -92,7 +92,7 @@ test('the story ends on a Saturday, 8 pm, as it began, and that is where the nex
   assert.ok(last.includes('2:11 am'));
 });
 
-test('play.html?closing tells it by itself, with a game of its own', () => {
+test('index.html?closing tells it by itself, with a game of its own', () => {
   assert.deepEqual(['', '?play', '?closing', '?closing&seed=5', '?opening'].map(askedFor), [null, null, 'closing', 'closing', 'opening']);
   for (const seed of [1, 5, 77]) {
     const S = endOf(seed);

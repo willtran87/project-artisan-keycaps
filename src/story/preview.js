@@ -1,4 +1,4 @@
-// Both stories by themselves: play.html?opening and play.html?closing. They are told with a game
+// Both stories by themselves: index.html?opening and index.html?closing. They are told with a game
 // made up for it, so that you don't have to play eight weeks to see the end. Nothing about it is
 // saved, and your own game isn't touched. Add &seed=5 for other people, places and keycaps.
 

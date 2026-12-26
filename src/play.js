@@ -67,14 +67,14 @@ const wide = () => frame.shape === 'wide';              // which of the two stag
 // --- state ----------------------------------------------------------------------
 
 let kept = null;                        // the save as this tab last read or wrote it
-const preview = askedFor(location.search);        // play.html?closing plays that story by itself, with a made-up game that isn't saved
+const preview = askedFor(location.search);        // index.html?closing plays that story by itself, with a made-up game that isn't saved
 const saved = preview ? null : load();
 let S = preview === 'closing' ? endOf(wantedSeed()) : saved ?? G.newSeason(wantedSeed());
 let begun = !!saved;                    // is there a season to go back to?
 
 // What the screen is showing. None of this is part of the season, so none of it is saved.
 const ui = {
-  cover: !preview && (!saved || !new URLSearchParams(location.search).has('play')),   // the title screen. play.html?play goes straight to the season
+  cover: !preview && (!saved || !new URLSearchParams(location.search).has('play')),   // the title screen. index.html?play goes straight to the season
   stamp: null,                        // id of the drop to stamp "Entered" on
   held: null,                         // uid of the cap picked up from the board or shelf
   pick: null,                         // id of the drop, letter or thread on the monitor
@@ -1507,7 +1507,7 @@ draw();
 // A story comes out of the dark, and so does the title screen after one that was played by itself.
 const dawn = location.hash === DAWN;
 if (dawn) history.replaceState(null, '', location.pathname);
-// Otherwise it only takes as long as it needs to be pleasant. Until now play.html has shown the dark and a few keys.
+// Otherwise it only takes as long as it needs to be pleasant. Until now index.html has shown the dark and a few keys.
 veil = $('boot');
 if (calm()) { veil.remove(); veil = null; } else lightsUp(dawn || preview || closing.on() ? UP : READY);
 if (ui.cover && due()) showFilm(true);
