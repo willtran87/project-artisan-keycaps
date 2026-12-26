@@ -1,0 +1,20 @@
+{
+  "name": "resin-lyfe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "test": "node --test",
+    "playtest": "node tools/playtest.mjs",
+    "sheet": "node tools/sheet.mjs",
+    "font": "node tools/font.mjs",
+    "room": "node tools/room.mjs",
+    "life": "node tools/life.mjs",
+    "hall": "node tools/hall.mjs",
+    "film": "node tools/film.mjs",
+    "icon": "node tools/icon.mjs",
+    "mats": "node tools/mats.mjs",
+    "views": "node tools/views.mjs"
+  }
+}

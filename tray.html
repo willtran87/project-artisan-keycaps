@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b173b">
+  <title>Resin Lyfe: cap tray</title>
+  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tray.css">
+  <link rel="stylesheet" href="hand.css">
+</head>
+<body class="tray-page">
+  <aside class="desk">
+    <div class="mat"><canvas id="stage" width="96" height="96" role="img" aria-label="Selected keycap"></canvas></div>
+    <div id="cap-stem"></div>
+    <div class="about" aria-live="polite">
+      <div class="plate-name" id="cap-name"></div>
+      <p id="cap-origin"></p>
+      <p id="cap-finish"></p>
+      <p id="cap-worth"></p>
+      <p id="cap-truth"></p>
+      <p id="cap-source"></p>
+    </div>
+    <div class="keys">
+      <button class="key" id="turn-left" aria-label="Turn left"><span>&#9664;</span></button>
+      <button class="key" id="turn-right" aria-label="Turn right"><span>&#9654;</span></button>
+      <button class="key" id="lights" aria-pressed="false"><span>Lights off</span></button>
+      <button class="key accent" id="roll"><span>Roll colorway</span></button>
+    </div>
+  </aside>
+  <main class="tray" id="tray">
+    <form class="find" id="find" role="search">
+      <label>Search <input type="search" id="search" placeholder="Bongo Cat, Artkey, Blood Moon" autocomplete="off" spellcheck="false"></label>
+      <label>Maker <select id="maker"><option value="">All makers</option></select></label>
+      <label class="tick"><input type="checkbox" id="real"> Only sculpts modelled from photos</label>
+      <button type="button" class="more" id="clear" hidden>Clear search</button>
+      <p id="found" role="status"></p>
+    </form>
+    <div id="rows"></div>
+    <div class="keys"><button class="key" id="more-rows" hidden><span></span></button></div>
+  </main>
+  <footer>
+    Sculpts and names belong to their makers. These are pixel art interpretations, not made or endorsed by them.
+    Names and run sizes come from Keycap Archivist, or from the page that a cap links to. Prices are the game's own estimates.
+    Colorways marked as rolled are generated and were never released.
+    <a href="play.html">Play a season</a>
+    <a href="sets.html">Browse the keycap sets</a>
+  </footer>
+  <script type="module" src="src/gallery.js"></script>
+</body>
+</html>

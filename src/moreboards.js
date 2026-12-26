@@ -1,0 +1,55 @@
+// The rest of the real keyboards. They are in numbered files, about ten to each, written the same way
+// as the ones in realboards.js.
+
+import { BOARDS as B21 } from './realboards21.js';
+import { BOARDS as B22 } from './realboards22.js';
+import { BOARDS as B23 } from './realboards23.js';
+import { BOARDS as B24 } from './realboards24.js';
+import { BOARDS as B25 } from './realboards25.js';
+import { BOARDS as B26 } from './realboards26.js';
+import { BOARDS as B27 } from './realboards27.js';
+import { BOARDS as B28 } from './realboards28.js';
+import { BOARDS as B29 } from './realboards29.js';
+import { BOARDS as B30 } from './realboards30.js';
+import { BOARDS as B31 } from './realboards31.js';
+import { BOARDS as B32 } from './realboards32.js';
+import { BOARDS as B33 } from './realboards33.js';
+import { BOARDS as B34 } from './realboards34.js';
+import { BOARDS as B35 } from './realboards35.js';
+import { BOARDS as B36 } from './realboards36.js';
+import { BOARDS as B37 } from './realboards37.js';
+import { BOARDS as B38 } from './realboards38.js';
+import { BOARDS as B39 } from './realboards39.js';
+import { BOARDS as B40 } from './realboards40.js';
+import { BOARDS as B41 } from './realboards41.js';
+import { BOARDS as B42 } from './realboards42.js';
+import { BOARDS as B43 } from './realboards43.js';
+import { BOARDS as B44 } from './realboards44.js';
+import { BOARDS as B45 } from './realboards45.js';
+import { BOARDS as B46 } from './realboards46.js';
+import { BOARDS as B47 } from './realboards47.js';
+import { BOARDS as B48 } from './realboards48.js';
+import { BOARDS as B49 } from './realboards49.js';
+import { BOARDS as B50 } from './realboards50.js';
+import { BOARDS as B51 } from './realboards51.js';
+import { BOARDS as B52 } from './realboards52.js';
+import { BOARDS as B53 } from './realboards53.js';
+import { BOARDS as B54 } from './realboards54.js';
+import { BOARDS as B55 } from './realboards55.js';
+import { BOARDS as B56 } from './realboards56.js';
+import { BOARDS as B57 } from './realboards57.js';
+import { BOARDS as B58 } from './realboards58.js';
+import { BOARDS as B59 } from './realboards59.js';
+import { BOARDS as B60 } from './realboards60.js';
+import { BOARDS as B61 } from './realboards61.js';
+import { BOARDS as B62 } from './realboards62.js';
+import { BOARDS as B63 } from './realboards63.js';
+import { BOARDS as B64 } from './realboards64.js';
+import { BOARDS as B65 } from './realboards65.js';
+import { BOARDS as B66 } from './realboards66.js';
+import { BOARDS as B67 } from './realboards67.js';
+import { BOARDS as B68 } from './realboards68.js';
+import { BOARDS as B69 } from './realboards69.js';
+import { BOARDS as B70 } from './realboards70.js';
+
+export const MORE = { ...B21, ...B22, ...B23, ...B24, ...B25, ...B26, ...B27, ...B28, ...B29, ...B30, ...B31, ...B32, ...B33, ...B34, ...B35, ...B36, ...B37, ...B38, ...B39, ...B40, ...B41, ...B42, ...B43, ...B44, ...B45, ...B46, ...B47, ...B48, ...B49, ...B50, ...B51, ...B52, ...B53, ...B54, ...B55, ...B56, ...B57, ...B58, ...B59, ...B60, ...B61, ...B62, ...B63, ...B64, ...B65, ...B66, ...B67, ...B68, ...B69, ...B70 };

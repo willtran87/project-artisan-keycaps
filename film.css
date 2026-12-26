@@ -1,0 +1,26 @@
+/* The opening film, for src/film.js. Sizes are stage pixels, as in play.css. The picture
+   is wider than the stage is tall, and what is over and under it stays black. */
+
+.film { position: fixed; inset: 0; z-index: 50; overflow: clip; background: #000; }
+.film:focus { outline: none; }
+.film :focus-visible { outline-color: #fff; }
+/* Nothing under it needs drawing while it is on. */
+.filming .frame { display: none; }
+.film-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; }
+.film-picture { position: absolute; left: 0; top: 81px; width: 1440px; height: 648px; }
+.film > .film-stage > .key.mini { position: absolute; right: 32px; bottom: 24px; opacity: .55; }
+.film > .film-stage > .key.mini:is(:hover, :focus-visible) { opacity: 1; }
+/* Room for a thumb round it. */
+.film > .film-stage > .key.mini::after { content: ""; position: absolute; inset: -20px; }
+.film-gate { position: absolute; inset: 0; display: grid; place-content: center; }
+.film-gate.going { opacity: .4; }
+.film .film-gate .key { padding: 10px 40px; font-size: 1.9rem; }
+
+.film[data-shape="tall"] .film-stage { width: 432px; height: 768px; }
+.film[data-shape="tall"] .film-picture { top: 84px; width: 432px; height: 600px; }
+.film[data-shape="tall"] .film-stage > .key.mini { right: 14px; bottom: 26px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film.waiting .film-gate .key { animation: beckon 1.25s steps(2, jump-none) infinite alternate; }
+}
+@keyframes beckon { to { filter: brightness(1.25); transform: translateY(-4px); } }

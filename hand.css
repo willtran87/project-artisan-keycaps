@@ -1,0 +1,8 @@
+/* The keys that go with a cap you can turn over. See src/hand.js. */
+.stem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 51px; }
+.stem [hidden] { display: none; }
+.stem-name { font-weight: 700; }
+
+/* On the cap tray the column stays put while the caps scroll by, so in a short
+   window it needs to scroll by itself. */
+@media (min-width: 1001px) { .tray-page .desk { max-height: 100vh; overflow-y: auto; } }

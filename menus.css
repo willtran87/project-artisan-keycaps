@@ -1,0 +1,225 @@
+/* The title screen and the menus, for src/menus.js. Sizes are stage pixels, as in
+   play.css: the wide stage first, and the tall one at the end. */
+
+/* --- a keyboard you pick from: keys, and a display --- */
+.pad { position: relative; display: grid; grid-template-columns: 262px 1fr; gap: 14px; width: 660px; padding: 14px; background: var(--panel); color: var(--panel-ink); clip-path: none; box-shadow: 0 8px 0 rgb(0 0 0 / .28), inset 0 4px 0 rgb(255 255 255 / .1); }
+.pad-keys { display: grid; align-content: start; gap: 4px; }
+.pad .key { position: relative; width: 100%; text-align: left; padding: 0 9px; font-size: 1.1rem; }
+.pad .key.on { filter: brightness(1.06); }
+.pad .key:focus-visible { outline: 3px solid var(--panel-ink); outline-offset: 1px; }
+/* So that the pad stays as low with six keys as with five, the last two share a row. With seven, the last four share two. */
+:not([data-shape="tall"])[data-view="cover"] .browser .pad-keys:has(> :nth-child(6)) { grid-template-columns: 1fr 1fr; }
+:not([data-shape="tall"])[data-view="cover"] .browser .pad-keys:has(> :nth-child(6)) > :not(:nth-last-child(-n+2)) { grid-column: 1 / -1; }
+:not([data-shape="tall"])[data-view="cover"] .browser .pad-keys:has(> :nth-child(6)) > :nth-last-child(-n+2) .sitter { scale: .72; transform-origin: 100% 100%; }
+:not([data-shape="tall"])[data-view="cover"] .browser .pad-keys:has(> :nth-child(7)) > :nth-last-child(-n+4) { grid-column: auto; }
+:not([data-shape="tall"])[data-view="cover"] .browser .pad-keys:has(> :nth-child(7)) > :nth-last-child(-n+4) .sitter { scale: .72; transform-origin: 100% 100%; }
+.sitter { position: absolute; right: 4px; top: -22px; pointer-events: none; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .3)); }
+.key:active .sitter { translate: 0 8px; }
+.display-panel { display: grid; align-content: start; gap: 9px; min-width: 0; padding: 18px 20px; background: #140d1c; color: #efe6f5; box-shadow: inset 0 0 0 4px rgb(255 255 255 / .09); background-image: repeating-linear-gradient(rgb(255 255 255 / .045) 0 2px, transparent 2px 4px); line-height: 1.35; }
+.display-panel .num { color: color-mix(in srgb, var(--mat-1) 55%, #fff); }
+.display-panel .good { color: #86d58e; }
+.display-panel .bad { color: #ff9a9a; }
+.best { display: flex; gap: 8px; margin-top: 4px; }
+
+/* --- title screen: the name and the keys on the left, your room on the right, and a strip along the bottom for the note about the makers --- */
+[data-view="cover"] .browser { left: 56px; top: 88px; width: 720px; height: 590px; display: grid; grid-template: auto auto / auto; align-content: start; justify-items: start; gap: 20px; border: 0; background: none; box-shadow: none; overflow: visible; }
+.logo { line-height: 0; filter: drop-shadow(0 8px 0 rgb(0 0 0 / .22)); }
+.logo-row { display: flex; }
+.logo canvas { cursor: pointer; }
+[data-view="cover"] .room { left: 796px; top: 100px; width: 600px; height: 564px; }
+[data-view="cover"] #look { bottom: 34px; }
+[data-view="cover"] .frame > footer { display: block; left: 0; top: 774px; width: 1440px; height: 36px; padding: 9px 56px 0; background: none; font-size: .84rem; line-height: 18px; }
+/* The strip runs on past the edge of the stage, down and to both sides. */
+[data-view="cover"] .frame > footer::before { content: ""; position: absolute; inset: 0 -4000px -4000px; z-index: -1; background: var(--panel); }
+
+/* --- the menus --- */
+.frame > .menu { inset: 0; z-index: 20; display: grid; place-content: center; }
+.frame > .menu[hidden] { display: none; }
+/* What is behind a menu goes dark, right to the edges of the window. */
+.menu::before { content: ""; position: absolute; inset: -4000px; z-index: -1; pointer-events: none; background: repeating-conic-gradient(var(--panel) 0 25%, transparent 0 50%) 0 0 / 8px 8px; opacity: .55; }
+.menu::after { content: ""; position: absolute; inset: -4000px; z-index: -1; pointer-events: none; background: var(--panel); opacity: .5; }
+.sheet { width: 860px; background: var(--label); color: var(--label-ink); --ink: var(--label-ink); --soft: var(--label-soft); --good: var(--label-good); --bad: var(--label-bad); border: 4px solid var(--panel); box-shadow: 12px 12px 0 rgb(0 0 0 / .35); }
+.sheet > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 82px; padding: 12px 20px; background: var(--mat-0); }
+.sheet-body { display: grid; gap: 14px; padding: 20px 24px 24px; }
+.sheet.pause { width: auto; }
+.sheet.pause .sheet-body { padding: 0; }
+.sheet.pause .pad { box-shadow: none; }
+.sheet.again { width: 700px; }
+.sheet.again .keys { margin-top: 6px; }
+
+.sheet.how .sheet-body { height: 482px; grid-template-rows: auto 1fr auto; }
+.page { display: grid; align-content: center; gap: 14px; }
+.page:is(.page-1, .page-2, .page-4) { grid-template-columns: 318px 1fr; align-items: center; gap: 28px; }
+.page .text { display: grid; gap: 12px; }
+.turn { justify-content: flex-end; }
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; padding: 6px 0; list-style: none; }
+.flow li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+.flow canvas { width: 64px; height: 72px; }
+.show { position: relative; display: grid; place-items: center; height: 270px; background: var(--mat-0) var(--mat-wide) center / cover; image-rendering: pixelated; }
+.show .badge { right: 14px; top: 14px; font-size: 36px; padding: 7px 10px 5px; rotate: 6deg; }
+.due { position: absolute; left: 14px; bottom: 16px; padding: 7px 12px; background: #fff; color: #c22a43; font-weight: 700; font-size: 1.15rem; rotate: -5deg; box-shadow: 4px 4px 0 rgb(0 0 0 / .25); }
+.pairs { align-content: space-evenly; }
+.pairs > div { display: flex; align-items: center; gap: 6px; }
+.pairs .num { padding: 6px 8px 4px; background: var(--accent); color: var(--accent-ink); }
+.twins { display: flex; }
+.twins canvas + canvas { margin-left: -22px; }
+.places { display: grid; gap: 0; }
+.places > div { display: grid; grid-template-columns: 150px 1fr; padding: 9px 0; border-top: 2px solid color-mix(in srgb, var(--label-ink) 16%, transparent); }
+.places dt { font-weight: 700; }
+.places dd { margin: 0; }
+.targets { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: 6px; text-align: center; line-height: 1.2; }
+.targets > div { display: grid; justify-items: stretch; gap: 3px; }
+.targets i { box-shadow: inset 0 -6px 0 rgb(0 0 0 / .25), inset 0 3px 0 rgb(255 255 255 / .35); }
+.targets b { font-size: .95rem; }
+.targets .now span { background: var(--label-ink); color: var(--label); font-weight: 700; }
+
+.option { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 52px; padding-bottom: 14px; border-bottom: 2px solid color-mix(in srgb, var(--label-ink) 16%, transparent); }
+.option:last-child { padding-bottom: 0; border: 0; }
+.option .keys { align-items: center; flex-wrap: nowrap; }
+.option .level i { width: 20px; height: 26px; background: color-mix(in srgb, var(--label-ink) 18%, transparent); }
+.option .level i.on { background: var(--accent); }
+.sheet.options { width: 640px; }
+
+/* --- the genres of music --- */
+.sheet.music { width: auto; }
+.sheet.music .sheet-body { gap: 0; padding: 0; }
+.sheet.music .pad { box-shadow: none; }
+.sheet.music .option { padding: 14px 22px 16px; }
+.quaver { display: block; width: 24px; height: 21px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h6v2H2zM2 2h1v5H2zM7 2h1v4H7zM0 5h2v2H0zM5 4h2v2H5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* --- your look: a mirror, and what there is to wear --- */
+.sheet.look { width: 940px; }
+.sheet.look .sheet-body { grid-template-columns: 288px 1fr; gap: 24px; height: 548px; }
+.mirror { display: grid; align-content: space-between; justify-items: center; padding: 16px 8px 12px; background: var(--mat-0) var(--mat-wide) center / cover; image-rendering: pixelated; }
+.glass { width: 272px; height: 376px; image-rendering: pixelated; cursor: grab; touch-action: none; }
+.glass:active { cursor: grabbing; }
+.wardrobe { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; min-width: 0; }
+.wardrobe nav .key { min-width: 0; flex: 1; }
+.choices { display: grid; align-content: start; gap: 16px; }
+.choices h3 { margin-bottom: 8px; }
+.cuts { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.cuts:is(.you, .shirt, .shoes) { grid-template-columns: repeat(5, 1fr); }
+.cuts.pants { grid-template-columns: repeat(6, 1fr); }
+.cuts.eyes { grid-template-columns: repeat(4, 1fr); }
+.cut, .dye { border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.cut { display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; gap: 4px; min-width: 0; padding: 5px 0 6px; background: color-mix(in srgb, var(--label-ink) 9%, transparent); font-size: .8rem; line-height: 1.15; text-align: center; }
+.cut canvas { image-rendering: pixelated; }
+.cuts:is(.hair, .head) canvas { width: 76px; height: 78px; }
+.cuts.eyes canvas { width: 114px; height: 84px; }
+.cuts.you canvas { width: 76px; height: 68px; }
+.cuts.shirt canvas { width: 102px; height: 84px; }
+.cuts.pants canvas { width: 90px; height: 84px; }
+.cuts.shoes canvas { width: 88px; height: 72px; }
+.cut:hover, .dye:hover { filter: brightness(1.06); }
+.cut[aria-pressed="true"] { background: var(--mat-0); box-shadow: 0 0 0 4px var(--label-ink); }
+.cut[aria-pressed="true"] span { justify-self: stretch; margin: -2px 0 -6px; padding: 2px 0 6px; background: var(--label-ink); color: var(--label); }
+.cut:focus-visible, .dye:focus-visible { outline: 3px solid var(--label-ink); outline-offset: 5px; }
+.dyes h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.dyes h3 .soft { font-weight: 400; font-size: .94rem; }
+.dyes > div { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+.dyes.of-hair > div { grid-template-columns: repeat(8, 1fr); }
+.dye { height: 38px; background: var(--dye); box-shadow: inset 0 -6px 0 rgb(0 0 0 / .2), inset 0 3px 0 rgb(255 255 255 / .3), 0 0 0 2px rgb(0 0 0 / .35); }
+.dye.week { background: conic-gradient(var(--mat-0) 25%, var(--dye) 0 50%, var(--mat-1) 0 75%, var(--dye) 0); }
+.dye[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--label), 0 0 0 7px var(--label-ink); }
+.wardrobe .last { justify-content: flex-end; }
+.pager { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+
+/* --- the tall stage --- */
+[data-shape="tall"] .pad { grid-template-columns: 1fr; gap: 10px; width: 404px; padding: 10px; }
+[data-shape="tall"] .pad-keys { order: 2; grid-template-columns: 1fr 1fr; gap: 6px 4px; }
+/* Six keys would be a row too many here as well, and hide the key under your room. So the last three share one. */
+[data-shape="tall"] .pad-keys:has(> :nth-child(6)) { grid-template-columns: repeat(6, 1fr); }
+[data-shape="tall"] .pad-keys:has(> :nth-child(6)) > * { grid-column: span 3; }
+[data-shape="tall"] .pad-keys:has(> :nth-child(6)) > :nth-last-child(-n+3) { grid-column: span 2; }
+[data-shape="tall"] .pad-keys:has(> :nth-child(6)) > :nth-last-child(-n+3) .sitter { top: -24px; scale: .6; transform-origin: 100% 0; }
+[data-shape="tall"] .pad-keys:has(> :nth-child(7)) > * { grid-column: span 2; }
+[data-shape="tall"] .pad-keys:has(> :nth-child(7)) > :nth-child(n+2) .sitter { top: -24px; scale: .6; transform-origin: 100% 0; }
+[data-shape="tall"] .pad-keys > .key.accent:first-child { grid-column: 1 / -1; }
+[data-shape="tall"] .pad .key { font-size: 1rem; padding: 0 5px; }
+[data-shape="tall"] .sitter { right: 0; top: -18px; }
+[data-shape="tall"] .display-panel { height: 98px; padding: 11px 14px; gap: 4px; font-size: .9rem; line-height: 1.3; }
+/* The genres of music: two to a row, and a taller display for what they are. */
+[data-shape="tall"] .sheet.music .pad-keys > .key:nth-child(n) { grid-column: span 3; }
+[data-shape="tall"] .sheet.music .sitter { top: -18px; scale: none; }
+[data-shape="tall"] .sheet.music .display-panel { height: 122px; }
+
+[data-shape="tall"][data-view="cover"] .browser { left: 14px; top: 12px; width: 404px; height: 730px; align-content: space-between; gap: 0; border: 0; box-shadow: none; pointer-events: none; }
+[data-shape="tall"][data-view="cover"] :is(.logo, .pad) { pointer-events: auto; }
+[data-shape="tall"][data-view="cover"] .room { display: block; left: 66px; top: 172px; width: 300px; height: 282px; }
+[data-shape="tall"][data-view="cover"] #look { left: -46px; bottom: 0; translate: none; }
+[data-shape="tall"][data-view="cover"] .frame > footer { display: none; }
+
+[data-shape="tall"] .sheet { width: 412px; }
+[data-shape="tall"] .sheet > header { min-height: 58px; padding: 8px 12px; }
+[data-shape="tall"] .sheet-body { padding: 14px 16px 16px; gap: 12px; font-size: .95rem; line-height: 1.35; }
+[data-shape="tall"] .sheet :is(.big) { font-size: 1.15rem; }
+[data-shape="tall"] .sheet.how .sheet-body { height: 600px; }
+[data-shape="tall"] .sheet.again .keys { display: grid; grid-template-columns: 1fr 1fr; }
+[data-shape="tall"] .sheet.again .key:is(.accent, :nth-child(2):last-child) { grid-column: 1 / -1; }
+[data-shape="tall"] .page { align-content: start; gap: 12px; }
+[data-shape="tall"] .page:is(.page-1, .page-2, .page-4) { grid-template-columns: 1fr; gap: 12px; }
+[data-shape="tall"] .page .text { gap: 9px; }
+[data-shape="tall"] .page h2 { font-size: 1.3rem; }
+[data-shape="tall"] .flow { grid-template-columns: 1fr; gap: 14px; }
+[data-shape="tall"] .flow li { grid-template-columns: 48px 1fr; }
+[data-shape="tall"] .flow canvas { width: 48px; height: 54px; }
+[data-shape="tall"] .show { height: 150px; }
+[data-shape="tall"] .pairs { height: 114px; }
+[data-shape="tall"] .show .badge { font-size: 24px; padding: 5px 7px 3px; }
+[data-shape="tall"] .due { font-size: 1rem; }
+[data-shape="tall"] .places > div { grid-template-columns: 112px 1fr; padding: 6px 0; }
+[data-shape="tall"] .option { gap: 12px; }
+[data-shape="tall"] .option .keys { gap: 5px; }
+[data-shape="tall"] .option .level i { width: 14px; height: 22px; }
+
+[data-shape="tall"] .sheet.look { width: 412px; }
+[data-shape="tall"] .sheet.look .sheet-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 12px; height: 684px; padding: 0 0 14px; }
+[data-shape="tall"] .mirror { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 0; }
+[data-shape="tall"] .mirror .keys { display: contents; }
+[data-shape="tall"] .mirror .key:first-child { order: -1; }
+[data-shape="tall"] .glass { width: 136px; height: 188px; }
+[data-shape="tall"] .wardrobe { gap: 12px; padding: 0 14px; }
+[data-shape="tall"] .wardrobe nav { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+[data-shape="tall"] .wardrobe nav .key { padding: 0; font-size: .86rem; }
+[data-shape="tall"] .choices { gap: 12px; }
+[data-shape="tall"] .cuts { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+[data-shape="tall"] .cuts.pants { grid-template-columns: repeat(5, 1fr); }
+[data-shape="tall"] .cut { padding: 4px 1px 5px; font-size: .73rem; }
+[data-shape="tall"] .cut[aria-pressed="true"] span { margin: -2px -1px -5px; padding: 2px 1px 5px; }
+[data-shape="tall"] .cuts.hair .cut { gap: 2px; padding: 1px 1px 3px; }
+[data-shape="tall"] .cuts.hair .cut[aria-pressed="true"] span { margin-bottom: -3px; padding-bottom: 3px; }
+[data-shape="tall"] .cuts.eyes { grid-template-columns: repeat(4, 1fr); }
+[data-shape="tall"] .cuts:is(.hair, .head) canvas { width: 57px; height: 58.5px; }
+[data-shape="tall"] .cuts.eyes canvas { width: 76px; height: 56px; }
+[data-shape="tall"] .cuts.you canvas { width: 57px; height: 51px; }
+[data-shape="tall"] .cuts.shirt canvas { width: 68px; height: 56px; }
+[data-shape="tall"] .cuts.pants canvas { width: 60px; height: 56px; }
+[data-shape="tall"] .cuts.shoes canvas { width: 66px; height: 54px; }
+[data-shape="tall"] .dyes.dyes > div { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+[data-shape="tall"] .dyes.of-skin > div { grid-template-columns: repeat(6, 1fr); }
+[data-shape="tall"] .dye { height: 25px; }
+[data-shape="tall"] .wardrobe .last { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+[data-shape="tall"] .wardrobe .last:has(.pager) { grid-template-columns: auto 1.55fr .82fr .83fr; }
+[data-shape="tall"] .pager { gap: 4px; }
+[data-shape="tall"] .wardrobe .last .key { padding: 0 4px; font-size: 1rem; }
+[data-shape="tall"] .wardrobe .last:has(.pager) .key { font-size: .94rem; }
+
+/* The top bar has two rows on a phone, so its key is a little shorter. */
+[data-shape="tall"] .hud .key { height: 33px; margin: -3px 0; border-width: 5px 6px 10px; border-image-width: 5px 6px 10px; line-height: 18px; }
+[data-shape="tall"] .hud .key:active span { transform: translateY(4px); }
+
+/* --- moving parts --- */
+@media (prefers-reduced-motion: no-preference) {
+  .sitter { animation: perch .22s; }
+  .sitter canvas { animation: bob 1.6s steps(6) infinite; }
+  .sheet.opening { animation: slap .2s; }
+  .menu::before, .menu::after { animation: dim .18s; }
+  .logo canvas:active { translate: 0 6px; }
+  .targets i { transform-origin: bottom; animation: rise .4s backwards; }
+}
+@keyframes perch { from { opacity: 0; translate: 0 -18px; } 65% { opacity: 1; translate: 0 3px; } }
+@keyframes dim { from { opacity: 0; } }
+@keyframes bob { 50% { translate: 0 -4px; } }
+@keyframes rise { from { transform: scaleY(0); } }
+/* Animation turned off in the options. */
+[data-still] *, [data-still] *::before, [data-still] *::after { animation: none !important; transition: none !important; }

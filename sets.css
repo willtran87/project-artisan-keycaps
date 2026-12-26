@@ -1,0 +1,19 @@
+/* The keycap set catalogue. Shared looks are in style.css. */
+
+.sets-page { --ink: var(--panel-ink); --soft: var(--panel-soft); background: var(--panel); color: var(--ink); }
+.sets-page main { position: relative; max-width: 1320px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 36px; }
+.sets-page ul { list-style: none; padding: 0; }
+.sets-page h1 { font-size: 2rem; }
+.sets-page h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.shapes { display: flex; flex-wrap: wrap; gap: 24px 20px; }
+.shapes li { width: 342px; max-width: 100%; }
+.shapes canvas { width: 342px; max-width: 100%; height: auto; margin-bottom: 8px; }
+.plastics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; }
+.sorting { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 24px; }
+.sorting label { display: grid; gap: 4px; font-weight: 700; }
+.sorting select { height: 44px; padding: 0 12px; border: 2px solid var(--mod); border-radius: 8px; background: var(--alpha); color: var(--alpha-ink); font: inherit; font-weight: 400; }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 32px 28px; }
+.sets li { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+.sets canvas { width: 268px; height: 116px; margin-bottom: 10px; touch-action: pan-y; }   /* so a finger can still scroll the page */
+.hint { margin: -6px 0 18px; }
+.sets h3 { font-size: 1.1rem; }

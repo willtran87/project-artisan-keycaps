@@ -1,0 +1,69 @@
+/* Keycap sets on the play screen. The rest of its looks are in play.css. */
+
+.masthead.setlist { background: #7d3f74; color: #fff; }
+.podium > .flat:first-child { outline: 4px solid rgb(0 0 0 / .28); }
+.tile.set .shot > canvas { margin: 0; }
+.tile.set .shot { place-items: start; background: var(--panel); }
+.tile.set, .tile.set .pick, .tile.set .shot { grid-template-columns: minmax(0, 1fr); }   /* the picture is cropped to the card, not the other way round */
+.photo.set { background: var(--mod); overflow: clip; }
+.photo.set > canvas { margin: 0; }
+.photo.set .note { pointer-events: none; }
+[data-shape="wide"] .photo.set { border-width: 7px 4px 17px; }   /* so a whole keyboard fits */
+.photo.set .flag { left: auto; right: 0; }
+.listing .about .good { font-weight: 700; }
+
+/* A group buy has the most to say, so its lines sit closer together. */
+.stage:has(.risk) { row-gap: 4px; }
+.stage:has(.risk) > .act { gap: 2px; }
+.stage:has(.risk) .label p + p { margin-top: 0; }
+.stage .risk { line-height: 1.25; text-wrap: balance; }
+
+/* An interest check: the set in the big picture, and beside its words the one it is said to look like. */
+.stage.ic { row-gap: 4px; }
+.stage.ic > .label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 16px; }
+.stage.ic > .label > :is(.big, .big + p) { grid-column: 1 / -1; }
+.stage.ic .label p + p { margin-top: 0; }
+.versus { display: grid; justify-items: center; gap: 3px; width: 136px; margin: 0; }
+.versus > canvas { outline: 4px solid rgb(0 0 0 / .28); }
+.versus figcaption { font-size: .8rem; font-weight: 700; line-height: 1.05; text-align: center; overflow-wrap: anywhere; }
+
+/* How it is made, in the space beside the cards. */
+.build { display: grid; align-content: center; gap: 10px; min-height: 0; padding: 0 4px 0 18px; font-size: .94rem; line-height: 1.28; }
+.build p + p:has(b) { margin-top: 5px; }
+
+.drawer .zones + p.soft { line-height: 1.3; }
+
+/* Five cells at the meetup: the set, then the four zones. */
+.tally:has(> :nth-child(5)) { gap: 8px; }
+.tally [data-zone="keyset"] span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- the tall stage --- */
+/* Both sets are small there, so that they fit beside what is said about them, and the keys go underneath. */
+[data-shape="tall"] .stage.ic:has(.versus) { grid-template-areas: "name name" "show label" "act act"; }
+[data-shape="tall"] .stage.ic:has(.versus) > .display { width: 104px !important; }
+[data-shape="tall"] .stage.ic:has(.versus) .podium { width: 104px; height: 104px; overflow: clip; }
+[data-shape="tall"] .stage.ic:has(.versus) .stem { display: none; }
+[data-shape="tall"] .stage.ic > .label { gap: 0 9px; }
+[data-shape="tall"] .versus { width: 88px; }
+[data-shape="tall"] .versus figcaption { font-size: .72rem; }
+[data-shape="tall"] .stage.ic .act .key { height: 39px; padding: 0 5px; }
+[data-shape="tall"] .tabs:has(.tab:nth-child(5):not(.shut)) .tab { gap: 4px; padding: 6px 5px; font-size: .8rem; }
+[data-shape="tall"] .tabs:has(.tab:nth-child(5):not(.shut)) .tab .num { font-size: 18px; }
+/* Five sites and the padlock. */
+[data-shape="tall"] .tabs:has(.tab:nth-child(6).shut) .tab { gap: 3px; padding: 6px 4px; font-size: .8rem; }
+[data-shape="tall"] .tabs:has(.tab:nth-child(6).shut) .tab.shut { padding: 6px; }
+[data-shape="tall"] .stage:has(.risk) { row-gap: 2px; }
+[data-shape="tall"] .stage:has(.risk) > .act { gap: 0; }
+[data-shape="tall"] .stage .risk { font-size: .8rem; line-height: 1.15; }
+[data-shape="tall"] .build { display: none; }
+/* At the meetup the set's cell takes two columns, or with exactly five cells, one wide one and two lines of text. */
+[data-shape="tall"] .tally > [data-zone="keyset"] { grid-column: span 2; }
+[data-shape="tall"] .tally [data-zone="keyset"] span { white-space: normal; }
+[data-shape="tall"] .tally:has(> :nth-child(4)) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+[data-shape="tall"] .tally:has(> :nth-child(4)) > div { padding: 8px 4px 8px 6px; font-size: .74rem; }
+[data-shape="tall"] .tally:has(> :nth-child(4)) span:first-child { font-size: .84rem; letter-spacing: -.01em; white-space: nowrap; }
+[data-shape="tall"] .meetup:has(.tally > :nth-child(4)) .crowd { margin-top: -20px; }
+[data-shape="tall"] .tally:has(> :nth-child(5)) { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
+[data-shape="tall"] .tally:has(> :nth-child(5)) > div { padding: 8px 4px 8px 5px; }
+[data-shape="tall"] .tally:has(> :nth-child(5):last-child) > div { align-content: start; padding-top: 10px; }
+[data-shape="tall"] .tally:has(> :nth-child(5):last-child) > [data-zone="keyset"] { grid-column: auto; padding-left: 7px; }

@@ -1,0 +1,30 @@
+/* The search bar and rows of the cap tray. Shared looks are in style.css. */
+
+.desk .about { overflow-wrap: anywhere; }
+#cap-worth { margin-top: 8px; }
+#cap-truth { color: var(--soft); }
+
+.find { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 16px; align-items: end; margin-bottom: 32px; }
+.find label { display: grid; gap: 4px; font-weight: 700; }
+.find input[type="search"], .find select {
+  width: 100%; height: 44px; padding: 0 12px; border: 2px solid var(--mod); border-radius: 8px;
+  background: var(--alpha); color: var(--alpha-ink); font: inherit; font-weight: 400;
+}
+.find .tick { display: flex; align-items: center; gap: 10px; min-height: 28px; font-weight: 400; cursor: pointer; }
+.find .tick input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+#found { grid-column: 1 / -1; color: var(--soft); }
+#clear { justify-self: end; align-self: center; margin: 0; }
+
+.row { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+.row h2 { overflow-wrap: anywhere; }
+.row p { margin-top: 2px; }
+.by, .more { padding: 0; border: 0; background: none; color: var(--soft); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.by { margin-left: 8px; font-size: 1rem; font-weight: 400; }
+.by:hover, .more:hover { color: var(--ink); }
+.more { margin-top: 10px; padding: 6px 0; }
+#rows + .keys { margin-top: 36px; }
+
+@media (max-width: 620px) {
+  .find { grid-template-columns: minmax(0, 1fr); }
+  #clear { justify-self: start; }
+}

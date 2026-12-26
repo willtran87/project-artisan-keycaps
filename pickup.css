@@ -1,0 +1,21 @@
+/* A keyboard picked up off the page, on a mat of its own. See src/pickup.js. */
+
+.liftable { cursor: grab; touch-action: none; }
+.liftable:active { cursor: grabbing; }
+.liftable:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+.lifted-sheet { position: fixed; inset: 0; z-index: 8; }      /* over all of the page, so that what is there can't be pressed by accident */
+.lifted { position: absolute; z-index: 8; cursor: grab; touch-action: none; user-select: none; }
+.lifted:active { cursor: grabbing; }
+.lifted::before { content: ""; position: absolute; inset: 0; background: var(--mat-0) var(--mat-art) 50% 50% / 1440px 520px; image-rendering: pixelated; outline: 2px dashed var(--mat-1); outline-offset: -9px; box-shadow: 0 0 0 4px var(--panel), 0 0 0 6px var(--mat-1), 12px 12px 0 rgb(0 0 0 / .28); animation: lifted .16s steps(4); }
+.lifted.going { opacity: 0; pointer-events: none; transition: opacity .13s; }
+.lifted .turning { position: absolute; inset: 0; }
+.lifted .turning:focus { outline: none; }
+.lifted .turning:focus-visible { outline: 4px solid #fff; outline-offset: -4px; }
+.lifted-keys { position: absolute; left: 50%; bottom: -20px; translate: -50%; display: flex; gap: 8px; width: max-content; }
+.lifted-keys .key { height: 39px; min-width: 39px; padding: 0 5px; border-width: 6px 6px 12px; border-image-width: 6px 6px 12px; font-size: .94rem; }
+/* What the artisan is that you pressed. It lies beside the mat, as tall as it has to be. */
+.lifted-card { --ink: var(--label-ink); --soft: var(--label-soft); position: absolute; left: calc(100% + 18px); top: 0; width: 280px; padding: 18px 20px; background: var(--label); color: var(--ink); box-shadow: 0 0 0 4px var(--panel), 0 0 0 6px var(--mat-1), 12px 12px 0 rgb(0 0 0 / .28); cursor: default; touch-action: auto; animation: lifted .16s steps(4); }
+.lifted-card:empty { display: none; }
+[data-shape="tall"] .lifted-card { left: 0; top: auto; bottom: calc(100% + 18px); width: 100%; padding: 10px 14px; font-size: .84rem; }      /* above it, where your hand isn't */
+@keyframes lifted { from { opacity: 0; scale: .8; } }
+@media (prefers-reduced-motion: reduce) { .lifted::before, .lifted-card { animation: none; } .lifted.going { transition: none; } }

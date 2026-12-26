@@ -1,0 +1,269 @@
+/* The story a game opens with, for src/opening.js, and the one that closes its first season, for src/closing.js. Sizes are stage pixels, as in
+   play.css: the wide stage first, and the tall one at the end. */
+
+/* What happens is shown above, with your room beside it, and told in the band below. */
+[data-view="story"] .frame > :is(.hud, .side, .dock, .browser, .panels) { display: none !important; }
+[data-view="story"] .frame > .scene { display: block; left: 0; top: 0; width: 1440px; height: 810px; }
+[data-view="story"] .frame > .room { display: block !important; left: 796px; top: 18px; width: 600px; height: 564px; }
+[data-view="story"][data-out] .frame > .room { visibility: hidden; }
+[data-view="story"] #look { display: none; }
+/* It is late, so the lights are off everywhere but in your room. */
+[data-view="story"] .live { transition: filter .8s; }
+[data-view="story"]:is([data-scene="home"], [data-scene="first"], [data-scene="second"]) .live { filter: brightness(.5) saturate(.85); }
+[data-view="story"]:is([data-scene="research"], [data-scene="late"]) .live { filter: brightness(.3) saturate(.75); }
+
+.story { position: relative; width: 100%; height: 100%; }
+.exhibit { position: absolute; left: 56px; top: 24px; width: 700px; height: 576px; display: grid; place-content: center; }
+.telling { --ink: var(--panel-ink); --soft: var(--panel-soft); position: absolute; left: 0; bottom: 0; width: 1440px; height: 190px; display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 16px 48px; padding: 0 56px; color: var(--ink); }
+/* The band runs on past the edge of the stage, down and to both sides. */
+.telling::before { content: ""; position: absolute; inset: 0 -4000px -4000px; z-index: -1; background: var(--panel); }
+.tale { display: grid; align-content: start; gap: 10px; height: 104px; }
+.tale h1 { justify-self: start; font-size: 24px; line-height: 1; color: var(--soft); }
+.tale .big { max-width: 860px; text-wrap: pretty; font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+.telling .keys { align-content: center; justify-content: flex-end; flex-wrap: nowrap; align-items: center; }
+.telling .key.accent { padding: 0 14px; font-size: 1.2rem; transition: opacity calc(.45s * var(--tempo)); }
+.telling .key.accent:disabled { opacity: 0; }                                           /* it comes with the last word and as fast, see src/story.js */
+.telling .pips { position: absolute; left: 56px; bottom: 16px; }
+.telling .pips i { width: 14px; height: 8px; box-shadow: none; }
+.telling .pips i.on { background: var(--accent); }
+
+/* --- at the meetup. It has the stage to itself, down to the band --- */
+[data-out] .exhibit { left: 0; top: 0; width: 1440px; height: 620px; place-content: end center; clip-path: inset(-4000px -4000px 0); }
+[data-out] .showing { width: 1052px; justify-items: center; padding-bottom: 28px; }
+.quip { position: relative; z-index: 2; max-width: 620px; padding: 11px 20px 12px; background: #fffaf3; color: #2b2034; font-weight: 700; font-size: 1.2rem; line-height: 1.25; text-align: center; text-wrap: balance; border-radius: 12px; }
+.quip::after { content: ""; position: absolute; left: calc(50% - 8px); top: calc(100% - 1px); width: 18px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* You come in at the door. */
+.place { display: block; width: 1400px; height: 620px; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.place.there { opacity: 1; }
+
+/* Leaning in to the next table. Its keyboard runs off the stage to the right and under the band. */
+.lean { position: absolute; inset: 0; }
+.lean > * { position: absolute; }
+.lean .crowd { margin: 0; }
+.lean .case { box-shadow: inset 0 -8px 0 var(--lip), inset 0 3px 0 var(--rim), 0 0 0 4px var(--panel), 0 12px 0 4px rgb(0 0 0 / .25); }
+.lean .seated { image-rendering: pixelated; }
+.lean .quip { left: 560px; top: 14px; width: max-content; max-width: 480px; }
+
+/* The raffle: the drum, the number they are calling, the prize, and the ticket in your hand. */
+/* Its cloth is the one on the raffle table in the hall: the mat's colour on top, a row of stitches, and the name down the front. */
+.cloth { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; width: 1052px; height: 248px; background: repeating-linear-gradient(90deg, #fff4dc 0 12px, transparent 12px 20px) 0 78px / 100% 6px no-repeat, linear-gradient(color-mix(in srgb, var(--mat-0) 82%, #2b2034) 0 72px, color-mix(in srgb, var(--accent) 62%, #2b2034) 72px 90px, var(--accent) 90px); box-shadow: 0 0 0 4px var(--panel), 0 12px 0 4px rgb(0 0 0 / .25); }
+.cloth > * { grid-row: 1; }
+.cloth > span { grid-column: 1; align-self: end; margin-bottom: 40px; font-size: 72px; line-height: 1; color: #fff4dc; text-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 45%, #2b2034); }
+.cloth .drum { grid-column: 1; margin-top: -78px; }
+.number { display: flex; align-self: center; gap: 8px; margin-top: 20px; padding: 16px 34px 20px; background: #ffd9a0; color: #2b2034; clip-path: polygon(0 0, 100% 0, 100% 38%, calc(100% - 10px) 38%, calc(100% - 10px) 62%, 100% 62%, 100% 100%, 0 100%, 0 62%, 10px 62%, 10px 38%, 0 38%); }
+.number i { width: 72px; font: 800 96px/1 Bahnschrift, Arial, sans-serif; text-align: center; font-variant-numeric: tabular-nums; opacity: .3; }
+.number i.in { opacity: 1; }
+.number.won { background: #ffd23f; }
+[data-out] .cloth .pouch { margin-top: -134px; cursor: default; animation: none; }
+[data-out] .cloth .pouch canvas { width: 184px; height: 248px; }
+.ticket { position: relative; z-index: 1; display: grid; justify-items: center; margin-top: -40px; padding: 8px 40px 10px; background: #f07b3a; color: #2b2034; rotate: -3deg; clip-path: polygon(0 0, 100% 0, 100% 38%, calc(100% - 10px) 38%, calc(100% - 10px) 62%, 100% 62%, 100% 100%, 0 100%, 0 62%, 10px 62%, 10px 38%, 0 38%); }
+.ticket span { font-weight: 700; font-size: .95rem; line-height: 1.2; }
+.ticket b { display: flex; gap: 6px; font-size: 40px; line-height: 1; }
+.ticket i { font-style: normal; opacity: .55; }
+.ticket i.in { opacity: 1; }
+.ticket.won { background: #ffd23f; }
+
+/* --- the blind bag --- */
+.pouch { position: relative; line-height: 0; }
+.pouch canvas { width: 276px; height: 372px; filter: drop-shadow(0 10px 0 rgb(0 0 0 / .28)); }
+.pouch:not(.open) { cursor: pointer; }
+.pouch .bag-strip { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+
+/* --- what was in it --- */
+.pulled { display: grid; grid-template-columns: 184px 340px; align-items: start; gap: 36px; }
+.pulled .pouch canvas { width: 184px; height: 248px; }
+.pulled .pouch { margin-top: 92px; }
+.catch { display: grid; justify-items: center; gap: 4px; text-align: center; color: var(--desk-ink, #fff); }
+.catch .podium { width: 340px; margin-bottom: 14px; }
+.catch :is(h2, p) { width: 420px; margin: 0 -40px; padding: 3px 12px; background: var(--label); color: var(--label-ink); text-wrap: balance; }
+.catch h2 { font-size: 1.4rem; line-height: 1.2; padding-top: 8px; }
+.catch p { margin-top: -4px; padding-bottom: 9px; }
+.catch h2.long { font-size: 1.1rem; }
+.catch .longest, .catch p.long { font-size: .92rem; line-height: 1.2; }
+
+/* --- far too many tabs --- */
+.tabs-open { display: grid; grid-template-columns: 330px 330px; gap: 20px 26px; }
+.tab-page { width: 330px; height: 232px; background: var(--label); color: var(--label-ink); border: 4px solid var(--panel); box-shadow: 8px 8px 0 rgb(0 0 0 / .35); overflow: clip; }
+.tab-page:nth-child(even) { translate: 0 26px; }
+.tab-page h3 { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 12px; background: var(--mat-0); color: #fff; font-size: 1.15rem; }
+.tab-page h3 canvas { width: 32px; height: 36px; }
+.tab-page > div { display: grid; align-content: center; justify-items: start; gap: 4px; height: 174px; padding: 0 16px; font-size: 1.1rem; line-height: 1.3; }
+.tab-page p { text-wrap: balance; }
+.tab-page .num { display: flex; gap: 24px; font-size: 60px; line-height: 1; }
+.tab-page .num.long { gap: 18px; font-size: 42px; }     /* a lucky cap can be worth four figures */
+.tab-page .big { font-size: 2rem; }
+.pics { display: flex; margin: -6px 0 -2px -8px; }
+.pics canvas + canvas { margin-left: -8px; }
+
+/* --- the list --- */
+.wants { width: 640px; padding: 20px 24px 22px; background: var(--label) repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--label-ink) 12%, transparent) 30px 32px); color: var(--label-ink); box-shadow: 10px 10px 0 rgb(0 0 0 / .3); rotate: -1.2deg; }
+.wants h2 { font: 400 36px/1 Legend, sans-serif; color: var(--label-bad); }
+.wants ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; padding: 0; list-style: none; }
+.wants li { display: grid; justify-items: center; align-content: start; height: 222px; text-align: center; line-height: 1.2; }
+.wants li canvas { margin-bottom: -4px; }
+.wants :is(b, span) { max-width: 100%; padding: 0 4px; background: var(--label); text-wrap: balance; }
+.wants .long { font-size: .9rem; }
+.wants .longest { font-size: .75rem; line-height: 1.15; }
+.wants span { color: var(--label-soft); font-size: .95rem; }
+/* The one from the meetup has a ring round it, in the same red pen. */
+.theone { position: relative; }
+.theone > :is(b, span) { position: relative; z-index: 1; }
+.theone::after { content: ""; position: absolute; left: 20px; right: 14px; top: -6px; height: 125px; border: 5px solid var(--label-bad); border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; rotate: -5deg; pointer-events: none; }
+
+/* --- the last night --- */
+/* They turn the lights off a row at a time, as you walk back to your table. */
+[data-scene="lights"] .place.there { filter: brightness(.5) saturate(.85); }
+[data-scene="supper"] .place { height: 620px; }
+.byes { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 14px; width: 1052px; margin-bottom: -10px; }
+.byes .quip { justify-self: center; max-width: 336px; padding: 7px 14px 9px; font-size: 1.05rem; line-height: 1.2; }
+.byes .quip b { display: block; color: var(--accent); filter: brightness(.7); font-size: .92rem; }
+/* This one is what you say, so it comes from your side of the table. */
+.quip.yours { align-self: end; margin-top: -74px; background: var(--accent); color: var(--accent-ink); }
+.showing.alone { padding-bottom: 34px; }
+.giving { position: relative; display: grid; justify-items: center; }
+[data-out] .giving .pouch { position: absolute; left: calc(50% + 214px); top: -46px; margin: 0; rotate: 9deg; animation: none; cursor: default; }
+[data-out] .giving .pouch canvas { width: 184px; height: 248px; }
+.supper { position: relative; }
+.supper .quip { position: absolute; top: 64px; left: 330px; width: max-content; }
+.supper .quip + .quip { top: 128px; left: 730px; }
+[data-scene="again"] .place { height: 620px; }
+.supper .quip.yours { margin: 0; align-self: auto; }
+.showing.late { width: 700px; justify-items: center; }
+.showing.late .quip { margin-bottom: -6px; }
+.showing.late .quip b { display: block; color: var(--accent); filter: brightness(.7); font-size: .95rem; }
+/* The people you've met, on the same paper as the caps that you wanted. */
+.wants.met li canvas.face { width: 138px; height: 129px; margin-bottom: 0; image-rendering: pixelated; }
+.wants.met li { height: 206px; }
+.wants.met .theone::after { top: 4px; height: 132px; left: 22px; right: 18px; }
+
+/* --- the tall stage --- */
+[data-shape="tall"][data-view="story"] .frame > .scene { width: 432px; height: 768px; }
+[data-shape="tall"][data-view="story"] .frame > .room { left: 66px; top: 6px; width: 300px; height: 282px; }
+[data-shape="tall"] .exhibit { left: 10px; top: 288px; width: 412px; height: 270px; }
+[data-shape="tall"] .telling { width: 432px; height: 200px; grid-template-columns: 1fr; padding: 10px 16px 0; gap: 6px; align-content: start; }
+/* Room for four lines: most phones lack the main font, and theirs are wider. */
+[data-shape="tall"] .tale { height: 122px; gap: 6px; }
+[data-shape="tall"] .tale .big { font-size: 1.12rem; line-height: 1.26; }
+[data-shape="tall"] .telling .keys { justify-content: space-between; }
+[data-shape="tall"] .telling .key.accent { flex: 1; font-size: 1.05rem; }
+[data-shape="tall"] .telling .pips { left: auto; right: 16px; top: 16px; bottom: auto; }
+
+[data-shape="tall"][data-out] .exhibit { left: 0; top: 0; width: 432px; height: 568px; place-content: center; }
+[data-shape="tall"][data-out] .showing { width: 432px; padding: 0; }
+[data-shape="tall"] .quip { max-width: 380px; padding: 8px 14px 9px; font-size: 1rem; }
+[data-shape="tall"] .place { width: 412px; height: 492px; }
+[data-shape="tall"] .lean .quip { left: 26px; top: 18px; }
+[data-shape="tall"] .cloth { grid-template-columns: 1fr 1fr; width: 412px; height: 196px; background-position: 0 58px, 0 0; }
+[data-shape="tall"] .cloth > span { display: none; }
+[data-shape="tall"] .cloth .drum { margin-top: -46px; }
+[data-shape="tall"] .number { grid-area: 1 / 1; align-self: end; gap: 2px; margin: 0 0 26px 8px; padding: 8px 18px 10px; clip-path: polygon(0 0, 100% 0, 100% 38%, calc(100% - 6px) 38%, calc(100% - 6px) 62%, 100% 62%, 100% 100%, 0 100%, 0 62%, 6px 62%, 6px 38%, 0 38%); }
+[data-shape="tall"] .number i { width: 44px; font-size: 60px; }
+[data-shape="tall"][data-out] .cloth .pouch { grid-column: 2; margin-top: -62px; }
+[data-shape="tall"][data-out] .cloth .pouch canvas { width: 138px; height: 186px; }
+[data-shape="tall"] .ticket { margin-top: -14px; padding: 6px 30px 8px; }
+[data-shape="tall"] .pouch canvas { width: 184px; height: 248px; }
+[data-shape="tall"] .pulled { grid-template-columns: 92px 184px; gap: 28px; }
+[data-shape="tall"] .pulled .pouch canvas { width: 92px; height: 124px; }
+[data-shape="tall"] .pulled .pouch { margin-top: 60px; }
+[data-shape="tall"] .catch .podium { width: 184px; margin-bottom: 8px; }
+[data-shape="tall"] .catch :is(h2, p) { width: 272px; margin: 0 -44px; padding: 2px 8px; font-size: .88rem; }
+[data-shape="tall"] .catch h2 { font-size: 1.02rem; padding-top: 5px; }
+[data-shape="tall"] .catch p { margin-top: -4px; padding-bottom: 5px; }
+[data-shape="tall"] .catch h2.long { font-size: .85rem; line-height: 1.12; }
+[data-shape="tall"] .catch .longest, [data-shape="tall"] .catch p.long { font-size: .74rem; line-height: 1.12; }
+[data-shape="tall"] .tabs-open { grid-template-columns: 200px 200px; gap: 8px 8px; }
+[data-shape="tall"] .tab-page { width: 200px; height: 126px; border-width: 3px; box-shadow: 4px 4px 0 rgb(0 0 0 / .35); }
+[data-shape="tall"] .tab-page:nth-child(even) { translate: none; }
+[data-shape="tall"] .tab-page h3 { height: 28px; padding: 0 7px; gap: 6px; font-size: .88rem; }
+[data-shape="tall"] .tab-page h3 canvas { width: 16px; height: 18px; }
+[data-shape="tall"] .tab-page > div { height: 92px; padding: 0 9px; gap: 2px; font-size: .82rem; line-height: 1.25; }
+[data-shape="tall"] .tab-page .num { gap: 14px; font-size: 36px; }
+[data-shape="tall"] .tab-page .num.long { gap: 10px; font-size: 25px; }
+[data-shape="tall"] .tab-page .big { font-size: 1.3rem; }
+[data-shape="tall"] .wants { width: 404px; padding: 8px 10px 8px; rotate: none; box-shadow: 5px 5px 0 rgb(0 0 0 / .3); }
+[data-shape="tall"] .wants h2 { font-size: 24px; margin-bottom: -4px; }
+[data-shape="tall"] .wants ul { gap: 2px 6px; }
+[data-shape="tall"] .wants li { height: 116px; font-size: .8rem; line-height: 1.12; }
+[data-shape="tall"] .wants .long { font-size: .74rem; }
+[data-shape="tall"] .wants .longest { font-size: .62rem; line-height: 1; }
+[data-shape="tall"] .wants li:has(.longest) canvas { margin: -4px 0 -10px; }
+[data-shape="tall"] .wants span { font-size: .74rem; }
+[data-shape="tall"] .theone::after { left: 20px; right: 16px; top: -3px; height: 74px; border-width: 3px; }
+
+[data-shape="tall"] .byes { grid-template-columns: 1fr; gap: 7px; width: 400px; }
+[data-shape="tall"] .byes .quip { max-width: 330px; padding: 5px 12px 7px; font-size: .95rem; }
+[data-shape="tall"] .byes .quip:nth-child(1) { justify-self: start; }
+[data-shape="tall"] .byes .quip:nth-child(3) { justify-self: end; }
+[data-shape="tall"] .quip.yours { margin-top: -30px; }
+[data-shape="tall"][data-out] .giving .pouch { left: calc(50% + 62px); top: -52px; }
+[data-shape="tall"][data-out] .giving .pouch canvas { width: 92px; height: 124px; }
+[data-shape="tall"][data-scene="supper"] .place { height: 492px; }
+[data-shape="tall"] .supper .quip { left: 14px; top: 30px; }
+[data-shape="tall"] .supper .quip + .quip { left: auto; right: 14px; top: 84px; }
+[data-shape="tall"] .supper .quip.yours { margin-top: 0; }
+[data-shape="tall"] .wants.met li canvas.face { width: 92px; height: 86px; margin: -4px 0 -4px; }
+[data-shape="tall"] .wants.met li { height: 118px; }
+[data-shape="tall"] .wants.met .theone::after { top: 0; height: 84px; left: 18px; right: 14px; }
+
+/* --- moving parts --- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="lights"] .fresh .place.there { animation: lightsout calc(6.4s * var(--tempo)) calc(3s * var(--tempo)) steps(4, jump-start) both; }
+  .typing { animation: dusk .25s .25s backwards; }                                        /* not at all if it's quick */
+  .typing i::before { animation: tapped 1.5s .25s steps(1) infinite; }
+  .typing i:nth-child(2)::before { animation-delay: .73s; }
+  .typing i:nth-child(3)::before { animation-delay: .49s; }
+  .typing i:nth-child(4)::before { animation-delay: 1.21s; }
+  .typing i:nth-child(5)::before { animation-delay: .97s; }
+  .boot.up .typing { animation: dawn .15s both; }                                        /* before there is anything behind them */
+  .fresh .given { animation: pushed calc(.9s * var(--tempo)) calc(1.2s * var(--tempo)) backwards cubic-bezier(.2, .8, .3, 1); }
+  /* How long the words, the bubbles and the scene take. The scenes in src/opening.js and src/closing.js count on it, and --tempo is TEMPO in src/pace.js. */
+  .story .word { animation: spoken calc(.45s * var(--tempo)) calc(var(--at) * var(--tempo)) backwards; }
+  .fresh .tale h1 { animation: spoken calc(.8s * var(--tempo)) calc(.2s * var(--tempo)) backwards; }
+  .fresh .quip { animation: slap .3s calc(var(--wait) * var(--tempo)) backwards; }
+  .soft.fresh .exhibit { animation: spoken calc(1.4s * var(--tempo)) ease-out backwards; }
+  .fresh .lean { animation: leanin calc(2s * var(--tempo)) cubic-bezier(.2, .8, .3, 1); }
+  .number i.in { animation: slap .16s; }
+  .won.pouch canvas { animation: hop .6s; }
+  .won.ticket { animation: wag .5s; }
+  .fresh .theone::after { animation: circled calc(.9s * var(--tempo)) calc(2.6s * var(--tempo)) backwards; }
+  .pouch:not(.open) { animation: rattle 2.4s infinite; transform-origin: 50% 90%; }
+  .pouch:not(.open):hover { animation-duration: .8s; }
+  .fresh .tearing canvas { animation: struggle calc(.9s * var(--tempo)) calc(.4s * var(--tempo)); }
+  .fresh .tearing .bag-strip { animation: rip calc(1.9s * var(--tempo)) calc(.4s * var(--tempo)) backwards; }
+  .fresh .pulled .podium > canvas:first-child { animation: popout calc(.8s * var(--tempo)) calc(.5s * var(--tempo)) backwards; }
+  .fresh .pulled.first .podium > canvas:first-child { animation-delay: calc(1.6s * var(--tempo)); }
+  .fresh .pulled :is(.podium .badge, h2, p) { animation: slap .3s calc(1.4s * var(--tempo)) backwards; }
+  .fresh .pulled.first :is(.podium .badge, h2, p) { animation-delay: calc(2.5s * var(--tempo)); }
+  .fresh .tab-page { animation: slap .3s calc(var(--n) * var(--every) * var(--tempo)) backwards; }
+  .fresh .wants { animation: slap .3s backwards; }
+  .fresh .wants li { animation: touchdown .5s calc((500ms + var(--n) * 280ms) * var(--tempo)) backwards; }
+}
+@keyframes lightsout { from { filter: none; } to { filter: brightness(.5) saturate(.85); } }
+@keyframes pushed { from { transform: translateY(260px) rotate(-20deg); } }
+@keyframes spoken { from { opacity: 0; } }
+@keyframes leanin { from { transform: scale(.5); } }
+@keyframes hop { 30% { transform: translateY(-46px) rotate(-7deg); } 60% { transform: none; } 78% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes wag { 25%, 75% { transform: rotate(5deg) scale(1.08); } 50% { transform: rotate(-5deg) scale(1.08); } }
+@keyframes circled { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px); } }
+@keyframes rattle { 0%, 62%, 100% { transform: none; } 66%, 74%, 82% { transform: rotate(-4deg) translateX(-4px); } 70%, 78%, 86% { transform: rotate(4deg) translateX(4px); } }
+@keyframes struggle { 20%, 60% { transform: rotate(-3deg) translateX(-5px); } 40%, 80% { transform: rotate(3deg) translateX(5px); } }
+@keyframes rip { from { opacity: 1; } 45% { opacity: 1; transform: none; } 48% { transform: rotate(6deg) translate(4px, -4px); } 90% { opacity: 1; } to { opacity: 0; transform: rotate(80deg) translate(-60px, -240px); } }
+@keyframes popout { from { opacity: 0; transform: translate(-190px, 90px) scale(.25) rotate(-40deg); } 60% { opacity: 1; transform: translate(0, -26px) scale(1.06) rotate(6deg); } 82% { transform: translateY(5px) scale(1.02, .95); } }
+
+/* The lights go down before the last night and after it. */
+.dusk { position: fixed; inset: 0; z-index: 60; background: #0b0618; animation: dusk var(--down, 0s) ease-in both; }
+.dusk.up { pointer-events: none; animation: dawn var(--up) .15s ease-in-out both; }
+@keyframes tapped { 0%, 12%, 100% { transform: none; } 2% { transform: translateY(8px); } }
+@keyframes dusk { from { opacity: 0; } }
+@keyframes dawn { to { opacity: 0; } }
+
+/* While the game loads: the same dark, and five keys that somebody is typing on. */
+.boot { display: grid; place-content: center; justify-items: center; color: #fff1e6; text-align: center; animation: none; }
+.typing { display: flex; gap: 12px; }
+.typing i { --top: #fff1e6; --edge: #d9bfb8; position: relative; width: 40px; height: 48px; background: #7d6070; box-shadow: -4px 0 #7d6070, 4px 0 #7d6070, 0 4px #4d3a4c; }
+.typing i::before { content: ""; position: absolute; left: 0; top: -8px; width: 40px; height: 40px; background: var(--top); box-shadow: -4px 0 var(--edge), 4px 0 var(--edge), 0 4px var(--edge), 0 -4px var(--top); }
+.typing i:first-child { --top: #e8437b; --edge: #a92c5a; }
+.boot p { display: none; }
+.boot.broke p { display: block; padding: 0 24px; }
+.boot.broke .typing { display: none; }

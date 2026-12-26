@@ -1,0 +1,38 @@
+# Made by `npm run bundle`. GitHub makes its own for the page.
+/dist/
+/dist-new/
+
+# The opening film as a video: 108 MB, which is more than GitHub takes. The game plays it live.
+/video/
+
+# Working notes and the pages that compare caps with photos. The game doesn't need them, and they stay private.
+/research_notes/
+/reports/
+/dev/
+
+# Dependencies. There are none so far.
+node_modules/
+
+# Pictures and saves from trying things out
+/t-*.png
+/fix/
+
+# Crash dumps, logs and temporary files
+*.stackdump
+*.log
+*.tmp
+*.bak
+
+# Never to be shared
+.env
+.env.*
+*.pem
+*.key
+
+# Editors, tools and systems
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
