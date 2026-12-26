@@ -4,18 +4,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import * as G from '../src/season.js';
-import { broughtBy, comingUp, stops } from '../src/meetup.js';
-import { CASES } from '../src/cases.js';
-import { LEAST, facing, labelAt, lapAt, planOf } from '../src/hall-map.js';
-import { FIRST_EIGHT, VENUES, tourOf, venueOf } from '../src/venues.js';
-import { alive } from '../src/hall-life.js';
-import { layBoards } from '../src/hall-boards.js';
-import { hallColours } from '../src/hall-colours.js';
-import { lightAt } from '../src/room-paint.js';
-import { kitFor } from '../src/kits.js';
-import { KEYSETS } from '../src/keysets.js';
-import { LAYOUTS } from '../src/boards.js';
+import * as G from '../src/season/season.js';
+import { broughtBy, comingUp, stops } from '../src/meetup/meetup.js';
+import { CASES } from '../src/gear/cases.js';
+import { LEAST, facing, labelAt, lapAt, planOf } from '../src/meetup/hall/hall-map.js';
+import { FIRST_EIGHT, VENUES, tourOf, venueOf } from '../src/meetup/hall/venues.js';
+import { alive } from '../src/meetup/hall/hall-life.js';
+import { layBoards } from '../src/meetup/hall/hall-boards.js';
+import { hallColours } from '../src/meetup/hall/hall-colours.js';
+import { lightAt } from '../src/room/room-paint.js';
+import { kitFor } from '../src/season/kits.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { LAYOUTS } from '../src/gear/boards/boards.js';
 
 /** A season that has just got to a meetup. */
 function meetup(seed, week) {
@@ -81,7 +81,7 @@ test('some of the people at a meetup talk about where they are', () => {
 
 test('what moves at a venue stays in the picture, behind whoever is in front, and still when it should be', () => {
   for (const id of Object.keys(VENUES)) {
-    const file = new URL(`../venues/${id}.bin`, import.meta.url);
+    const file = new URL(`../assets/venues/${id}.bin`, import.meta.url);
     if (!existsSync(file)) continue;
     const plan = planOf(id), { w, h } = plan.view, kit = kitFor(3), n = w * h, far = new Float32Array(n).fill(-50), near = new Float32Array(n).fill(1e4);
     // Every other strip of the picture has nothing in it, as it has outside a room.
@@ -221,15 +221,15 @@ const head = (name) => {
   return h;
 };
 
-test('everybody has been drawn in every pose they take', { skip: !existsSync(new URL('../folk.bin', import.meta.url)) }, () => {
-  const folk = head('folk.bin'), crowd = head('crowd.bin'), live = ['none', 'sky', 'fairy'];
+test('everybody has been drawn in every pose they take', { skip: !existsSync(new URL('../assets/folk.bin', import.meta.url)) }, () => {
+  const folk = head('assets/folk.bin'), crowd = head('assets/crowd.bin'), live = ['none', 'sky', 'fairy'];
   for (const P of PLANS) {
-    const H = head(`venues/${P.id}.bin`), palette = hallColours(kitFor(1), P.id);
+    const H = head(`assets/venues/${P.id}.bin`), palette = hallColours(kitFor(1), P.id);
     assert.deepEqual([H.w, H.h], [P.view.w, P.view.h]);
     for (let i = 0; i < P.boards.length; i++) assert.ok(H.mats.includes(`slab${i}`));
     for (const m of H.mats.slice(H.mats.indexOf('signA'))) assert.ok(/^slab/.test(m) || live.includes(m) || palette[m], `${m} has no colour`);
   }
-  const code = readFileSync(new URL('../src/hall.js', import.meta.url), 'utf8'), has = new Set(folk.sprites.map((s) => s.name)), plain = folk.sprites.map((s) => s.name).filter((n) => !n.includes('/')), poses = [...new Set(plain.map((n) => n.split('-')[1]))];
+  const code = readFileSync(new URL('../src/meetup/hall/hall.js', import.meta.url), 'utf8'), has = new Set(folk.sprites.map((s) => s.name)), plain = folk.sprites.map((s) => s.name).filter((n) => !n.includes('/')), poses = [...new Set(plain.map((n) => n.split('-')[1]))];
   for (const dir of 'NESW') for (const pose of poses) assert.ok(has.has(`${dir}-${dir === 'N' ? folk.behind[pose] ?? pose : pose}`), `${dir} ${pose}`);
   // Every act in the hall is a pose, or is played with some.
   const [acts, played] = ['ACTS', 'POSES'].map((name) => code.slice(code.indexOf(`const ${name} = {`), code.indexOf('\n};', code.indexOf(`const ${name} = {`))));

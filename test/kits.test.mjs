@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { KITS, contrast, paletteOf } from '../src/kits.js';
+import { KITS, contrast, paletteOf } from '../src/season/kits.js';
 
 test('text is readable in every keyset (WCAG AA, 4.5 to 1)', () => {
   for (const kit of KITS) {

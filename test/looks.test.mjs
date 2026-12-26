@@ -2,18 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { BEARDS, COVERED, CUTS, DYES, FLAT, HAIRS, LOOKS, PARTS, SKINS, UPRIGHT, USUAL, WEAR, anyLook, cast, clothes, dressed, layersOf, readLook } from '../src/looks.js';
-import { colours, unpack } from '../src/room-paint.js';
-import { BARE, putOver, wearing } from '../src/wardrobe.js';
-import { KITS } from '../src/kits.js';
-import { deskKeys } from '../src/setart.js';
-import { KEYSETS } from '../src/keysets.js';
+import { BEARDS, COVERED, CUTS, DYES, FLAT, HAIRS, LOOKS, PARTS, SKINS, UPRIGHT, USUAL, WEAR, anyLook, cast, clothes, dressed, layersOf, readLook } from '../src/room/looks.js';
+import { colours, unpack } from '../src/room/room-paint.js';
+import { BARE, putOver, wearing } from '../src/room/wardrobe.js';
+import { KITS } from '../src/season/kits.js';
+import { deskKeys } from '../src/gear/keysets/setart.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
 
 const load = (name) => {
   const raw = readFileSync(new URL(`../${name}`, import.meta.url)), file = raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw;
   return unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
 };
-const room = load('room.bin'), you = load('you.bin').sprites, ids = (list) => list.map(([id]) => id);
+const room = load('assets/room.bin'), you = load('assets/you.bin').sprites, ids = (list) => list.map(([id]) => id);
 const dice = (n = 0) => () => (n = (n * 16807 + 11) % 2147483647) / 2147483647;
 /** Every layer that some look needs. */
 const every = (desk) => new Set(Object.keys(WEAR.head).flatMap((head) => ids(CUTS).flatMap((cut) => layersOf({ ...USUAL, head: [head, 'week'], cut }, desk)))
@@ -74,14 +74,14 @@ test('a crowd is a mix of people, and the same ones each time', () => {
 });
 
 test('each layer is drawn everywhere people are: at the desk, at a meetup, up close and in the mirror', () => {
-  const folk = load('folk.bin'), crowd = load('crowd.bin'), filmed = load('filmfolk.bin'), mirror = load('wear/mirror.bin'), poses = ['typeA', ...Object.keys(you)];
+  const folk = load('assets/folk.bin'), crowd = load('assets/crowd.bin'), filmed = load('assets/filmfolk.bin'), mirror = load('assets/wear/mirror.bin'), poses = ['typeA', ...Object.keys(you)];
   for (const F of [folk, crowd, filmed, mirror]) {
     assert.deepEqual(F.mats.slice(0, room.mats.length), room.mats);
     const drawn = new Set(Object.keys(F.sprites).filter((s) => s.includes('/')).map((s) => s.split('/')[0]));
     for (const layer of every(false)) if (F !== crowd || !/skirt|apron/.test(layer)) assert.ok(drawn.has(layer), `${layer} is missing`);
   }
   for (const layer of every(true)) {
-    const desk = load(`wear/${layer}-desk.bin`);
+    const desk = load(`assets/wear/${layer}-desk.bin`);
     assert.deepEqual(desk.mats, room.mats, layer);
     for (const pose in desk.sprites) assert.ok(poses.includes(pose), `${layer} in ${pose}`);
     if (layer === 'bare') { assert.equal(Object.keys(desk.sprites).length, poses.length); assert.ok(desk.sprites.typeA.head, 'the pose the room is drawn with says where the head is'); }
@@ -90,7 +90,7 @@ test('each layer is drawn everywhere people are: at the desk, at a meetup, up cl
 
 // The lights on a headset are painted live.
 test('whatever is drawn on somebody has a colour', () => {
-  const mirror = load('wear/mirror.bin'), random = dice(5);
+  const mirror = load('assets/wear/mirror.bin'), random = dice(5);
   for (let i = 0; i < 400; i++) {
     const look = anyLook(random), palette = colours(KITS[i % KITS.length], dressed(look)), on = new Set(wearing(mirror, String(i % mirror.turns), look).mat);
     for (const m of on) if (m && mirror.mats[m] !== 'led') { const zone = mirror.mats[m]; assert.match(palette[zone] ?? palette[zone.split(':')[0]] ?? 'none', /^#[0-9a-f]{6}$/, `${zone} on ${JSON.stringify(look)}`); }

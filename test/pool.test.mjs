@@ -22,7 +22,7 @@ async function poolFor(cores) {
   made.length = 0;
   globalThis.Worker = Pretend;
   Object.defineProperty(globalThis, 'navigator', { value: { hardwareConcurrency: cores }, configurable: true });
-  return import(`../src/pool.js?${++fresh}`);
+  return import(`../src/render/pool.js?${++fresh}`);
 }
 const slow = (name, urgent = true, done = () => {}) => ({ urgent, name, ask: { kind: 'view', name }, done });
 const asked = () => made.map((w) => w.got.filter((m) => m.kind === 'view').map((m) => m.name));

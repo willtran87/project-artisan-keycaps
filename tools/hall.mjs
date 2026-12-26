@@ -1,6 +1,6 @@
 // Models the meetups and bakes them: node tools/hall.mjs
 //
-// venues/   a picture of each venue, with its tables. src/venues.js says where everything
+// venues/   a picture of each venue, with its tables. src/meetup/hall/venues.js says where everything
 //           goes in it, and STYLE below what it looks like
 // folk.bin  the people who walk around in them, seen from the same side
 // filmfolk.bin  the same people from the front, standing, for the opening film
@@ -15,18 +15,18 @@ import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
 import { gzipSync } from 'node:zlib';
-import { pixelsOf } from '../src/legend.js';
-import { BARE } from '../src/wardrobe.js';
+import { pixelsOf } from '../src/ui/legend.js';
+import { BARE } from '../src/room/wardrobe.js';
 import { HIT, LAYERS, M, MATS as ROOM_MATS, PLAIN, SEAT, add, ball, box, boxOf, egg, group, len, limb, look, map, person, post, setScene, spin, through, trace, unit, write } from './room.mjs';
-import { VENUES } from '../src/venues.js';
-import { WHEEL } from '../src/hall-life.js';
-import { C, PERSON, R, SCALE, SLAB, TOP, U, planOf } from '../src/hall-map.js';
+import { VENUES } from '../src/meetup/hall/venues.js';
+import { WHEEL } from '../src/meetup/hall/hall-life.js';
+import { C, PERSON, R, SCALE, SLAB, TOP, U, planOf } from '../src/meetup/hall/hall-map.js';
 
 const { min, max, abs, hypot, sin, cos, floor, round, sqrt, PI } = Math;
 
 const SLABS = 25;                                                // as many keyboards as the biggest venue has
 // The ones in GLOW make their own light. What is behind a place, such as the sky or the sea, is painted with backA to backF.
-const GLOW = ['neonA', 'neonB', 'neonC', 'neonD', 'warm', 'cold', 'backA', 'backB', 'backC', 'backD', 'backE', 'backF'];                        // no more than 254 materials in all: src/wardrobe.js keeps 255 for itself
+const GLOW = ['neonA', 'neonB', 'neonC', 'neonD', 'warm', 'cold', 'backA', 'backB', 'backC', 'backD', 'backE', 'backF'];                        // no more than 254 materials in all: src/room/wardrobe.js keeps 255 for itself
 const EXTRA = ['signA', 'signB', 'runner', 'runnerB', 'cloth', 'cloth2', 'cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6', 'night', 'steel', 'skirting', 'paper', 'stand', 'drapeA', 'drapeB', 'stage', 'wallB', 'floorB', 'path', 'leafB', 'bark', 'stone', 'gold', 'chalk', 'shade', 'books', 'cart', 'bone', 'toneA', 'toneB', 'toneC', 'toneD', 'ice', 'iceB', ...GLOW, ...Array.from({ length: SLABS }, (_, i) => `slab${i}`)];
 const MATS = [...ROOM_MATS, ...EXTRA], N = Object.fromEntries(EXTRA.map((m, i) => [m, ROOM_MATS.length + i])), LIT = GLOW.map((m) => N[m]);
 const CAPS = ['cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6'].map((m) => N[m]), BOOKS = [M.bookA, M.bookB, M.bookC, N.books, N.cap4, M.posterA, M.leaf, N.cap2, M.bookC];
@@ -205,7 +205,7 @@ const ON = {
     for (const s of [-1, 1]) { const [v, n] = spin(y + 0.04, z - 0.03, 0.12); add(box(x - 0.86 - s * 0.085, v, n - abs(x - 0.86) * 0.06, 0.082, 0.12, 0.014, 0.004), abs(((v + 1) * 32) % 1 - 0.5) < 0.16 && abs(x - 0.86 - s * 0.085) < 0.06 ? N.toneD : N.paper); }
     add(limb(x, y, z, [0.98, -0.1, 0.05], [1.04, 0.04, 0.05], 0.008), N.toneB);
   },
-  // Lights, music and a very small chance. What hangs in it is in src/hall-life.js.
+  // Lights, music and a very small chance. What hangs in it is in src/meetup/hall/hall-life.js.
   claw: (x, y, z) => {
     for (const s of [-1, 1]) for (const e of [-1, 1]) add(box(x - s * 0.56, y - e * 0.34, z - 0.5, 0.03, 0.03, 0.5, 0.006), N.neonB);
     add(box(x, y - 0.35, z - 0.5, 0.56, 0.012, 0.48), floor((x + z + 9) * 5) % 2 ? N.backD : N.backC); add(box(x, y, z - 0.02, 0.58, 0.36, 0.025, 0.008), N.toneA);
@@ -435,7 +435,7 @@ const PROPS = {
     }
   }),
   // --- the places that came later ---
-  // Two washing machines, one on the other. src/hall-life.js turns what is in them.
+  // Two washing machines, one on the other. src/meetup/hall/hall-life.js turns what is in them.
   washer: (p) => around(p, 0.05, 1.64, (wx, wy, z) => {
     const [a, b] = turned(p, wx, wy), k = z > 0.8 ? 1 : 0, v = z - k * 0.8, r = hypot(a, v - 0.36);
     add(box(a, b, v - 0.395, 0.345, 0.32, 0.39, 0.02), M.white);
@@ -473,7 +473,7 @@ const PROPS = {
       along(y, p.d - 0.05, 0.052, (dy, j) => { const c = chance(i * 7 + p.x, j * 3 + p.y), u = x - at, v = z - 0.56 - c * 0.05; add(box(u, y - dy + v * 0.18, v, 0.125, 0.012, 0.125, 0.003) * 0.85, hypot(u, v) < 0.05 + c * 0.04 ? CAPS[floor(c * 31) % 6] : [N.paper, M.ink, N.cap4, N.cap2, N.cap5, M.white, N.toneA][floor(c * 97) % 7]); });
     });
   }),
-  // Two turntables and a mixer. The records go round in src/hall-life.js.
+  // Two turntables and a mixer. The records go round in src/meetup/hall/hall-life.js.
   deck: (p) => around(p, 0.06, TOP + 0.4, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, h = z - 0.72;
     add(box(x, y, h + 0.02, p.w + 0.03, p.d + 0.03, 0.025, 0.008), M.wood);
@@ -541,7 +541,7 @@ const PROPS = {
     add(limb(x, y, h, [-0.1, 0.24, 0], [-0.22, 0.2, 0.4], 0.014), M.white); add(limb(x, y, h, [-0.22, 0.2, 0.4], [-0.45, 0, 0.5], 0.014), M.white); add(post(x + 0.47, y + 0.03, h - 0.49, 0.1, 0.022, 0.01), h < 0.48 ? N.warm : M.white);
     along(x + 1.3, 0.42, 0.17, (at, i) => { const k = max(0, min(1, floor(h / 0.12))); add(box(x + 1.3 - at, y - 0.17, h - 0.06 - k * 0.12, 0.076, 0.08, 0.054, 0.006), y - 0.17 < -0.07 && abs(h - 0.05 - k * 0.12) < 0.025 ? N.paper : CAPS[(i + k * 2) % 6]); });
   }),
-  // Three printers. What they print grows in src/hall-life.js.
+  // Three printers. What they print grows in src/meetup/hall/hall-life.js.
   printers: (p) => around(p, 0.05, TOP + 0.85, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, h = z - TOP;
     add(box(x, y, h + 0.02, p.w, p.d, 0.02, 0.006), M.white); add(box(x, y, z - 0.2, p.w - 0.04, p.d - 0.04, 0.014, 0.004), M.white);
@@ -577,7 +577,7 @@ const PROPS = {
     for (const s of [-1, 1]) add(box(x - 0.3 - s * 0.075, y + 0.05, z - 0.66, 0.012, 0.03, 0.07, 0.004), N.steel);
     giant(x - 0.3, y + 0.05, z - 0.52, 0.085, M.accent);
   }),
-  // Three lanes. The pins and the balls are in src/hall-life.js, because they don't stay where they are.
+  // Three lanes. The pins and the balls are in src/meetup/hall/hall-life.js, because they don't stay where they are.
   lanes: (p) => around(p, 0.03, 1.25, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y;
     add(box(x, y, z - 0.03, p.w, p.d, 0.03, 0.006), M.dark);
@@ -618,7 +618,7 @@ const PROPS = {
     add(max(q - 0.3, abs(z - 0.67) - 0.02), q < 0.05 ? M.dark : abs(((Math.atan2(y - 0.02, x) + 7) * 0.8) % 1 - 0.5) < 0.2 || abs(q - 0.27) < 0.02 ? N.steel : M.ink);
     for (const s of [-1, 1]) add(box(x - s * (p.w - 0.08), y, z - 0.03, 0.05, p.d, 0.03), M.dark); add(limb(x, y, z, [p.w - 0.1, p.d - 0.1, 0.1], [p.w - 0.1, p.d + 0.02, 0.05], 0.03), M.dark);
   }),
-  // The flames are in src/hall-life.js.
+  // The flames are in src/meetup/hall/hall-life.js.
   firepit: (p) => around({ x: p.x, y: p.y, r: 0.45 }, 0, 0.5, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, r = hypot(x, y), a = Math.atan2(y, x);
     add(max(abs(r - 0.36) - 0.07, abs(z - 0.14) - 0.14) * 0.95, abs(((a + 7) * 2.4 + floor(z / 0.1) * 0.5) % 1 - 0.5) > 0.42 || (z / 0.1) % 1 < 0.14 ? M.dark : N.stone); add(max(r - 0.32, abs(z - 0.1) - 0.02), chance(floor(x * 20), floor(y * 20)) > 0.4 ? N.warm : N.cap1);
@@ -674,7 +674,7 @@ const PROPS = {
       for (const [a, b] of [[-0.09, -0.08], [0.08, -0.12], [0, 0.04]]) if (chance(i + a * 50, p.x) > 0.35) { add(limb(u, v, z, [a * 0.4, b * 0.4, 0.2], [a, b, h + 0.12], 0.009), M.leaf); add(egg(u - a, v - b, z - h - 0.15, 0.05, 0.05, 0.04) * 0.8, CAPS[(i * 2 + floor(p.x + 20)) % 5]); }
     });
   }),
-  // Still water with a kerb to sit on. `holds` is lilies or rays, and both have company in src/hall-life.js.
+  // Still water with a kerb to sit on. `holds` is lilies or rays, and both have company in src/meetup/hall/hall-life.js.
   pond: (p) => around(p, 0.06, 0.6, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, tall = p.holds === 'rays' ? 0.42 : 0.26, c = 0.35, edge = (by) => hypot(max(0, abs(x) - p.w + c), max(0, abs(y) - p.d + c)) - c + by, wave = sin(x * 9 + sin(y * 7) * 1.6) + sin(y * 11 - x * 3);
     add(max(edge(0), -edge(0.13), abs(z - tall / 2) - tall / 2) * 0.95, z > tall - 0.05 ? N.stone : p.holds === 'rays' ? N.toneB : abs(((Math.atan2(y, x) + 7) * 5 + floor(z / 0.09) * 0.5) % 1 - 0.5) > 0.44 || (z / 0.09) % 1 < 0.12 ? N.wallB : N.stone);
@@ -697,7 +697,7 @@ const PROPS = {
     add(max(box(x, y, z - 0.88, 0.42, 0.38, 0.82, 0.006), roof), z < 0.12 ? M.dark : max(abs(x) - 0.2, z - 1.12) < 0 && y < 0 ? (abs(abs(x) - 0.19) < 0.022 || abs(z - 1.1) < 0.022 ? M.white : hypot(x - 0.12, z - 0.62) < 0.03 ? N.gold : m) : floor((x + y + 9) * 9) % 2 ? m : N.paper);
     add(max(abs(roof - 0.03) - 0.025, abs(x) - 0.5, abs(y) - 0.44) * 0.75, y < -0.41 ? M.white : m); add(max(hypot(x, z - 1.36) - 0.08, abs(y + 0.39) - 0.01), M.ink);
   }),
-  // Water from floor to ceiling. What floats in it is in src/hall-life.js.
+  // Water from floor to ceiling. What floats in it is in src/meetup/hall/hall-life.js.
   jelly: (p) => around({ x: p.x, y: p.y, r: 0.42 }, 0, 2.1, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y;
     add(post(x, y, z - 0.18, 0.4, 0.18, 0.03), z > 0.3 ? N.steel : M.dark); add(post(x, y, z - 1.95, 0.4, 0.1, 0.03), M.dark); add(post(x, y, z - 1.1, 0.34, 0.76), x < -0.22 && abs(((z + 2) * 1.0) % 1 - 0.5) < 0.42 ? N.backA : band([N.backD, N.backC, N.backB], (z - 0.35) / 1.5, wx, z));
@@ -737,13 +737,13 @@ const PROPS = {
     if (p.n === 1) { add((hypot(hypot(x, y) - 0.17, h - 0.06) - 0.06 - 0.012 * sin(Math.atan2(y, x) * 17)) * 0.8, N.bark); for (const [a, b] of [[-0.08, 0], [0.08, 0.03], [0, -0.08]]) add(egg(x - a, y - b, h - 0.13, 0.065, 0.065, 0.1) * 0.8, abs(sin(x * 41) * sin(h * 37 + y * 20)) > 0.75 ? N.shade : N.bone); }
     if (p.n === 2) for (const [a, b, t, s] of [[0, 0, 0.42, 0.085], [0.1, 0.1, 0.27, 0.06], [-0.09, 0.13, 0.32, 0.065], [0.05, -0.15, 0.22, 0.06], [-0.1, -0.12, 0.18, 0.05]]) add(max(abs(x - a - h * a) + abs(y - b - h * b) - s * 1.3, h - t + (abs(x - a) + abs(y - b)) * 1.2, -h) * 0.55, x - a < 0 ? N.cap5 : N.neonA);
   }),
-  // The ball of it is in src/hall-life.js, on a wire from a very high ceiling.
+  // The ball of it is in src/meetup/hall/hall-life.js, on a wire from a very high ceiling.
   pendulum: (p) => around({ x: p.x, y: p.y, r: 0.84 }, 0, 0.5, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, r = hypot(x, y), a = Math.atan2(y, x), t = (((a / (2 * PI)) * 24) % 1 + 1) % 1;
     add(max(r - 0.72, abs(z - 0.03) - 0.03), abs(r - 0.6) < 0.02 || (r < 0.6 && min(abs(x * 0.7 - y * 0.7), abs(x * 0.7 + y * 0.7), abs(x), abs(y)) < 0.012) ? N.gold : r < 0.6 ? N.toneB : N.stone);
     add(max(abs(r - 0.76) - 0.035, abs(z - 0.17) - 0.17) * 0.95, z > 0.31 ? N.gold : N.toneA); add(max(hypot((t - 0.5) * r * 0.26, r - 0.56) - 0.014, abs(z - 0.1) - 0.05), N.gold);
   }),
-  // Somebody's supper, and somebody cooking it. The steam is in src/hall-life.js.
+  // Somebody's supper, and somebody cooking it. The steam is in src/meetup/hall/hall-life.js.
   stall: (p) => around(p, 0.22, 2.0, (wx, wy, z) => {
     const [a, b] = turned(p, wx, wy), h = z - 0.68, W = 0.84, m = [N.cap1, N.cap4][p.n % 2], v = b + 0.12;
     add(box(a, b, z - 0.33, W, 0.38, 0.33, 0.01), z < 0.06 ? M.dark : b < 0 && z > 0.5 - 0.05 * abs(sin(a * 11)) ? N.paper : m); add(box(a, b, h + 0.01, W + 0.02, 0.41, 0.022, 0.008), M.wood);
@@ -827,7 +827,7 @@ const PROPS = {
     kitty(x + 0.18, y - 0.08, z - 1.57, ...COATS.grey); kitty(x - 0.24, y - 0.03, z - 1.02, ...COATS.ginger, true, true);
     add(limb(x, y, z, [0.42, -0.02, 0.97], [0.44, -0.06, 0.68], 0.006), M.wire); add(ball(x - 0.44, y + 0.06, z - 0.64, 0.045), N.cap1);
   }),
-  // Goes round all night. What is on it is in src/hall-life.js.
+  // Goes round all night. What is on it is in src/meetup/hall/hall-life.js.
   belt: (p) => around(p, 0.06, 1.25, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, D = p.d;
     add(box(x, y, z - 0.55, p.w - 0.06, D, 0.05, 0.03), z > 0.585 ? M.dark : M.ink); for (const s of [-1, 1]) add(box(x - s * (p.w - 0.03), y, z - 0.57, 0.03, D, 0.075, 0.01), abs(((y + 9) * 4) % 1 - 0.5) < 0.12 ? N.steel : N.toneA);
@@ -853,7 +853,7 @@ const PROPS = {
     const x = wx - p.x, y = wy - p.y;
     [[-0.22, 0.08, 0.27, 0.34, N.toneD], [0.23, 0.1, 0.25, 0.3, M.card], [0.02, -0.16, 0.25, 0.27, N.toneD]].forEach(([a, b, r, h, m], i) => { const u = x - a, v = y - b; add(egg(u, v, z - h * 0.8, r * (1 - z * 0.12), r * 0.85, h) * 0.75 + 0.008 * sin(u * 30) * sin(z * 24), i === 2 && v < 0 && MAIL(u, z - 0.24) ? N.toneB : m); add(post(u, v, z - h * 1.72, 0.055, 0.035, 0.02), N.toneA); add(egg(u, v, z - h * 1.72 - 0.08, 0.1, 0.085, 0.055) * 0.8, m); });
   }),
-  // Built in 1893, and still going round. The horses are in src/hall-life.js, because they won't stand still.
+  // Built in 1893, and still going round. The horses are in src/meetup/hall/hall-life.js, because they won't stand still.
   gallopers: (p) => around(p, 0.12, 2.75, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, r = hypot(x, y), a = Math.atan2(y, x), R = p.r, part = floor(((a + PI) / (2 * PI)) * 16) % 2, u = ((a + PI) / (2 * PI)) * 16 % 1;
     add(post(x, y, z - 0.12, R, 0.12, 0.02), z > 0.225 ? (r > R - 0.1 ? N.gold : floor(r * 7) % 2 ? M.wood : N.bark) : abs(z - 0.12) < 0.05 && abs(u - 0.5) < 0.28 ? N.toneC : N.toneA);
@@ -877,7 +877,7 @@ const PROPS = {
     for (let k = 0; k < 7; k++) { const a = k * 2.4 + i, q = 0.12 + (k % 3) * 0.07, h = 1.32 + ((k * 5) % 7) * 0.075, tx = cos(a) * q, ty = sin(a) * q; add(limb(x, y, z, [0, 0, 0.14], [tx, ty, h - 0.13], 0.005), M.wire); add(egg(x - tx, y - ty, z - h, 0.105, 0.105, 0.13) * 0.85, [N.cap1, N.cap2, N.cap4, N.neonA, N.cap3, N.cap5, N.toneC][k]); }
   }),
   // --- the workshop and the studio ---
-  // Squeezes the bubbles out. The needle on it is in src/hall-life.js.
+  // Squeezes the bubbles out. The needle on it is in src/meetup/hall/hall-life.js.
   pressure: (p) => around({ x: p.x, y: p.y, r: 0.42 }, 0, 1.3, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, r = hypot(x, y), a = Math.atan2(y, x);
     for (const b of [0.6, 2.2, 3.9, 5.5]) add(limb(x, y, z, [cos(b) * 0.24, sin(b) * 0.24, 0.2], [cos(b) * 0.3, sin(b) * 0.3, 0], 0.022), M.dark);
@@ -887,7 +887,7 @@ const PROPS = {
     add(post(x, y, z - 1.0, 0.018, 0.07), N.steel); add(max(hypot(x, z - 1.13) - 0.1, abs(y + 0.02) - 0.03), y < -0.02 ? (hypot(x, z - 1.13) > 0.082 ? M.dark : x > 0.045 && z > 1.1 ? N.cap1 : N.paper) : M.dark);
     add(limb(x, y, z, [0.02, 0.02, 1.0], [0.24, 0.1, 1.02], 0.018), N.steel); add(limb(x, y, z, [0.24, 0.1, 1.02], [0.38, 0.2, 0.4], 0.02), N.cap1);
   }),
-  // Two minutes in here and it is hard. The light in it comes and goes in src/hall-life.js.
+  // Two minutes in here and it is hard. The light in it comes and goes in src/meetup/hall/hall-life.js.
   uvbox: (p) => around(p, 0.04, 1.3, (wx, wy, z) => {
     const [a, b] = turned(p, wx, wy), f = b + 0.27, in_ = max(abs(a) - 0.36, abs(z - 0.88) - 0.25);
     add(box(a, b, z - 0.3, 0.44, 0.27, 0.3, 0.012), z < 0.07 ? M.dark : abs(a) < 0.012 ? M.dark : abs(abs(a) - 0.1) < 0.02 && abs(z - 0.42) < 0.05 ? N.steel : N.toneB);
@@ -895,7 +895,7 @@ const PROPS = {
     if (z > 0.6) { add(post(a, b, z - 0.655, 0.2, 0.012), M.dark); for (let i = 0; i < 3; i++) giant(a - 0.11 * cos(i * 2.1), b - 0.1 * sin(i * 2.1), z - 0.667, 0.065, [N.cap1, N.cap3, N.cap2][i]); }
     add(box(a - 0.36, f + 0.01, z - 1.22, 0.05, 0.012, 0.02), N.neonD);
   }),
-  // The wheel that takes the edges off. It turns in src/hall-life.js.
+  // The wheel that takes the edges off. It turns in src/meetup/hall/hall-life.js.
   buffer: (p) => around(p, 0.05, 1.2, (wx, wy, z) => {
     const [a, b] = turned(p, wx, wy);
     add(box(a, b, z - 0.62, 0.4, 0.28, 0.025, 0.008), M.wood); for (const s of [-1, 1]) for (const e of [-1, 1]) add(box(a - s * 0.36, b - e * 0.24, z - 0.3, 0.025, 0.025, 0.3), M.metal);
@@ -903,7 +903,7 @@ const PROPS = {
     for (const s of [-1, 1]) { const r = hypot(b, z - 0.84); add(max(r - 0.16, abs(a - s * 0.28) - 0.05) * 0.9, r < 0.04 ? N.steel : s < 0 ? N.paper : N.toneA); }
     if (z < 0.6) add(box(a, b, z - 0.2, 0.3, 0.2, 0.012), M.metal); add(box(a + 0.1, b, z - 0.31, 0.14, 0.14, 0.1, 0.01), N.cap4);
   }),
-  // Four drums, two cymbals and nobody allowed near them. The cymbals shiver in src/hall-life.js.
+  // Four drums, two cymbals and nobody allowed near them. The cymbals shiver in src/meetup/hall/hall-life.js.
   drumkit: (p) => around(p, 0.12, 1.35, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, shell = (u, v, w, r, d, m) => { const q = hypot(u, v); add(max(q - r, abs(w) - d) * 0.95, abs(w) > d - 0.022 ? (q > r - 0.025 ? N.steel : N.paper) : abs(abs(w) - d + 0.04) < 0.012 ? N.steel : m); };
     { const v = z - 0.33, q = hypot(x, v); add(max(q - 0.33, abs(y + 0.16) - 0.19) * 0.95, y < -0.33 ? (q > 0.295 ? N.cap2 : q < 0.13 && abs(x) < 0.1 + v * -0.2 && abs(v) < 0.09 ? N.cap1 : N.paper) : q > 0.31 && abs(abs(y + 0.16) - 0.16) < 0.02 ? N.steel : N.cap1); }
@@ -966,7 +966,7 @@ const PROPS = {
     add(limb(x, y, z, [a[0] + 0.3, a[1] + 0.05, a[2] + 0.38], [a[0] + 0.66, a[1] + 0.68, a[2] + 0.92], 0.05), N.steel); add(ball(x + 0.36, y - 0.6, z - 0.92, 0.12), M.dark); add(limb(x, y, z, [-0.36, 0.6, 0.92], [0, 0, 1.4], 0.025), N.steel);
     const wheel = hypot(x - 0.42, z - 0.95); add(max(abs(wheel - 0.15) - 0.018, abs(y + 0.36) - 0.018), N.gold); add(max(min(abs(x - 0.42), abs(z - 0.95)) - 0.01, wheel - 0.15, abs(y + 0.36) - 0.01), N.gold);
   }),
-  // The planets themselves go round in src/hall-life.js.
+  // The planets themselves go round in src/meetup/hall/hall-life.js.
   orrery: (p) => around({ x: p.x, y: p.y, r: 0.5 }, 0, 1.35, (wx, wy, z) => { const x = wx - p.x, y = wy - p.y, r = hypot(x, y); for (const a of [0.5, 2.6, 4.7]) add(limb(x, y, z, [0, 0, 0.5], [cos(a) * 0.32, sin(a) * 0.32, 0.02], 0.026), N.bark); add(post(x, y, z - 0.68, 0.028, 0.26), N.gold); add(ball(x, y, z - 1.0, 0.115), N.warm); for (const q of [0.22, 0.33, 0.45]) add(hypot(r - q, z - 0.88) - 0.009, N.gold); add(max(min(abs(x), abs(y)) - 0.008, r - 0.45, abs(z - 0.88) - 0.008), N.gold); }),
 
   // --- the swimming pool ---
@@ -990,7 +990,7 @@ const PROPS = {
   divingboard: (p, i, Y, tall) => group(p.x - 0.35, Y - 1.35, tall - 0.35, p.x + 0.35, Y, tall + 0.4, (wx, wy, z) => { const x = wx - p.x, y = wy - Y; add(box(x, y + 0.65, z - tall + 0.02, 0.22, 0.65, 0.024, 0.01), abs(x) > 0.19 ? M.white : y < -1.24 ? N.cap1 : N.cap4); add(box(x, y + 0.12, z - tall + 0.12, 0.17, 0.1, 0.1, 0.01), M.white); for (const s of [-1, 1]) { add(limb(x, y, z, [s * 0.26, -0.03, tall + 0.3], [s * 0.26, -0.6, tall + 0.3], 0.018), N.steel); add(limb(x, y, z, [s * 0.26, -0.6, tall + 0.3], [s * 0.26, -0.6, tall], 0.018), N.steel); } }),
 
   // --- the ski lodge ---
-  // Open on two sides, so that both halves of the room get some of it. The fire is in src/hall-life.js.
+  // Open on two sides, so that both halves of the room get some of it. The fire is in src/meetup/hall/hall-life.js.
   hearth: (p, i, Y, tall) => group(p.x - 0.95, p.y - 0.95, 0, p.x + 0.95, p.y + 0.95, tall + 0.02, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, w = z < 1.3 ? 0.72 : 0.6, row = floor(z / 0.17), side = abs(x) > w - 0.03 ? y : x, at = ((side + 9 + chance(row) * 0.4) / 0.34) % 1, inner = max(box(x - 0.14, y + 0.14, z - 0.62, 0.72, 0.72, 0.4, 0.05), -9);
     add(max(box(x, y, z - tall / 2, w, w, tall / 2, 0.03), -inner), z > tall - 0.012 ? M.plinth : inner < 0.035 && z < 1.03 ? M.ink : (z / 0.17) % 1 < 0.11 || at < 0.07 ? N.wallB : chance(floor((side + 9 + chance(row) * 0.4) / 0.34), row) > 0.6 ? N.toneC : N.stone);
@@ -1065,7 +1065,7 @@ const PROPS = {
   lounger: (p) => around(p, 0.06, 0.9, (wx, wy, z) => { const x = wx - p.x, y = wy - p.y, m = abs(((x + 9) * 9) % 1 - 0.5) < 0.25 ? N.paper : p.x % 2 > 1 ? N.cap4 : N.cap1; add(box(x, y + 0.2, z - 0.3, 0.26, 0.5, 0.025, 0.012), m); { const [a, b] = spin(y - 0.28, z - 0.3, 0.85); add(box(x, a - 0.27, b, 0.26, 0.28, 0.025, 0.012), a > 0.38 ? N.paper : m); } for (const s of [-1, 1]) { add(limb(x, y, z, [s * 0.28, -0.7, 0.28], [s * 0.28, 0.3, 0.28], 0.02), M.wood); for (const e of [-0.6, 0.2]) add(limb(x, y, z, [s * 0.28, e, 0.28], [s * 0.28, e + 0.08, 0.01], 0.02), M.wood); add(limb(x, y, z, [s * 0.28, 0.28, 0.28], [s * 0.28, 0.6, 0.66], 0.02), M.wood); } }),
 
   // --- the hangar ---
-  // Built in 1938, and flown here by whoever is hosting. The propeller is in src/hall-life.js.
+  // Built in 1938, and flown here by whoever is hosting. The propeller is in src/meetup/hall/hall-life.js.
   plane: (p) => group(p.x - 3.75, p.y - 2.2, 0, p.x + 3.75, p.y + 2.35, 2.35, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, a = abs(x), t = max(0, min(1, (y + 0.6) / 2.6)), c = 1.0 + 0.16 * t, r = 0.44 - 0.31 * t, mid = max(-1.4, min(2.0, y)), body = len(x, y - mid, z - c) - r;
     add(body * 0.85, y > -0.85 && y < 0.35 && z > c + 0.12 + max(0, y) * 0.3 ? (abs(((y + 5) * 2.6) % 1 - 0.5) > 0.44 || a < 0.02 ? N.toneB : N.backA) : abs(z - c + 0.02) < 0.055 ? N.toneB : y > 0.72 && (y < 0.8 || (y > 0.88 && y < 0.92)) ? N.toneB : N.toneA);
@@ -1091,7 +1091,7 @@ const PROPS = {
   steps: (p) => around(p, 0.06, 1.4, (wx, wy, z) => { const x = wx - p.x, y = wy - p.y, k = max(0, min(3, floor((y + 0.5) / 0.25))); add(box(x, y + 0.375 - k * 0.25, z - 0.2 - k * 0.2, 0.27, 0.13, 0.016, 0.004), abs(y + 0.48 - k * 0.25) < 0.03 ? N.cap2 : N.steel); for (const s of [-1, 1]) { add(limb(x, y, z, [s * 0.27, -0.5, 0.18], [s * 0.27, 0.5, 0.82], 0.022), N.cap4); add(limb(x, y, z, [s * 0.27, 0.48, 0.02], [s * 0.27, 0.48, 1.3], 0.022), N.cap4); add(limb(x, y, z, [s * 0.27, -0.45, 0.02], [s * 0.27, -0.45, 0.72], 0.018), N.cap4); add(limb(x, y, z, [s * 0.27, -0.45, 0.72], [s * 0.27, 0.48, 1.3], 0.018), N.cap4); add(ball(x - s * 0.27, y - 0.48, z - 0.04, 0.04), M.dark); add(ball(x - s * 0.27, y + 0.45, z - 0.04, 0.04), M.dark); } }),
 
   // --- the ice arena ---
-  // Whoever is on it is in venues.js, as `laps`, and src/hall.js sends them round.
+  // Whoever is on it is in venues.js, as `laps`, and src/meetup/hall/hall.js sends them round.
   rink: (p) => around(p, 0.08, 0.5, (wx, wy, z) => {
     const x = wx - p.x, y = wy - p.y, c = 1.35, e = hypot(max(0, abs(x) - p.w + c), max(0, abs(y) - p.d + c)) - c + min(0, max(abs(x) - p.w + c, abs(y) - p.d + c)), r = hypot(x, y), end = hypot(abs(x) - 3.25, y);
     add(max(e, abs(z - 0.01) - 0.02), abs(x) < 0.05 || abs(abs(x) - 3.95) < 0.025 || r < 0.09 ? N.cap1 : abs(abs(x) - 1.7) < 0.06 || abs(r - 0.75) < 0.03 ? N.cap4 : abs(end - 0.5) < 0.025 ? N.cap1 : sin(x * 2.1 + sin(y * 1.7) * 2 + y) > 0.93 || abs(sin(x * 1.3 - y * 2.9)) < 0.02 ? N.iceB : N.ice);
@@ -1191,7 +1191,7 @@ function build(id) {
         if (head < 0.112) return z > 1.57 ? N.bark : N.toneD;
         if (abs(man) < 0.06 && z < 1.45 && z > 1.36) return N.toneD;
         if (abs(man) < 0.25 - max(0, z - 1.32) * 1.6 && z < 1.4) return N.toneB;
-        // the machines along the back of it. Their reels and needles are in src/hall-life.js
+        // the machines along the back of it. Their reels and needles are in src/meetup/hall/hall-life.js
         for (const m of [a + 0.42, a + 1.12]) if (abs(u - m) < 0.27 && z < 1.82) return max(abs(u - m) - 0.245, abs(z - 1.5) - 0.3) > 0 ? N.backE : N.backD;
         if (abs((u * 0.8 + z) % 1.4 - 0.2) < 0.03) return N.backC;
         return z > 1.86 ? N.backE : N.backF;
@@ -1231,7 +1231,7 @@ function build(id) {
       if (chance(floor(u * 22), floor(z * 22)) > 0.988) return N.backD;
       return band([N.backC, N.backC, N.backB, N.backA], (z - 1.0) / 1.5, u, z);
     },
-    // The big wheel, the helter-skelter and the tops of the tents. Its lights go round in src/hall-life.js.
+    // The big wheel, the helter-skelter and the tops of the tents. Its lights go round in src/meetup/hall/hall-life.js.
     fairground: (u, z) => {
       const hem = 0.5 - 0.035 * abs(sin(u * 9)); if (z < hem) return z > hem - 0.03 ? N.gold : floor((u + 30) * 2.2) % 2 ? N.toneA : N.wallB;
       const [cx, cz, big] = WHEEL, r = hypot(u - cx, z - cz), a = Math.atan2(z - cz, u - cx), spoke = abs(((a / PI) * 8 + 16) % 1 - 0.5);
@@ -1273,7 +1273,7 @@ function build(id) {
       return band([N.backF, N.backD, N.backC, N.backB, N.backA], up * 0.92 + ray, u, z);
     },
     // --- the eleven of late December ---
-    // Wood below and the night above, going past. The lights in it are in src/hall-life.js, which knows where the windows are.
+    // Wood below and the night above, going past. The lights in it are in src/meetup/hall/hall-life.js, which knows where the windows are.
     carriage: (u, z) => {
       const a = ((u + 31) / 1.55 % 1 - 0.5) * 1.55, b = 0.775 - abs(a), v = abs(z - 1.24), r = hypot(max(0, abs(a) - 0.44), max(0, v - 0.28)) - 0.12;
       if (r > 0.045) { if (z > 1.72) return z < 1.76 ? N.gold : N.toneB; if (b < 0.12 && z > 1.12 && z < 1.4) return hypot(b * 0.9, z - 1.3) < 0.075 ? N.warm : abs(z - 1.17) < 0.035 && b < 0.04 ? N.gold : M.wall; return z < 0.72 ? (z > 0.68 ? N.gold : abs(((u + 31) * 5.2) % 1 - 0.5) > 0.42 ? N.wallB : N.skirting) : b < 0.02 ? N.wallB : M.wall; }
@@ -1293,7 +1293,7 @@ function build(id) {
       if (b < 0.44 && k > 0.2) return speck > 0.78 ? N.backD : N.backE;
       return c < 0.36 - 0.16 * min(1, z / 2) + (z < 0.7 ? 0.5 : 0) ? (speck > 0.86 ? N.backE : N.backF) : band([N.backC, N.backB, N.backA, N.backA], (z - 0.4) / 2, u, z);
     },
-    // Panels, and a dome that starts at head height. The gap in it is drawn by src/hall-life.js, because it turns.
+    // Panels, and a dome that starts at head height. The gap in it is drawn by src/meetup/hall/hall-life.js, because it turns.
     dome: (u, z) => {
       if (z < 1.34) { const at = ((u + 30) / 0.72) % 1, v = (z - 0.1) / 1.1; return z > 1.27 ? N.gold : at < 0.035 || abs(max(abs(at - 0.517) - 0.38, abs(v - 0.5) - 0.42)) < 0.018 ? N.wallB : M.wall; }
       return abs(z - 1.4) < 0.03 ? N.steel : abs(((z + 0.02) / 0.42) % 1 - 0.5) > 0.475 ? N.toneD : N.toneC;
@@ -1305,7 +1305,7 @@ function build(id) {
       if ((lane < 0.15 && z < 1.75) || (lane < 0.42 && z > 1.32 && z < 1.6)) return gap ? N.wallB : N.toneA;
       return gap ? N.wallB : z < 1.95 ? (dot > 0.82 ? N.toneD : dot < 0.1 ? N.skirting : M.wall) : dot > 0.9 ? N.toneD : N.skirting;
     },
-    // Round logs, and the mountain. The snow that is falling and the cable car are in src/hall-life.js.
+    // Round logs, and the mountain. The snow that is falling and the cable car are in src/meetup/hall/hall-life.js.
     logs: (u, z, side) => {
       const wins = side ? [] : style.views, w = wins.find(([c, half]) => abs(u - c) < half + 0.09), lo = 0.95, hi = 2.12;
       if (w && z > lo - 0.09 && z < hi + 0.09) {
@@ -1347,7 +1347,7 @@ function build(id) {
       return band([N.backA, N.backB, N.backB, N.backC, N.backC], (z - line) / (TALL - line), u, z);
     },
     hull: (u, z) => (z < 0.34 ? N.toneB : z < 0.4 ? N.gold : (abs(((u + 30) / 1.3) % 1 - 0.5) > 0.49 && z < 2.2) || abs(z - 2.2) < 0.012 ? N.wallB : M.wall),
-    // Ribbed iron, with the doors open on the runway. What takes off is in src/hall-life.js.
+    // Ribbed iron, with the doors open on the runway. What takes off is in src/meetup/hall/hall-life.js.
     corrugated: (u, z, side) => {
       const [a, b] = side ? [99, 99] : style.doors, high = 2.55;
       if (u > a - 0.12 && u < b + 0.12 && z < high + 0.1) {
@@ -1581,7 +1581,7 @@ function build(id) {
     ...(style.flags ? [...Array.from({ length: 6 }, (_, i) => -Y + 1.05 + i * 1.95)].filter((y) => abs(y - DOOR.y) > 0.8).map((fy, i) => group(-X, fy - 0.4, 0.75, -X + 0.08, fy + 0.4, TALL, (x, y, z) => { const u = y - fy; add(max(box(x + X - 0.03, u, z - 1.5, 0.012, 0.36, 0.7, 0.004), 0.95 + abs(u) * 0.35 - z) * 0.9, hypot(u, z - 1.6) < 0.2 ? N.paper : abs(u) > 0.31 ? N.signB : [N.signA, N.cloth, N.cloth2][i % 3]); })) : []),
     ...(style.wall === 'facade' ? facade(X, Y, TALL) : []), ...(style.street ? street(X, Y, TALL, S0 - 0.3, style.sign) : []),
   ];
-  // Some only move, and are all in src/hall-life.js.
+  // Some only move, and are all in src/meetup/hall/hall-life.js.
   const things = props.flatMap((p, i) => PROPS[p.kind]?.(p, i, Y, TALL) ?? []);
   // Leaves all round a treehouse, and nothing under it.
   things.push(...(style.boughs ?? []).map(([bx, by, bz, r]) => group(bx - r - 0.1, by - r - 0.1, bz - r, bx + r + 0.1, by + r + 0.1, bz + r, (x, y, z) => add((len(x - bx, y - by, (z - bz) * 1.3) - r + 0.09 * sin(x * 11) * sin(y * 10 + 1) * sin(z * 12)) * 0.55, chance(floor(x * 13), floor(z * 13) + floor(y * 11) * 5) > 0.6 ? N.leafB : chance(floor(x * 9), floor(y * 9)) > 0.75 ? N.shade : M.leaf))));
@@ -1595,7 +1595,7 @@ function build(id) {
   })];
 
   // --- the tables ---
-  /** A sloping stand with a keyboard on it. Which keys are where depends on whose it is, so src/hall-boards.js paints them on afterwards. */
+  /** A sloping stand with a keyboard on it. Which keys are where depends on whose it is, so src/meetup/hall/hall-boards.js paints them on afterwards. */
   const slope = (b, x, y, z) => { const [s, n] = spin(y - b.at[1], z - b.at[2] - 0.03 - (SLAB.d / 2) * b.size * sin(SLAB.tilt), SLAB.tilt); return [(x - b.at[0]) / b.size, s / b.size, n / b.size]; };
   const rest = (b, x, y, z) => {
     const [u, v, n] = slope(b, x, y, z), half = SLAB.d / 2;
@@ -1871,7 +1871,7 @@ const standing = (pose, turn) => (wear, plain) => {
   draw(planes, pose, turn);
   return planes;
 };
-/** What a layer changes about a picture, for src/wardrobe.js. Where the plain one had something and there is nothing now, it says so. */
+/** What a layer changes about a picture, for src/room/wardrobe.js. Where the plain one had something and there is nothing now, it says so. */
 function changed(plain, now) {
   const out = Object.fromEntries(PEOPLE.map((p) => [p, new Uint8Array(plain.mat.length)]));
   for (let k = 0; k < plain.mat.length; k++) {
@@ -1912,7 +1912,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
     next();
   })));
   const of = (kind) => JOBS.filter((j) => j.kind === kind), done = [];
-  for (const folder of ['venues', 'wear']) mkdirSync(new URL(`../${folder}`, import.meta.url), { recursive: true });
+  for (const folder of ['venues', 'wear']) mkdirSync(new URL(`../assets/${folder}`, import.meta.url), { recursive: true });
   for (const id of Object.keys(VENUES).filter(wanted)) {
     const planes = PLANES.map((p) => Buffer.concat(of(id).map((j) => results[j.name][p]))), { w, h } = planOf(id).view;
     done.push(write(`venues/${id}.bin`, { w, h, mats: MATS, planes: PLANES, sprites: [] }, planes, packed));

@@ -1,18 +1,18 @@
 // What people say about your board when you show it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { BOOK, KINDS_OF, ONLOOKERS, commentary, crowdOf, filled, hear, kindOf, read, remember, sights } from '../src/onlookers.js';
-import { REGULARS as FORUM, LOCALS } from '../src/community.js';
-import { KINDS } from '../src/chats-guests.js';
-import { KITS } from '../src/kits.js';
-import { REALS } from '../src/realboards.js';
-import { MATS } from '../src/deskmats.js';
-import { SWITCHES } from '../src/switches.js';
-import { KEYSETS } from '../src/keysets.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { colorwayOf } from '../src/caps.js';
-import { dice } from '../src/chance.js';
+import * as G from '../src/season/season.js';
+import { BOOK, KINDS_OF, ONLOOKERS, commentary, crowdOf, filled, hear, kindOf, read, remember, sights } from '../src/meetup/talk/onlookers.js';
+import { REGULARS as FORUM, LOCALS } from '../src/season/community.js';
+import { KINDS } from '../src/meetup/talk/chats-guests.js';
+import { KITS } from '../src/season/kits.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { colorwayOf } from '../src/caps/caps.js';
+import { dice } from '../src/season/chance.js';
 
 const LIT = ['keyset', 'kept', 'desk', 'wasd', 'arrows', 'frow', 'nav', 'macros', 'big', 'rest', 'esc'], all = Object.entries(BOOK).flatMap(([book, lists]) => Object.entries(lists).map(([name, lines]) => ({ book, name, lines })));
 

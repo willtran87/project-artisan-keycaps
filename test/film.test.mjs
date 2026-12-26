@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { BEAT, PARTS, SCORE } from '../src/film-score.js';
-import { band } from '../src/band.js';
-import { HALL, LENGTH, SHOTS } from '../src/film-shots.js';
-import { openReel, paintCap, paintSet } from '../src/film-paint.js';
-import { unpack } from '../src/room-paint.js';
-import { SCULPTS } from '../src/sculpts.js';
+import { BEAT, PARTS, SCORE } from '../src/story/film-score.js';
+import { band } from '../src/sound/band.js';
+import { HALL, LENGTH, SHOTS } from '../src/story/film-shots.js';
+import { openReel, paintCap, paintSet } from '../src/story/film-paint.js';
+import { unpack } from '../src/room/room-paint.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
 
-const raw = gunzipSync(readFileSync(new URL('../film.bin', import.meta.url)));
+const raw = gunzipSync(readFileSync(new URL('../assets/film.bin', import.meta.url)));
 const reel = openReel(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
 
 /** An audio context that makes no sound, and only wants to be asked sensible things. */
@@ -59,7 +59,7 @@ test('the sounds that matter land with the picture', () => {
 });
 
 test('everybody at the meetup is drawn down to their shoes, and those are behind the table', () => {
-  const file = gunzipSync(readFileSync(new URL('../filmfolk.bin', import.meta.url))), folk = unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+  const file = gunzipSync(readFileSync(new URL('../assets/filmfolk.bin', import.meta.url))), folk = unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
   for (const mood of ['watch', 'aside', 'cheer', 'smile', 'photo', 'wow', 'clapA', 'clapB', 'point']) {
     const s = folk.sprites[mood], last = [...s.mat.subarray((s.h - 1) * s.w)].filter(Boolean).map((m) => folk.mats[m].split(':')[0]);
     assert.ok(last.length && last.every((m) => m === 'shoe'), `${mood} ends in shoes, not in ${last}`);

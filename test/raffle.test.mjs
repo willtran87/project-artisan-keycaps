@@ -2,10 +2,10 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as D from '../src/raffle.js';
-import { comingUp } from '../src/meetup.js';
-import { VENUES, venueOf } from '../src/venues.js';
+import * as G from '../src/season/season.js';
+import * as D from '../src/meetup/stands/raffle.js';
+import { comingUp } from '../src/meetup/meetup.js';
+import { VENUES, venueOf } from '../src/meetup/hall/venues.js';
 
 const played = new Map();
 /** A season at a week's meetup, with nothing done in the weeks before it. */

@@ -6,10 +6,10 @@
 
 import { deflateSync } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
-import { SCULPTS, MODELLED, shapeOf } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { renderGeometry, DEFAULT_YAW } from '../src/gbuffer.js';
-import { shade } from '../src/shade.js';
+import { SCULPTS, MODELLED, shapeOf } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { renderGeometry, DEFAULT_YAW } from '../src/render/gbuffer.js';
+import { shade } from '../src/render/shade.js';
 
 const [out = 'sheet.png', only, scale = '2', px = '96', yaw = DEFAULT_YAW, which = 'matched', mode] = process.argv.slice(2);
 const ids = only === 'all' ? Object.keys(SCULPTS) : only ? only.split(',') : MODELLED;

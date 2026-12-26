@@ -25,12 +25,12 @@ Object.assign(globalThis, {
   document: { createElement: () => Object.assign(new Sheet(), { style: {} }), documentElement: { toggleAttribute() {} }, addEventListener() {} },
   matchMedia: () => ({ matches: false }), localStorage: { getItem: () => null }, innerWidth: 1440, innerHeight: 810, devicePixelRatio: 1,
 });
-const { KINDS, TIMES, coverOf, pourOf } = await import('../src/between.js');
-const { KITS } = await import('../src/kits.js');
-const { swell } = await import('../src/music.js');
-const { DOOR_KINDS, FRONTS, WALL_KINDS, frontOf } = await import('../src/entrance.js');
-const { hallColours } = await import('../src/hall-colours.js');
-const { PLACES } = await import('../src/venues.js');
+const { KINDS, TIMES, coverOf, pourOf } = await import('../src/ui/between.js');
+const { KITS } = await import('../src/season/kits.js');
+const { swell } = await import('../src/sound/music.js');
+const { DOOR_KINDS, FRONTS, WALL_KINDS, frontOf } = await import('../src/meetup/hall/entrance.js');
+const { hallColours } = await import('../src/meetup/hall/hall-colours.js');
+const { PLACES } = await import('../src/meetup/hall/venues.js');
 
 const make = (kind, [w, h], way, i = 0) => {
   const ctx = new Sheet(w, h), pixel = 4;

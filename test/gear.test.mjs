@@ -4,15 +4,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { REALS, worksOf } from '../src/realboards.js';
-import { SWITCHES, inBoards, onTester, playOf } from '../src/switches.js';
-import { MATS, matCredit, matDots, matLine } from '../src/deskmats.js';
-import { caseLike, gapsOf, sizeOf, undersideOf } from '../src/casework.js';
-import { ABOVE, BELOW, PITCH, drawSolid, frameOf, solidBoard } from '../src/solidboard.js';
-import { SIZES } from '../src/boards.js';
-import { edgesOf, paintCase } from '../src/gearcards.js';
-import { KEYSETS } from '../src/keysets.js';
-import { dice } from '../src/chance.js';
+import { REALS, worksOf } from '../src/gear/boards/realboards.js';
+import { SWITCHES, inBoards, onTester, playOf } from '../src/gear/switches/switches.js';
+import { MATS, matCredit, matDots, matLine } from '../src/gear/mats/deskmats.js';
+import { caseLike, gapsOf, sizeOf, undersideOf } from '../src/gear/boards/casework.js';
+import { ABOVE, BELOW, PITCH, drawSolid, frameOf, solidBoard } from '../src/render/solidboard.js';
+import { SIZES } from '../src/gear/boards/boards.js';
+import { edgesOf, paintCase } from '../src/gear/gearcards.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { dice } from '../src/season/chance.js';
 
 const boards = Object.values(REALS), switches = Object.values(SWITCHES), mats = Object.values(MATS), PIC = { w: 420, h: 240, foot: 100 }, hex = /^#[0-9a-f]{6}$/;
 const see = (solid, yaw, elevation) => ({ ...drawSolid(solid, PIC.w, PIC.h, frameOf(solid, { yaw, elevation }, PIC)) });
@@ -121,7 +121,7 @@ test('a deskmat shows art only when it is free to use and the picture is here', 
       assert.ok(m.art.free ?? m.art.rights ?? m.art.credit ?? m.art.from, `${m.name}: nobody wrote down why it is free`);
       assert.ok(existsSync(new URL(`../tools/mats/${m.id}.mjs`, import.meta.url)), `${m.name}: nobody drew it`);
       // Its width and height are 16 bytes into a PNG. It is in the game's own dots, and in few colours.
-      const png = readFileSync(new URL(`../mats/${m.id}.png`, import.meta.url)), colours = png.indexOf('PLTE');
+      const png = readFileSync(new URL(`../assets/mats/${m.id}.png`, import.meta.url)), colours = png.indexOf('PLTE');
       assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], matDots(m.size), `${m.name}: bake it again with tools/mats.mjs`);
       assert.ok(colours > 0 && png.readUInt32BE(colours - 4) / 3 <= 64, `${m.name}: too many colours for a drawing`);
     } else if (m.reserved) assert.match(matCredit(m), /not ours to copy/);

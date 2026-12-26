@@ -3,17 +3,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as G from '../src/season.js';
-import * as K from '../src/setmarket.js';
-import { KEYSETS, PROFILES, MATERIALS, LEGENDS, rowsOf, RUNNING, EXTRAS, SECONDHAND, SHELF } from '../src/keysets.js';
-import { contrast } from '../src/kits.js';
-import { LAYOUTS } from '../src/boards.js';
-import { liftOf } from '../src/setwords.js';
-import { legendDots } from '../src/setlegend.js';
-import { coloursOf, deskKeys } from '../src/setart.js';
-import { unpack } from '../src/room-paint.js';
-import { MORE as MORE1 } from '../src/moresets.js';
-import { MORE2 } from '../src/moresets2.js';
+import * as G from '../src/season/season.js';
+import * as K from '../src/season/setmarket.js';
+import { KEYSETS, PROFILES, MATERIALS, LEGENDS, rowsOf, RUNNING, EXTRAS, SECONDHAND, SHELF } from '../src/gear/keysets/keysets.js';
+import { contrast } from '../src/season/kits.js';
+import { LAYOUTS } from '../src/gear/boards/boards.js';
+import { liftOf } from '../src/gear/keysets/setwords.js';
+import { legendDots } from '../src/gear/keysets/setlegend.js';
+import { coloursOf, deskKeys } from '../src/gear/keysets/setart.js';
+import { unpack } from '../src/room/room-paint.js';
+import { MORE as MORE1 } from '../src/gear/keysets/moresets.js';
+import { MORE2 } from '../src/gear/keysets/moresets2.js';
 
 const MORE = { ...MORE1, ...MORE2 };      // the ones that were added in batches
 
@@ -47,7 +47,7 @@ test('every set is complete, and its legends can be read', () => {
 });
 
 test('a key is the same colour on every keyboard, and on the desk in the room', () => {
-  const file = readFileSync(new URL('../room.bin', import.meta.url));
+  const file = readFileSync(new URL('../assets/room.bin', import.meta.url));
   const { mats } = unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
   assert.ok(mats.filter((m) => m.includes(':')).length > 8);
   for (const k of all) {

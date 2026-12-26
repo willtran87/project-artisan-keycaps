@@ -2,12 +2,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCULPTS, MODELLED, shapeOf } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { rollColorway } from '../src/roll.js';
-import { renderGeometry } from '../src/gbuffer.js';
-import { shade } from '../src/shade.js';
-import { isLeftOut } from '../src/caps.js';
+import { SCULPTS, MODELLED, shapeOf } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { rollColorway } from '../src/caps/colorways/roll.js';
+import { renderGeometry } from '../src/render/gbuffer.js';
+import { shade } from '../src/render/shade.js';
+import { isLeftOut } from '../src/caps/caps.js';
 
 /** A cap for a bigger key is drawn wider. That is no shape of its own. */
 const plainly = (id) => id.replace(/~[\d.]+u$/, '');

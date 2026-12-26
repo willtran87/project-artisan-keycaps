@@ -48,7 +48,7 @@ A **season** is 8 weeks and ends at a keyboard convention, the big show. After i
 
 1. **Drops.** The feed shows 7 raffles plus a flash sale, a blind box or a group buy. Spend Hours to enter raffles and camp flash sales. Setlist, a fourth kind of site, sells keycap sets.
 2. **Mail Day.** What you bought, and what you won and paid for last week, comes in the mail. Then raffles resolve and invoices arrive.
-3. **Market.** Sell, trade, or flip caps, on the swapmeet, r/mechmarket and the MechMarket Discord. Buy a keyboard, a deskmat, switches or a case. Rearrange your board. Every cap on offer says how much Clout it would add to your board, as keycap sets and gear do. The figure (`tryCap` in `src/season.js`) counts caps already in the post, but not what is in a blind box, because that would give it away.
+3. **Market.** Sell, trade, or flip caps, on the swapmeet, r/mechmarket and the MechMarket Discord. Buy a keyboard, a deskmat, switches or a case. Rearrange your board. Every cap on offer says how much Clout it would add to your board, as keycap sets and gear do. The figure (`tryCap` in `src/season/season.js`) counts caps already in the post, but not what is in a blind box, because that would give it away.
 4. **Meetup.** Show your board. People hope for a certain amount of Clout, and if your board has it there is a $25 door prize, or $100 at the convention. If it doesn't, there is no prize that evening, and that is all.
 
 | Resource | Gained by | Spent on |
@@ -59,7 +59,7 @@ A **season** is 8 weeks and ends at a keyboard convention, the big show. After i
 
 ### The invoice dilemma
 
-You start with $170 and get $110 a week. A cap costs what its maker really charges, roughly $40 to $150, plus $12 shipping. Six makers run the season's raffles: one everybody chases, two in demand and three you can realistically win from. Each of them brings up to three of their sculpts (`rangeOf` in `src/season.js`), the first twice as often as the others. Every week each maker has a raffle before anybody has a second one, and no sculpt is there twice while its maker has another. With raffles at about $85 and 28% odds, two are affordable:
+You start with $170 and get $110 a week. A cap costs what its maker really charges, roughly $40 to $150, plus $12 shipping. Six makers run the season's raffles: one everybody chases, two in demand and three you can realistically win from. Each of them brings up to three of their sculpts (`rangeOf` in `src/season/season.js`), the first twice as often as the others. Every week each maker has a raffle before anybody has a second one, and no sculpt is there twice while its maker has another. With raffles at about $85 and 28% odds, two are affordable:
 
 | Raffles entered | Win nothing | Win 1-2 | Win 3+ and can't pay |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Whatever you pay for, or give a cap for, comes on the next Mail Day. What change
 | A swap on the Discord, or a trade offer you accept | Next week's Mail Day. What you give leaves the same day |
 | Group buys | When they are made, 2 weeks later or more |
 
-So the Market is for next week's meetup, not tonight's. **A swap goes by post both ways:** your cap leaves your board today, so it's one short at tonight's meetup, and the new one goes to the same place if that is still free when it comes. The game says what that costs you tonight before you agree. The rule is `nextMail` in `src/season.js`.
+So the Market is for next week's meetup, not tonight's. **A swap goes by post both ways:** your cap leaves your board today, so it's one short at tonight's meetup, and the new one goes to the same place if that is still free when it comes. The game says what that costs you tonight before you agree. The rule is `nextMail` in `src/season/season.js`.
 
 ### Everything is there for the convention
 
@@ -97,11 +97,11 @@ Week 8 is the exception, so that a season ends with everything you were saving u
 | Late factories, sellers who never ship, and the cheaper shop closing with your money | Don't happen that week. New sellers carry no risk in week 7 either, because what they send comes in week 8 |
 | Your own post on r/mechmarket | Is still answered on the next Mail Day, which is in the next season |
 
-**The game says why.** The whole hobby is packing for the big show, so makers, shops and sellers all send by express. A notice says so at the start of the week, and what it means for you. The market says it again under the page, and so do prices, letters and what you read after paying. Something due in week 8 says "in time for the convention" from the day you order it. The rule and its words are in `src/express.js`.
+**The game says why.** The whole hobby is packing for the big show, so makers, shops and sellers all send by express. A notice says so at the start of the week, and what it means for you. The market says it again under the page, and so do prices, letters and what you read after paying. Something due in week 8 says "in time for the convention" from the day you order it. The rule and its words are in `src/season/express.js`.
 
 ### One season after another
 
-The convention is a finish without being the end. The recap says how the season went, and its first key starts the next one (`nextSeason()` in `src/season.js`).
+The convention is a finish without being the end. The recap says how the season went, and its first key starts the next one (`nextSeason()` in `src/season/season.js`).
 
 | Comes with you | Begins again |
 |---|---|
@@ -117,7 +117,7 @@ The convention is a finish without being the end. The recap says how the season 
 
 ### Prices, odds and resale
 
-These follow the report in `reports/Artisan keycap prices and demand.md`. The numbers are in `src/market.js`, along with a table of 47 makers.
+These follow the report in `reports/Artisan keycap prices and demand.md`. The numbers are in `src/season/market.js`, along with a table of 47 makers.
 
 | Tier | New | Odds for a run of 10 | Usual resale |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Later: commissions (choose sculpt and colorway), puzzle sales, giveaways. A priv
 
 ## 3. The board
 
-You start on a plain black 75% keyboard, a Keychron K2 V2 with brown switches: 12 slots in four zones, following how people really place artisans. Its 11 big keys take artisans as well, if those are the right size, and so does every other key, though a cap counts for less there. It adds no Clout, because everybody at a meetup has had one. On paper it is worth $45, but you can only sell it once you have another. It wears the keycaps it came with, and under it lies a basic mat, KBDfans' Cork Keyboard Pad V2, the cheapest one in the game. Those add nothing either (`STARTER_MAT` in `src/deskgear.js`). The first mat you get takes its place.
+You start on a plain black 75% keyboard, a Keychron K2 V2 with brown switches: 12 slots in four zones, following how people really place artisans. Its 11 big keys take artisans as well, if those are the right size, and so does every other key, though a cap counts for less there. It adds no Clout, because everybody at a meetup has had one. On paper it is worth $45, but you can only sell it once you have another. It wears the keycaps it came with, and under it lies a basic mat, KBDfans' Cork Keyboard Pad V2, the cheapest one in the game. Those add nothing either (`STARTER_MAT` in `src/gear/deskgear.js`). The first mat you get takes its place.
 
 | Zone | Slots |
 |---|---|
@@ -179,18 +179,18 @@ Makers cast some designs for bigger keys. Every cap has a width, and most have n
 - Rivals wear them as well, and so do the caps on the tables at a meetup.
 - When you change keyboards, a cap goes to the same key if there is one, then to any other it fits, and otherwise to your spares. A season saved before this existed gets its caps sorted the same way.
 
-`src/sizes.js` has the rules and reads the sizes from the names, `src/stems.js` says which stem a cap has, and `src/fit.js` has the words. `research_notes/Keyboards, switches and deskmats/Key sizes.md` says where the facts are from.
+`src/caps/sizes.js` has the rules and reads the sizes from the names, `src/caps/stems.js` says which stem a cap has, and `src/caps/fit.js` has the words. `research_notes/Keyboards, switches and deskmats/Key sizes.md` says where the facts are from.
 
 ### Outside the zones
 
 At first a cap only went on the keys in the zones and on the big ones. Now it goes on every key of its width.
 
-- **There it counts for 20% of its Presence** (`RULES.elsewhere` in `src/season.js`), in no set. A keyboard's own bonus doesn't count either, so a small one gains no more by it than a large one. A keycap set that suits the cap still adds its bit.
+- **There it counts for 20% of its Presence** (`RULES.elsewhere` in `src/season/season.js`), in no set. A keyboard's own bonus doesn't count either, so a small one gains no more by it than a large one. A keycap set that suits the cap still adds its bit.
 - **It's safe there.** Only a cap that is neither on the keyboard nor in a case gets scuffed.
 - **20% is what the weakest case gives.** So a case is always at least as good, and most are much better. At 50% or more, most cases would add nothing. It hardly changes how much Clout people end up with, see "[What the bots found](#what-the-bots-found)".
 - **Nobody puts a cap there for you**, except Auto-arrange. That fills the zones, then a case that shows more than 20%, and then the other keys. A cap that is on one of those already keeps its key, unless it's needed elsewhere. New caps go on a free place in a zone or to your spares, as before.
 - **On another keyboard** it looks for the same key, and then for any other that is free.
-- The other keys are a zone called `rest` in `src/boards.js`. Their places are numbered after all the others, so a season saved before this has every cap where it was. Other people only use their zones and big keys, as before.
+- The other keys are a zone called `rest` in `src/gear/boards/boards.js`. Their places are numbered after all the others, so a season saved before this has every cap where it was. Other people only use their zones and big keys, as before.
 - The keys light up while you hold a cap that fits them. At other times they're ordinary keys, and pressing one picks the keyboard up. A phone lists the places in the zones first, and the other keys on the pages after that.
 
 ### Other keyboards
@@ -206,7 +206,7 @@ Deskworks, an invented shop in the Market, sells five more. One you buy comes ne
 | Alice | $160 | 8 + 13 | WASD, 3 macro keys, Esc | x1.25 |
 | TKL | $150 | 19 + 15 | WASD, arrows, 4 F-row keys, 6 nav keys, Esc | x1.1 |
 
-Caps move to the same zone on the new keyboard when it has one, and to your spares when it doesn't. The layouts are in `src/boards.js`.
+Caps move to the same zone on the new keyboard when it has one, and to your spares when it doesn't. The layouts are in `src/gear/boards/boards.js`.
 
 #### Real keyboards, deskmats and switches
 
@@ -221,10 +221,10 @@ You can also own the 536 real keyboards and 426 real deskmats that people bring 
 
 - **Price.** A used one is worth about 85% of what it cost new. Keyboards of which 500 or fewer were made keep their full price, because nobody can buy a new one. New prices are real; what people ask for a used one is made up. Most of the switches have no price that we could find. Those cost $0.65 each, which is what the others mostly cost.
 - You keep everything you buy and can change between them on the [**Loadout** tab](#your-loadout). Your keyboard shows in its own case and colour wherever it is drawn. Sell one on Mail Day, at the Market, or to somebody at a meetup. If it was the keyboard you were using, your caps move to the best of the others.
-- **Switches.** Your first bag goes straight into your keyboard if it is better than what came with it. After that you choose, on the Loadout tab. A bag of yours goes along when you change keyboards, unless it doesn't fit there or the other keyboard has better ones. The ones that a keyboard came with stay in it, and are sold with it. 100 keyboards only work with their own switches (`takes` in `src/realboards.js`). Your keys sound like whatever is in there.
+- **Switches.** Your first bag goes straight into your keyboard if it is better than what came with it. After that you choose, on the Loadout tab. A bag of yours goes along when you change keyboards, unless it doesn't fit there or the other keyboard has better ones. The ones that a keyboard came with stay in it, and are sold with it. 100 keyboards only work with their own switches (`takes` in `src/gear/boards/realboards.js`). Your keys sound like whatever is in there.
 - What you buy in the last week comes at the start of the next season.
 
-`src/deskgear.js` has the rules and `src/deskshop.js` the screens. The week's gear has dice of its own, so it changes nothing else in a season.
+`src/gear/deskgear.js` has the rules and `src/shops/deskshop.js` the screens. The week's gear has dice of its own, so it changes nothing else in a season.
 
 ### Your loadout
 
@@ -236,7 +236,7 @@ The **Loadout** tab, next to your board, has four slots: keyboard, keycaps, swit
 - **No mat** is a choice as well.
 - Somebody with 2 to 5 sets gains about 1% of what the next meetup expects by mixing, half of the time nothing, and now and then a lot. So it is mostly for the looks.
 
-`src/loadout.js` is the page, and `src/setmarket.js` has the rules for a mix.
+`src/ui/loadout.js` is the page, and `src/season/setmarket.js` has the rules for a mix.
 
 ### Storage cases
 
@@ -317,18 +317,18 @@ These are real cases, with their real prices and places. `research_notes/Artisan
 - **Deskworks** always has the 31 that a shop still sells, or that were made in numbers. The other 36 only turn up used. On its shelf come yours, then what is for sale, then what is sold out, each from cheap to dear.
 - **r/mechmarket** has one in about 7 weeks of 10. It is usually one that is sold out everywhere else. Sellers with few trades ask less, and 15% of them never ship.
 - **The Discord** has one in about 6 weeks of 10, for a little more. You can haggle once.
-- **At a meetup** about 3 people in 10 would part with one. Some of those are empty (`TABLE.case` in `src/tables.js`), and some have the owner's caps in them, which don't come with it (`TABLE.cased`). It lies beside their keyboard, with a page of its own on their card. Buy it, or swap a cap or something from your desk for it. They'd buy yours, too. As with everything else there, it changes hands when you go home.
+- **At a meetup** about 3 people in 10 would part with one. Some of those are empty (`TABLE.case` in `src/meetup/tables.js`), and some have the owner's caps in them, which don't come with it (`TABLE.cased`). It lies beside their keyboard, with a page of its own on their card. Buy it, or swap a cap or something from your desk for it. They'd buy yours, too. As with everything else there, it changes hands when you go home.
 - A case comes with the next mail, like everything else. Deskworks then takes your old one back for half its price, because you have one at a time.
 - **Look inside** on the Case tab opens it, with your caps in their places. They are seen square on, as on your keyboard, and each fills the recess that is drawn for it (`stowed()` in `src/play.js`). A wide cap takes one place like the others, so it's drawn smaller. Pick one up there to put it on your board. Of a case with many rows you only see the ones with caps in them, so that a phone has room for places you can tap.
 - The first three cases (a tin, an acrylic box and a walnut case) were made up. A season that has one keeps it.
 
-Some grids have a screw, a badge or a pentagram where a place would be (`gap` in `src/cases.js`). `src/cases.js` has the rules, `src/caseart.js` draws the cases and `src/caseshop.js` has the screens. The week's cases have dice of their own, so they change nothing else in a season.
+Some grids have a screw, a badge or a pentagram where a place would be (`gap` in `src/gear/cases.js`). `src/gear/cases.js` has the rules, `src/gear/caseart.js` draws the cases and `src/shops/caseshop.js` has the screens. The week's cases have dice of their own, so they change nothing else in a season.
 
 ### Your keyboard beside the page
 
 The panel under your room shows your whole keyboard, with every key of the set that is on it. Click a cap and then a key to move it, or take it off. A phone has the same picture, and larger places to press while you hold a cap, a page of them at a time.
 
-**Pick it up** and you can turn it and flip it over, as you can at a meetup (`src/pickup.js`). A click on the keyboard on the desk in the room does the same. The player takes it off the desk, turns round and shows it to you until you put it down.
+**Pick it up** and you can turn it and flip it over, as you can at a meetup (`src/ui/pickup.js`). A click on the keyboard on the desk in the room does the same. The player takes it off the desk, turns round and shows it to you until you put it down.
 
 ### Every cap has five traits, and all five are visible in the art
 
@@ -346,7 +346,7 @@ Sculpt, colorway and edition do what it says here. The family bonus, the abiliti
 
 Clout is what the score is called on screen. The code calls it `flex`.
 
-**A cap you won from its maker has 50% more Presence** than the same cap bought or swapped for, because anyone can buy one. It says so wherever its Presence is shown, and raffle pages show what the cap will have if you win it. It sells for no more, and only makers' raffles count: not a flash sale, the blind bag or the raffle at a meetup. `RULES.won` in `src/season.js` is the size of it.
+**A cap you won from its maker has 50% more Presence** than the same cap bought or swapped for, because anyone can buy one. It says so wherever its Presence is shown, and raffle pages show what the cap will have if you win it. It sells for no more, and only makers' raffles count: not a flash sale, the blind bag or the raffle at a meetup. `RULES.won` in `src/season/season.js` is the size of it.
 
 Cohesion comes from sets, which work like poker hands and mirror how people really collect.
 
@@ -407,7 +407,7 @@ The research behind this is in `reports/Keycap sets, demand and rarity.md`, and 
 
 ![The Market: caps from other collectors, and your own to sell](screenshots/market.png)
 
-Two real places, both open in the Market. During Drops and Mail they show as closed tabs that say when they open, so that nobody thinks they are missing. They are separate communities, and the game doesn't speak for either one: every person, post and price on them is invented, and the Credits say so. The rules are in `src/mechmarket.js`.
+Two real places, both open in the Market. During Drops and Mail they show as closed tabs that say when they open, so that nobody thinks they are missing. They are separate communities, and the game doesn't speak for either one: every person, post and price on them is invented, and the Credits say so. The rules are in `src/season/mechmarket.js`.
 
 | | r/mechmarket | MechMarket Discord |
 |---|---|---|
@@ -416,16 +416,16 @@ Two real places, both open in the Market. During Drops and Mail they show as clo
 | **Closed** | During a subreddit blackout | Never |
 
 - **Asking price is the gamble.** A quick sale asks 102% of a cap's worth and sells 85% of the time. After fees that's a little more than Swapmeet pays on the spot, in return for the wait and the risk. A fair price is 108% and 60%, a high one 135% and 25%. Buyer protection takes 3%.
-- **What decides it** is the most that anybody would pay that week (`topOf` in `src/mechmarket.js`), which nobody tells you. A post sells if it doesn't ask more. It is drawn so that each of the three asks works exactly as often as it says.
+- **What decides it** is the most that anybody would pay that week (`topOf` in `src/season/mechmarket.js`), which nobody tells you. A post sells if it doesn't ask more. It is drawn so that each of the three asks works exactly as often as it says.
 - **Confirmed trades** build up like flair does on the real subreddit, and make your posts sell and your searches succeed more often.
 - **Swaps are like for like:** a cap from a run of 10 gets you another from a run of 10. Without that rule, a bot that did nothing but swap finished every season. The one offer that comes to you each week is also for a cap worth about as much as yours. It used to be any cap from the same size of run, and 65% of offers were for a dearer one, by $133 on average.
 - Trading has its own dice, so it never changes the raffles and drops a season deals. Colorways you are offered in the chat, or that answer a post of yours, aren't crossed off as used either, so one of them can turn up again later.
 - **Everything you own trades by the same rules.** What you post stays in use until somebody pays for it. If you sell or swap it some other way, the post comes down. When it goes, the best of your others takes its place: another set or keyboard, or the keys that came with your keyboard.
-- **For something that isn't a cap**, two of the three people have another of the same kind, worth about as much. The third may have a cap or something of another kind instead, if that is worth between half and twice as much. Nobody offers you what you already have, and if you buy the same thing somewhere else before you take the swap, it's off (`haveOffered` in `src/season.js`): you can own only one, so yours would be gone for nothing.
+- **For something that isn't a cap**, two of the three people have another of the same kind, worth about as much. The third may have a cap or something of another kind instead, if that is worth between half and twice as much. Nobody offers you what you already have, and if you buy the same thing somewhere else before you take the swap, it's off (`haveOffered` in `src/season/season.js`): you can own only one, so yours would be gone for nothing.
 
 ### The price check thread
 
-r/mechmarket, Geekhack and Deskthority all have a thread where you show what you own and others say what it would fetch. Deskthority's began in 2011 and has one rule: price checks only, no deals. The game has it as **Price check** on r/mechmarket, free and once a week (`src/pricecheck.js`).
+r/mechmarket, Geekhack and Deskthority all have a thread where you show what you own and others say what it would fetch. Deskthority's began in 2011 and has one rule: price checks only, no deals. The game has it as **Price check** on r/mechmarket, free and once a week (`src/season/pricecheck.js`).
 
 Pick something of yours, and three of five regulars name a price. What they are talking about is the most that anybody would pay this week. One or two of the three are right or a little under it, and never above it. The others are at least 20% off. You can post it at any price they named, for the usual hour.
 
@@ -480,7 +480,7 @@ This is the plan from before the game became a cozy one, and nothing of it is bu
 
 **Status: working.** Run `npm run dev` and open http://localhost:5210. All 3,086 sculpts and 70,369 colorways of the archive are there, and [481 artisans it doesn't have](#artisans-that-the-archive-doesnt-have), searchable, with a button that rolls new ones. To check caps against the real ones, open http://localhost:5210/dev/compare.html, which shows each one beside its archive photo. The photos load from Keycap Archivist and are not saved; `dev/photoids.js` only has their ids, and `tools/import.mjs` makes it.
 
-**How it works.** Each sculpt is a 3D shape described by formulas. It's rendered into a buffer of angles, depth, thickness and edges, with no colour. A colorway is then painted on in seven shades per resin, with dithering between them. The low resolution is deliberate: 96x96 for the display cap, the shop and the tray, and 64x64 on the board. Details that a sculpt doesn't have are never added. Hand-painted artwork, such as a face, a scene or a pattern, is a separate layer in `src/art.js`.
+**How it works.** Each sculpt is a 3D shape described by formulas. It's rendered into a buffer of angles, depth, thickness and edges, with no colour. A colorway is then painted on in seven shades per resin, with dithering between them. The low resolution is deliberate: 96x96 for the display cap, the shop and the tray, and 64x64 on the board. Details that a sculpt doesn't have are never added. Hand-painted artwork, such as a face, a scene or a pattern, is a separate layer in `src/caps/art/art.js`.
 
 **How faithful is it?** That depends on the cap, and the tray says so for each one.
 
@@ -489,17 +489,17 @@ This is the plan from before the game became a cozy one, and nothing of it is bu
 | Modelled from photos | 3,044 | Modelled by eye from archive photos | 13,452 colorways matched by eye and 56,473 read from their archive photos. Another 2 are still guessed from their names, because the archive has no picture of them |
 | Stand-ins | 42 | One of 55 shape families, picked for each sculpt by eye, with its own variations | Guessed from their names |
 
-Where colours are guessed, about half of the names contain a word that says something about colour ("Blood Moon", "Olivia"). The rest get a palette of their own that never changes. The modelled sculpts hold 99% of the colorways in the archive. To make a stand-in real, model it in `src/models80.js` under its maker and archive name, and the stand-in disappears. Use its archive id, as the last 2,986 do, so that caps in saved games still find it. Its colours are guessed from names until its photos are read into `data/photocolors.js`. Don't rename the parts of a modelled sculpt, because the photo colours are stored by part.
+Where colours are guessed, about half of the names contain a word that says something about colour ("Blood Moon", "Olivia"). The rest get a palette of their own that never changes. The modelled sculpts hold 99% of the colorways in the archive. To make a stand-in real, model it in `src/caps/models/models80.js` under its maker and archive name, and the stand-in disappears. Use its archive id, as the last 2,986 do, so that caps in saved games still find it. Its colours are guessed from names until its photos are read into `data/photocolors.js`. Don't rename the parts of a modelled sculpt, because the photo colours are stored by part.
 
 - **Shape and colour are separate**, like the hobby itself. A sculpt takes about a quarter of a second to compute once. Each colorway then takes a few milliseconds. That makes large numbers of colorways cheap.
-- **One name, several shapes.** Some archive names cover two or more real sculpts, such as the round and square Happy Hippo, or a cap that wears another costume in one colorway. Those have extra shapes under the same id: 1,863 on 268 sculpts, worn by 2,394 colorways. Some archive names are a maker's whole bag of one-off caps, with a shape for almost every cap. A shape that another sculpt already has is borrowed from it with `borrow` or `lend` (`src/borrow.js`). In those bags, caps nobody could make out in the photo, or that show a character we left out, are plain keys in the main color of the cap, and are listed in `LEFT_OUT` in `src/caps.js` so that the tray says so. Pictures painted on a plain key are outlines traced from the photo and laid on its faces with `onKey` and `traced` from `src/faces.js`. Each one is listed under `shapes` in the options of its `model(…)`, with an `of` that says which colorways wear it. `shapeOf(id, colorway)` in `src/sculpts.js` gives the shape to draw. Saves keep only the sculpt and colorway, so they need no change. Artkey's Sirius has by far the most: 291 costumes for 295 of its 477 colorways, one file for every dozen (`src/sirius-a.js` to `sirius-y.js`), gathered in `src/costumes.js`. They are all built on the dog in `src/sirius.js`, and a costume says what it wears instead of the parts it covers. Of the other 182, one more has a bare face (`osiris`), and 82 have a picture painted on their glass dome: 76 pictures in `src/sirius-dome.js`, each traced from the photo of the real cap, in flat matte paint that no glare washes out. The last 99 look out from under plain, swirled or glittering glass. `test/shapes.test.mjs` checks that every shape is worn by some colorway, that no colorway matches two shapes, and that each shape really looks different.
+- **One name, several shapes.** Some archive names cover two or more real sculpts, such as the round and square Happy Hippo, or a cap that wears another costume in one colorway. Those have extra shapes under the same id: 1,863 on 268 sculpts, worn by 2,394 colorways. Some archive names are a maker's whole bag of one-off caps, with a shape for almost every cap. A shape that another sculpt already has is borrowed from it with `borrow` or `lend` (`src/caps/borrow.js`). In those bags, caps nobody could make out in the photo, or that show a character we left out, are plain keys in the main color of the cap, and are listed in `LEFT_OUT` in `src/caps/caps.js` so that the tray says so. Pictures painted on a plain key are outlines traced from the photo and laid on its faces with `onKey` and `traced` from `src/caps/art/faces.js`. Each one is listed under `shapes` in the options of its `model(…)`, with an `of` that says which colorways wear it. `shapeOf(id, colorway)` in `src/caps/sculpts.js` gives the shape to draw. Saves keep only the sculpt and colorway, so they need no change. Artkey's Sirius has by far the most: 291 costumes for 295 of its 477 colorways, one file for every dozen (`src/caps/sirius/sirius-a.js` to `sirius-y.js`), gathered in `src/caps/sirius/costumes.js`. They are all built on the dog in `src/caps/sirius/sirius.js`, and a costume says what it wears instead of the parts it covers. Of the other 182, one more has a bare face (`osiris`), and 82 have a picture painted on their glass dome: 76 pictures in `src/caps/sirius/sirius-dome.js`, each traced from the photo of the real cap, in flat matte paint that no glare washes out. The last 99 look out from under plain, swirled or glittering glass. `test/shapes.test.mjs` checks that every shape is worn by some colorway, that no colorway matches two shapes, and that each shape really looks different.
 - **Caps turn.** All 24 angles come from the same recipe, so a package-opening spin is free.
 - **Resin effects:** solid, matte, translucent, marble, fade, speckle, stripes, glitter, metal and glow-in-the-dark.
 - **Rolled caps** are stored as a sculpt plus a seed number.
 - It runs on the processor, not the graphics card, so it gives the same result in the browser and in command-line tools (`npm run sheet`).
 
-- **Wide caps** are not stretched: makers put more in them, such as more koi in the pond, and so do we. 1,974 colorways on 96 sculpts are wider than 1u. 57 of those sculpts are sold in several sizes, or have one wide cap among the others, and have a scene in `src/wide1.js` to `src/wide7.js`, `src/wide80.js` or `src/wide81.js` that is told how wide to be. The other 39 were only made in one wide size; most are in `src/casts1.js` to `src/casts3.js` and `src/casts80.js` to `src/casts82.js`. Sizes come from the names in the archive. Where a name says nothing, the width was measured in the photo (`SEEN` and `CAST` in `src/sizes.js`). `shapeOf` answers with an id like `edenflow~2.25u` for them. A sculpt without a scene has its middle repeated (`src/wide.js`), and `test/sizes.test.mjs` says so.
-- **One design, one set of colours.** All sizes of a design take the colours of the one that was matched by eye, or else of the 1u one (`alike` in `src/colorways.js`). Give a colorway `only: true` if its colours are for that size alone.
+- **Wide caps** are not stretched: makers put more in them, such as more koi in the pond, and so do we. 1,974 colorways on 96 sculpts are wider than 1u. 57 of those sculpts are sold in several sizes, or have one wide cap among the others, and have a scene in `src/caps/wide/wide1.js` to `src/caps/wide/wide7.js`, `src/caps/wide/wide80.js` or `src/caps/wide/wide81.js` that is told how wide to be. The other 39 were only made in one wide size; most are in `src/caps/wide/casts1.js` to `src/caps/wide/casts3.js` and `src/caps/wide/casts80.js` to `src/caps/wide/casts82.js`. Sizes come from the names in the archive. Where a name says nothing, the width was measured in the photo (`SEEN` and `CAST` in `src/caps/sizes.js`). `shapeOf` answers with an id like `edenflow~2.25u` for them. A sculpt without a scene has its middle repeated (`src/caps/wide/wide.js`), and `test/sizes.test.mjs` says so.
+- **One design, one set of colours.** All sizes of a design take the colours of the one that was matched by eye, or else of the 1u one (`alike` in `src/caps/colorways/colorways.js`). Give a colorway `only: true` if its colours are for that size alone.
 
 The 42 stand-ins are left that way on purpose: 27 show something sexual or the likeness of a real person, one is a racist caricature (Zayking), and 14 are made up entirely of film, television or game characters.
 
@@ -508,8 +508,8 @@ The 42 stand-ins are left that way on purpose: 27 show something sexual or the l
 Keycap Archivist lists sculpted resin caps, and hardly any metal, ceramic or wooden ones. The research in `research_notes/What to add next/Artisans.md` found 525 more, and 481 of them are in the game since 2026-12-25: 1,188 colorways by 122 makers, 352 of them in metal, 43 wider than 1u or sold in several sizes, and one for Topre only. The other 44 are listed there with the reason. Most of those show a licensed character or nothing but a brand's logo, and of a few no usable picture exists.
 
 - **Facts** are in `data/found.js`: maker, name, year, price, how many were made, width, stem and the page they come from. What a page didn't say is left out there, and the game then guesses as it does for any small maker.
-- **Shapes and colorways** are in `src/found1.js` to `src/found47.js`, each with `found(id, parts, fallbacks, map, options)` from `src/found.js`. Ids are the maker and the name. Caps in saved games point at an id and a place in its colorway list, so never rename one or change the order. Add new colorways at the end. Colorways without a name of their own are named after their colours.
-- **Metal caps** mostly are a plain key with something cut into it or standing on it. `src/metal.js` has the body, in several profiles, and `raised` and `sunk` for what is on it. The finish `satin` is metal that has been blasted and anodised, and `metal` is polished.
+- **Shapes and colorways** are in `src/caps/found/found1.js` to `src/caps/found/found47.js`, each with `found(id, parts, fallbacks, map, options)` from `src/caps/found/found.js`. Ids are the maker and the name. Caps in saved games point at an id and a place in its colorway list, so never rename one or change the order. Add new colorways at the end. Colorways without a name of their own are named after their colours.
+- **Metal caps** mostly are a plain key with something cut into it or standing on it. `src/caps/models/metal.js` has the body, in several profiles, and `raised` and `sunk` for what is on it. The finish `satin` is metal that has been blasted and anodised, and `metal` is polished.
 - **In a season** these makers don't run the raffles, because we don't know how they sell. Their caps turn up as the third cap for sale each week, in mystery boxes, in trades and on other people's tables at meetups. Retail is what the maker asked, from $5 to $150. Metal caps and others of which 16 or more were made are never a rare edition, and you can't cast a metal one at the Pour House.
 - **To check one**, open it in the tray or in `dev/compare.html`. There is no photo beside it, but a link to the page it comes from.
 
@@ -530,13 +530,13 @@ From a small sample of popular sculpts in the archive, most fall into a few fami
 9. Window or visor with something inside
 10. Armoured or robot panels
 
-These grew into the 55 families in `src/families.js`.
+These grew into the 55 families in `src/caps/families.js`.
 
 ### The room and the four sites
 
-The player's room is a small baked diorama that acts out what happens on the page. It is decoration: the game plays the same without it. The hours left in the week set the time of day in the room. `tools/room.mjs` bakes the scene into `room.bin`, and `src/room.js` and `src/room-paint.js` draw it. Run `npm run room` only after changing `tools/room.mjs` or `tools/poses.mjs`; it takes ten to twenty minutes, nearly all of it for what the player can wear. `ONLY=cap,afro npm run room` draws just those layers again, over the art there already is, and `ONLY=layers` draws all of them. Then run `npm run life`, whose bake is measured against `room.bin`. If the player's shape or `MATS` changed, also run `ONLY=folk,crowd,mirror npm run hall`.
+The player's room is a small baked diorama that acts out what happens on the page. It is decoration: the game plays the same without it. The hours left in the week set the time of day in the room. `tools/room.mjs` bakes the scene into `assets/room.bin`, and `src/room/room.js` and `src/room/room-paint.js` draw it. Run `npm run room` only after changing `tools/room.mjs` or `tools/poses.mjs`; it takes ten to twenty minutes, nearly all of it for what the player can wear. `ONLY=cap,afro npm run room` draws just those layers again, over the art there already is, and `ONLY=layers` draws all of them. Then run `npm run life`, whose bake is measured against `assets/room.bin`. If the player's shape or `MATS` changed, also run `ONLY=folk,crowd,mirror npm run hall`.
 
-The rest of the room has a life of its own, in `src/room-life.js`. `tools/life.mjs` bakes its drawings into `life.bin`. Without that file the cat sleeps where it is painted.
+The rest of the room has a life of its own, in `src/room/room-life.js`. `tools/life.mjs` bakes its drawings into `assets/life.bin`. Without that file the cat sleeps where it is painted.
 
 - **The cat** sleeps by its tree, sits with the player, watches from the window or loafs on the parcels. Every 10 to 26 seconds it does something else. After a loss it comes over to sit with the player. It can be clicked.
 - **The robot vacuum** goes out for a round now and then, and gives the cat a lift between the player and the parcels. Clicking it sends it out.
@@ -547,14 +547,14 @@ It means nothing for the rules, and none of it moves when animation is turned of
 
 **Change your look** opens a wardrobe: skin and facial hair, a haircut, something for the head, glasses, a shirt, pants and shoes, each in its own colour. Everything goes with everything. One of the colours follows the week's keyset. The look is the same at the desk, at the meetups and in the opening film, and it's saved apart from the season, so starting over keeps it.
 
-- `src/looks.js` lists what there is to wear, and `src/dressing.js` is the screen. `cast()` in `looks.js` dresses the people at meetups, in the crowd and in the film from the same wardrobe.
+- `src/room/looks.js` lists what there is to wear, and `src/room/dressing.js` is the screen. `cast()` in `looks.js` dresses the people at meetups, in the crowd and in the film from the same wardrobe.
 - Clothes need no art of their own. The player is baked in one outfit that is cut into zones, such as a stripe, a forearm or an ankle, and a shirt says which colour each zone gets. A T-shirt is a hoodie with skin on its forearms. So a new shirt is a line in `looks.js`.
-- Haircuts, facial hair, glasses, things for the head, skirts, aprons and open jackets have a shape. Everybody is baked in one plain outfit with a bare head, and each of these is a layer: only the pixels it changes. `src/wardrobe.js` puts the layers of a look together, so a new haircut goes with every hat without drawing the two together.
+- Haircuts, facial hair, glasses, things for the head, skirts, aprons and open jackets have a shape. Everybody is baked in one plain outfit with a bare head, and each of these is a layer: only the pixels it changes. `src/room/wardrobe.js` puts the layers of a look together, so a new haircut goes with every hat without drawing the two together.
 - A new shape goes in `LAYERS` and `person()` in `tools/room.mjs` and in `looks.js`. Then run `ONLY=<its name> npm run room` and `ONLY=folk,crowd,mirror npm run hall`. Hair that stands up needs its name in `UPRIGHT` in `looks.js`, which gives it a second, flat layer for under a hat. A hat that sits low goes in `FLAT`.
-- New materials go at the end of `MATS`, so that their numbers in the art there already is still mean the same. One that the player wears also goes in `YOURS` there and in `tidy()` in `src/room-life.js`, or the cat brings bits of it along.
-- The layers for the desk are in `wear/`, and only fetched once worn. `src/wardrobe.js` says what each file is for.
+- New materials go at the end of `MATS`, so that their numbers in the art there already is still mean the same. One that the player wears also goes in `YOURS` there and in `tidy()` in `src/room/room-life.js`, or the cat brings bits of it along.
+- The layers for the desk are in `assets/wear/`, and only fetched once worn. `src/room/wardrobe.js` says what each file is for.
 
-The player acts out what happens to them. `tools/poses.mjs` lists every pose, and the baker saves them to `you.bin` as the pixels that differ from the room. `src/moves.js` strings poses together into moves, `src/room.js` plays them, and `src/room-fx.js` draws the marks that go with them, such as music notes and rain clouds. A page asks for a move with `react(name, sign)`:
+The player acts out what happens to them. `tools/poses.mjs` lists every pose, and the baker saves them to `assets/you.bin` as the pixels that differ from the room. `src/room/moves.js` strings poses together into moves, `src/room/room.js` plays them, and `src/room/room-fx.js` draws the marks that go with them, such as music notes and rain clouds. A page asks for a move with `react(name, sign)`:
 
 | When | Move |
 |---|---|
@@ -581,9 +581,9 @@ Drops arrive through four invented sites. They stand for kinds of site, not for 
 | Thockboard | Group buys, the weekly help thread and interest checks |
 | Lucky Dip | Blind boxes |
 
-**The help thread** (`src/community.js`): once a week, spend 1 hour answering a newcomer's question. Pick the right one of three answers and you gain 1 Rep. There are 30 questions, in `src/threads.js`. New ones go at the end: `S.threads` is how many there were when a season began, and it keeps to those. The season remembers the reply as `S.helped`: `{ week, pick, right }`.
+**The help thread** (`src/season/community.js`): once a week, spend 1 hour answering a newcomer's question. Pick the right one of three answers and you gain 1 Rep. There are 30 questions, in `src/season/threads.js`. New ones go at the end: `S.threads` is how many there were when a season began, and it keeps to those. The season remembers the reply as `S.helped`: `{ week, pick, right }`.
 
-**Interest checks** (`src/interest.js`): before a real group buy, somebody posts an [IC] thread to find out who would buy the set. Every week has one, about a real set that isn't on sale that week. All of them have been sold before, so the thread asks about another run, and whoever posts it is invented. Two weeks later the group buy opens on Setlist and the thread is locked with a link to it, as on Geekhack, or not enough people said yes and the set isn't made. A thread from the last weeks of a season is settled in the next one.
+**Interest checks** (`src/season/interest.js`): before a real group buy, somebody posts an [IC] thread to find out who would buy the set. Every week has one, about a real set that isn't on sale that week. All of them have been sold before, so the thread asks about another run, and whoever posts it is invented. Two weeks later the group buy opens on Setlist and the thread is locked with a link to it, as on Geekhack, or not enough people said yes and the set isn't made. A thread from the last weeks of a season is settled in the next one.
 
 Filling in the form takes 1 hour, and you say one thing:
 
@@ -654,16 +654,16 @@ A season saved when there were only eight places keeps the route it had.
 - **They have one keyboard a season**, one that suits them, with the switches they like: Sixty has a 60%, Otto keys in a grid, Gus a gasket mount, Tina tactile switches. No two have the same, and the next season they have another, all but Henrik.
 - **Their caps stay and grow.** More than nine in ten of the caps from last time are still there, with better ones added. What had to make room goes in their case or is for sale. Keysets and mats change, as they do for real people.
 - **What you got from them they don't have any more.** `S.parted` keeps that until the season is over. Whoever sold you their keyboard has another one.
-- **Where it is:** faces and tastes are in `src/regulars.js`, and `src/theirs.js` deals what they own, once a season, a little at a time while you are at the market. Somebody new needs a line in both `PEOPLE` and `INTROS`; `test/regulars.test.mjs` checks that nobody could be taken for somebody else.
+- **Where it is:** faces and tastes are in `src/meetup/regulars.js`, and `src/meetup/theirs.js` deals what they own, once a season, a little at a time while you are at the market. Somebody new needs a line in both `PEOPLE` and `INTROS`; `test/regulars.test.mjs` checks that nobody could be taken for somebody else.
 
 - **Keyboards** are real ones, any of the 536, from 35% to full size, each with its own keys, case, colours and weight. Each has a real keycap set and artisans, and is scored by the same rules as yours. Up close you see every key, and picking an artisan shows it turning, with its maker and Presence. The best one of the night has the stand with the lights.
-- **Cases** make people different. About 45 in 100 have one in use beside their keyboard, some full and some with room, and no two at one meetup have the same (`another()` in `src/theirs.js`). The rest only have the artisans on their keyboard, and everybody has at least one there. A case adds to their Clout as yours does to yours, so whoever has one has a little less on the keyboard. Press it and it lies open on their mat. You can look at each cap in it, and the ones they'd part with have a price or "Swap" on them. Yours lies on your own table in the same way.
+- **Cases** make people different. About 45 in 100 have one in use beside their keyboard, some full and some with room, and no two at one meetup have the same (`another()` in `src/meetup/theirs.js`). The rest only have the artisans on their keyboard, and everybody has at least one there. A case adds to their Clout as yours does to yours, so whoever has one has a little less on the keyboard. Press it and it lies open on their mat. You can look at each cap in it, and the ones they'd part with have a price or "Swap" on them. Yours lies on your own table in the same way.
 - **Tabs on the card** tell you about the rest: the keyboard (who made it, what it is made of, how it is mounted, what it cost), its switches (how hard they are to press all the way down, drawn as a line, and how they sound) and its deskmat. Press a key and it sounds like that switch. Somebody else's gear changes their score, and yours changes yours: see [what is on your desk](#what-is-on-your-desk).
 - **Deal** with whoever is at the table. See below.
 - **Turn a keyboard** any way you like, or flip it over to see its underside. Some have a weight there, in brass, copper or mirror steel. A few hide theirs inside, and the card says so.
 - **Makers** show what they raffle next week, with the real prices and odds. At the convention those are the first raffles of the next season.
 - **The switch tester**, at the keyboard shop and everywhere of size 2 or more, has four trays of 12 real switches to press, a few of them old ones that no artisan fits. The first tray has the ones we know most about, and the other three are drawn from the 2,362 that ThereminGoat measured. Those are different at every meetup.
-- **Your table** has your own keyboard on it, on your own mat. Until you show it you can still change it: **Adjust** has your board and its drawers beside your table as the others are going to see it. You can move caps, and use another keyset, keyboard, mat or bag of switches that you own. What you win, buy or swap that evening is yours at once, so it can count as well (see Dealing). Only the board you show counts, however often you changed it (`judgeAgain()` in `src/season.js`). If you load the page again before that, you are back in the hall. When you show your board, everyone comes over.
+- **Your table** has your own keyboard on it, on your own mat. Until you show it you can still change it: **Adjust** has your board and its drawers beside your table as the others are going to see it. You can move caps, and use another keyset, keyboard, mat or bag of switches that you own. What you win, buy or swap that evening is yours at once, so it can count as well (see Dealing). Only the board you show counts, however often you changed it (`judgeAgain()` in `src/season/season.js`). If you load the page again before that, you are back in the hall. When you show your board, everyone comes over.
 - **The raffle** has prizes on the table and a drum with the tickets.
 
 A place wider than the window follows you as you walk. You can also drag it, and the small map shows where everybody is. Then the screen moves in on your keyboard. The crowd reacts as each zone lights up. If your board has the Clout they hoped for they cheer, and if it doesn't they smile, take pictures and stay for a chat. Nobody walks off. Afterwards you can go back and look round some more, and if you had enough, people crowd round your table.
@@ -685,7 +685,7 @@ Every season goes to the cat café, the sorting office and the funfair, one earl
   - It is kept as a seed, like a generated colorway, so it looks the same wherever it is drawn. It never counts as a find in your collection, even if you name it after a real colorway.
 - **Studio B**, in week 3, 4 or 5, has a microphone over every keyboard. The Clout of your switches counts five times that evening, and so does everybody else's. What a listing says it adds is for the week that it comes in time for.
 - **The cat café**, in week 2, has a basket with three caps that the cats have knocked off people's keyboards. You work out whose each one is and give it back. Nobody sells or swaps the caps that say whose it is, and with their cap back their keyboard has its Clout as well.
-  - Three keyboards have a gap. A cap belongs with another by the same maker, and if nobody there has one of those, with the one of the same colour. Exactly one person always fits, and the game checks that when it deals them. Nearly all of them are from what the owner has anyway (`hoard` in `src/theirs.js`), so you may see the cap on their keyboard another week. With it back nobody is better than the best keyboard of the night.
+  - Three keyboards have a gap. A cap belongs with another by the same maker, and if nobody there has one of those, with the one of the same colour. Exactly one person always fits, and the game checks that when it deals them. Nearly all of them are from what the owner has anyway (`hoard` in `src/meetup/theirs.js`), so you may see the cap on their keyboard another week. With it back nobody is better than the best keyboard of the night.
   - Each of the three has their own way to say thank you: $25, a /25 cap, or their good word, which means that they vouch for you from the next week on. If they vouch for you already you get money.
   - If it isn't theirs they say so, and nothing else happens. All three right at once is worth another ticket for the raffle.
 - **The Sorting Office**, in week 3, 4 or 5, is where your post is. All that would come next Mail Day is at the counter: caps, sets, keyboards, mats, switches and the case. The Market says so that week, beside every price. Pick it up before you show your board and it can count that evening. Afterwards it comes by post as usual. It is exactly what Mail Day would have brought, so somebody who never sent anything hasn't sent it here either, and you get your money back. Nobody can say yet when a group buy will come.
@@ -696,16 +696,16 @@ Every season goes to the cat café, the sorting office and the funfair, one earl
   - **Find the heaviest switch:** two trays of five grey switches, with their real weights. Push harder and see how far each one goes down. The heaviest is worth four tokens, the next heaviest two, and any other gets one.
   - **The prizes** are two caps, a deskmat and a keycap set that you don't have, for 6 to 12 tokens. If you get the same mat or set somewhere else that evening, the one on the shelf stays there.
 
-What you get at any of these is yours at once until you show your board, and comes home with you after that, as everywhere (`award()` in `src/season.js`). `S.event` has the evening while it lasts.
+What you get at any of these is yours at once until you show your board, and comes home with you after that, as everywhere (`award()` in `src/season/season.js`). `S.event` has the evening while it lasts.
 
 | | Rules | Screens |
 | --- | --- | --- |
-| The Pour House | `src/workshop.js` | `src/pourstand.js` |
-| Cat café | `src/strays.js` | `src/straystand.js` |
-| The Sorting Office | `src/unclaimed.js`, `collectPost()` in `src/season.js` | `src/poststand.js` |
-| Funfair | `src/fair.js` | `src/fairstand.js` |
+| The Pour House | `src/meetup/stands/workshop.js` | `src/meetup/stands/pourstand.js` |
+| Cat café | `src/meetup/stands/strays.js` | `src/meetup/stands/straystand.js` |
+| The Sorting Office | `src/meetup/stands/unclaimed.js`, `collectPost()` in `src/season/season.js` | `src/meetup/stands/poststand.js` |
+| Funfair | `src/meetup/stands/fair.js` | `src/meetup/stands/fairstand.js` |
 
-A place has a rule if it has `weeks` in `src/venues.js`. With `event` every season goes there, and with `rare` half of them go to one of those. `EVENT` there has the tables that nowhere else has. `test/evenings.test.mjs` checks these three, and `test/places.test.mjs` the older two.
+A place has a rule if it has `weeks` in `src/meetup/hall/venues.js`. With `event` every season goes there, and with `rare` half of them go to one of those. `EVENT` there has the tables that nowhere else has. `test/evenings.test.mjs` checks these three, and `test/places.test.mjs` the older two.
 
 #### Something to do that evening
 
@@ -732,14 +732,14 @@ Every evening has one thing more to do, and never two. A season has two or three
 
 Nobody does better than those bots, so a real first-timer ends up in between.
 
-`src/evening.js` says which evening has what, `src/hunt.js` has the rules for the card, `src/threeway.js` those for the swap, and `src/notes.js` the screens for both. Both have dice of their own, so they change nothing else in a season.
+`src/meetup/evening.js` says which evening has what, `src/meetup/hunt.js` has the rules for the card, `src/meetup/threeway.js` those for the swap, and `src/meetup/notes.js` the screens for both. Both have dice of their own, so they change nothing else in a season.
 
 #### What people say
 
 People talk about where they are, the week, themselves and what they brought, and never repeat each other in one evening. Come back to a table and its owner says something else.
 
-- **The words** are in `src/sayings.js`, one line to a row, so that is the file to change them in. What people say about a place is with the place in `src/venues.js`.
-- **Who says what** is in `src/talk.js`. A list is gone through in an order that belongs to the season, so a line doesn't come back until the others have been said. It has dice of its own and saves nothing, so new lines never change a season in progress.
+- **The words** are in `src/meetup/talk/sayings.js`, one line to a row, so that is the file to change them in. What people say about a place is with the place in `src/meetup/hall/venues.js`.
+- **Who says what** is in `src/meetup/talk/talk.js`. A list is gone through in an order that belongs to the season, so a line doesn't come back until the others have been said. It has dice of its own and saves nothing, so new lines never change a season in progress.
 - **Lines about a keyboard are true.** Somebody only talks about their one of one, their arrow keys or a favourite maker if it's there on the table. The same goes for a cap you pick: for sale, only to swap, staying where it is, or yours already.
 - **Regulars** have six lines each that only they say. The first time you meet one they tell you their name first (`INTROS`). Once you have dealt with somebody, they greet you as somebody they know.
 - **Walking past.** People also say things on their own: about the board they are looking at, about your hat, or to you. Now and then somebody has something to say to you. Click the bubble, or press Talk.
@@ -751,7 +751,7 @@ People talk about where they are, the week, themselves and what they brought, an
 - **People remember.** What you say about yourself, such as having a cat, gets round, and somebody else may bring it up. Pass on what one regular said about another, and that one has an answer. Visitors you got on with may be back.
 - **Friends** with a table ask 10% less for their caps. That is all that talking is worth, so nobody has to do it.
 - **It stays fresh.** Nothing written comes up twice in a season. A list of what you have heard is kept apart from the season, and people start with what is not on it. With five talks an evening, about 5 in 100 topics of the second season are ones you know, a fifth in the third, and most in the fourth. By then you heard them two or three seasons ago.
-- **Where it is:** the words are in `src/chats.js` (which explains how to write one), `chats-more.js`, `chats-folk.js` for the regulars, `chats-guests.js` for the visitors and `chats-play.js` for the games. The rules are in `src/chatting.js` and what you see in `src/chatview.js`. It has dice of its own, so talking never changes the rest of a season.
+- **Where it is:** the words are in `src/meetup/talk/chats.js` (which explains how to write one), `chats-more.js`, `chats-folk.js` for the regulars, `chats-guests.js` for the visitors and `chats-play.js` for the games. The rules are in `src/meetup/talk/chatting.js` and what you see in `src/meetup/talk/chatview.js`. It has dice of its own, so talking never changes the rest of a season.
 - **Overheard.** While you walk past, two visitors who stand together say something to each other, over their heads. One pair talks at a time. It never covers the map or the buttons, stops while you look at a table or the raffle is drawn, and isn't read to a screen reader.
 
 A line has to fit its box in the narrow layout. `test/talk.test.mjs` checks the lengths, that nothing is there twice, and that what people say is so.
@@ -770,7 +770,7 @@ Everybody at a meetup is a collector too. Up close, a cap says whether its owner
 
 - Everybody is looking for something, either a colour or a maker, and says so.
 - Nobody sells the best cap on their keyboard.
-- Cash changes hands at once. Until you have shown your board, so does everything else there and then (`strike()` in `src/season.js`). A cap lies with your spares, or in the place of the one you swapped for it, and is gone from their table. A key on their card takes you to your own table with it in your hand. Of anything else they have a second one with them, so theirs stays where it is. The Clout on the card is what a deal does for you tonight. They don't take back what you got from them.
+- Cash changes hands at once. Until you have shown your board, so does everything else there and then (`strike()` in `src/season/season.js`). A cap lies with your spares, or in the place of the one you swapped for it, and is gone from their table. A key on their card takes you to your own table with it in your hand. Of anything else they have a second one with them, so theirs stays where it is. The Clout on the card is what a deal does for you tonight. They don't take back what you got from them.
 - The prize for tonight may be in `S.cash` before anybody has told you, and it goes again if you change your board. So whatever costs money at a meetup asks `purseOf()` what you can spend.
 - You can part with the keyboard you're using, as long as you have another one. When it goes, you move to whichever of yours does best with your caps, also after the convention. The end of a season counts the caps that you go home with (`capsAtHome()`).
 - Once they have seen your board, you only shake on the rest: it changes hands when you go home, so what you sold stays on your board until then, and the Clout on the card is next week's.
@@ -780,7 +780,7 @@ Everybody at a meetup is a collector too. Up close, a cap says whether its owner
 - If a bag of switches doesn't fit the keyboard you use, the card says so next to the price.
 - Selling a raffle win soon after you won it costs Rep here too.
 
-`src/tables.js` has the rules and `src/dealing.js` the screens. What people sell comes from the season's seed and has dice of its own, so reloading doesn't change it, and neither does anything else in the season.
+`src/meetup/tables.js` has the rules and `src/meetup/dealing.js` the screens. What people sell comes from the season's seed and has dice of its own, so reloading doesn't change it, and neither does anything else in the season.
 
 #### The raffle
 
@@ -800,14 +800,14 @@ There are always at least three prizes, and one more for each size of venue:
 - Every prize has a highest price, so that one lucky number doesn't make a season. You win about one prize a season.
 - Tickets used to be for sale. In a season saved back then, a raffle that hasn't been drawn yet pays back what you spent and sets out new prizes.
 
-`src/raffle.js` has the rules and `src/rafflestand.js` the table, the drum and the draw.
+`src/meetup/stands/raffle.js` has the rules and `src/meetup/stands/rafflestand.js` the table, the drum and the draw.
 
-- `src/venues.js` has the 36 floor plans, what people say at each and the season's route. `src/hall-map.js` works out from a floor plan where people can stand and walk, and `outline()` there has the shape of the room.
-- `src/meetup.js` works out from the save who is there, and `src/theirs.js` what they have.
-- `src/realboards.js`, `src/switches.js` and `src/deskmats.js` are the real things people bring, and `src/gearcards.js` has their cards. The longer lists have files of their own: `src/moreboards.js` puts the packs `src/realboards21.js` to `realboards70.js` together, `src/moremats.js`, `src/moremats2.js`, `src/moresets.js` and `src/moresets2.js` have most of the mats and keycap sets, `src/moreswitches.js` has the switches that only one kind of keyboard takes, `src/paintedmats.js` has 29 more mats with a picture on them, and `src/measured.js` has the 2,362 switches from ThereminGoat's force curves, a line each. `src/casework.js` works out a case and its underside. Where the facts came from is in `research_notes/Keyboards, switches and deskmats/`. A mat's own art is only used when it is free to use, and never as a photo: `tools/mats/` draws each one again by hand in the game's own dots. The others have a scene of our own on the same theme, from `tools/mats/ours/`, and their cards say so. `npm run mats` bakes both kinds into `mats/`. See [the collection](#your-collection).
-- `src/hall.js` moves and draws the people, `src/hall-boards.js` paints the keyboards onto the tables and `src/hall-colours.js` has each place's colours. `src/hall-life.js` draws what else moves there.
-- `src/hallscreen.js` is the page around it and `src/closeup.js` is the closer look.
-- `tools/hall.mjs` bakes `venues/*.bin`, `folk.bin`, `crowd.bin` and `filmfolk.bin`. Run `npm run hall` after changing that file, a floor plan, or the solids and people in `tools/room.mjs`. `ONLY=coffee,folk` bakes only those.
+- `src/meetup/hall/venues.js` has the 36 floor plans, what people say at each and the season's route. `src/meetup/hall/hall-map.js` works out from a floor plan where people can stand and walk, and `outline()` there has the shape of the room.
+- `src/meetup/meetup.js` works out from the save who is there, and `src/meetup/theirs.js` what they have.
+- `src/gear/boards/realboards.js`, `src/gear/switches/switches.js` and `src/gear/mats/deskmats.js` are the real things people bring, and `src/gear/gearcards.js` has their cards. The longer lists have files of their own: `src/gear/boards/moreboards.js` puts the packs `src/gear/boards/realboards21.js` to `realboards70.js` together, `src/gear/mats/moremats.js`, `src/gear/mats/moremats2.js`, `src/gear/keysets/moresets.js` and `src/gear/keysets/moresets2.js` have most of the mats and keycap sets, `src/gear/switches/moreswitches.js` has the switches that only one kind of keyboard takes, `src/gear/mats/paintedmats.js` has 29 more mats with a picture on them, and `src/gear/switches/measured.js` has the 2,362 switches from ThereminGoat's force curves, a line each. `src/gear/boards/casework.js` works out a case and its underside. Where the facts came from is in `research_notes/Keyboards, switches and deskmats/`. A mat's own art is only used when it is free to use, and never as a photo: `tools/mats/` draws each one again by hand in the game's own dots. The others have a scene of our own on the same theme, from `tools/mats/ours/`, and their cards say so. `npm run mats` bakes both kinds into `assets/mats/`. See [the collection](#your-collection).
+- `src/meetup/hall/hall.js` moves and draws the people, `src/meetup/hall/hall-boards.js` paints the keyboards onto the tables and `src/meetup/hall/hall-colours.js` has each place's colours. `src/meetup/hall/hall-life.js` draws what else moves there.
+- `src/meetup/hall/hallscreen.js` is the page around it and `src/meetup/closeup.js` is the closer look.
+- `tools/hall.mjs` bakes `assets/venues/*.bin`, `assets/folk.bin`, `assets/crowd.bin` and `assets/filmfolk.bin`. Run `npm run hall` after changing that file, a floor plan, or the solids and people in `tools/room.mjs`. `ONLY=coffee,folk` bakes only those.
 
 With animation off, everything stands still and you get to a table at once. If the place can't be drawn, there is a list of its tables instead.
 
@@ -848,48 +848,48 @@ Places have two steps, because nobody sells you one: **been there**, and **beat 
 - **Switches** come in bags or inside a keyboard, and a listing names the ones in it. 347 don't take these keycaps, or only work in the keyboard they were made for, and aren't sold loose. 68 of those come inside a keyboard, and the switch tester is as far as the others go. The long lists open in groups: switches by brand, keyboards by size, and keysets and deskmats by who makes or sells them.
 - **Everything else that you have seen can be turned** on its card: artisans, keysets, switches, keyboards and cases. Drag it, or use the arrow keys. Left alone, it rocks a little so that you can see it is solid. Keys on a keyboard go down with their sound, and so does a switch. Something you have only seen online turns as well, but stays dim. A keyboard has your own keycaps on it, and a keyset is on the same plain 75% board as on the keyset pages.
 - **Zoom in** on the card shows it as large as the page allows, and you can turn it there in the same way. The wheel, two fingers, or the keys Closer and Further go up to three times nearer, to where you point. It is drawn again with more dots, so there is more to see and not just larger dots.
-- `src/turntables.js` makes all of these, and `src/closer.js` does the going nearer. A switch is modelled in `src/solidswitch.js`, which has seven bodies: MX, low profile, Choc, Alps, dome, buckling spring and one plain old one for the rare vintage ones. A case is modelled in `src/solidcase.js` from the same `look` as its flat picture. How deep a case is isn't always known, so that is an estimate, and lids lie shut. Both are drawn by `src/facets.js`. A switch with a new kind of body, or a case with a new part in its `look`, needs that part there as well.
+- `src/collection/turntables.js` makes all of these, and `src/ui/closer.js` does the going nearer. A switch is modelled in `src/render/solidswitch.js`, which has seven bodies: MX, low profile, Choc, Alps, dome, buckling spring and one plain old one for the rare vintage ones. A case is modelled in `src/render/solidcase.js` from the same `look` as its flat picture. How deep a case is isn't always known, so that is an estimate, and lids lie shut. Both are drawn by `src/render/facets.js`. A switch with a new kind of body, or a case with a new part in its `look`, needs that part there as well.
 - **Deskmats** are always shown whole, in the list, on the card and in the shops. A mat with art on it can be pressed on its card, which shows it as large as the page allows. A phone shows it whole with a frame on it, and the piece in the frame large underneath. Drag either of them to look around.
-- **The art on them** comes in three kinds. 62 real mats have old prints, paintings and photos on them that are free to use, and those are drawn again by hand in the game's own dots. The art on 343 others belongs to somebody, so each of those has a drawing that was made up for the game. It has the theme and the colours of the real mat, with another scene, and its card says so and tells you what is on the real one. The last 21 are plain in real life too. All of the drawings are code: `tools/mats/` has the first kind and `tools/mats/ours/` the second, `npm run mats` bakes them into `mats/`, and it writes down what is on ours in `src/ourmats.js`. A new mat with art that is not free needs a drawing there. It must not look like the real one, and has no characters, logos or words of anybody's.
+- **The art on them** comes in three kinds. 62 real mats have old prints, paintings and photos on them that are free to use, and those are drawn again by hand in the game's own dots. The art on 343 others belongs to somebody, so each of those has a drawing that was made up for the game. It has the theme and the colours of the real mat, with another scene, and its card says so and tells you what is on the real one. The last 21 are plain in real life too. All of the drawings are code: `tools/mats/` has the first kind and `tools/mats/ours/` the second, `npm run mats` bakes them into `assets/mats/`, and it writes down what is on ours in `src/gear/mats/ourmats.js`. A new mat with art that is not free needs a drawing there. It must not look like the real one, and has no characters, logos or words of anybody's.
 - **Cases** count where they are for sale. Deskworks has a page for the sold-out ones too, and that doesn't count. At a meetup it is the case somebody would part with.
-- **Places** are listed from the smallest to the convention, which is in a different building every year, and each building counts. A season goes to eight, so nobody sees them all in one. The picture on the card of a place you have been to can be pressed to zoom in: it fills the stage, the wheel, two fingers or Closer and Further go nearer until every dot is easy to see, and dragging or the arrow keys look round. `node tools/views.mjs` makes their pictures from the baked rooms, with `venues/near/` for the zoom, and has to be run again when a venue is added or changed.
+- **Places** are listed from the smallest to the convention, which is in a different building every year, and each building counts. A season goes to eight, so nobody sees them all in one. The picture on the card of a place you have been to can be pressed to zoom in: it fills the stage, the wheel, two fingers or Closer and Further go nearer until every dot is easy to see, and dragging or the arrow keys look round. `node tools/views.mjs` makes their pictures from the baked rooms, with `assets/venues/near/` for the zoom, and has to be run again when a venue is added or changed.
 - The keycaps your keyboard came with and Deskworks' own plain keyboards are not on it. Neither are the few sculpts that can never turn up.
 - What has moved up since you last looked is marked as new, and shown first.
 - **Your seasons** are added up beside the list, or behind the Stats key on a phone: how many you played, how many conventions and meetups you had enough Clout for, the most Clout your board had at one, raffles won, and your most valuable cap. A season counts from when you open the bag, and a verdict once you have been told. Playing the same season again is another one. Seasons from before this was kept only count as played, with the last week in which they found something.
 - It gives you no Clout, money or odds. It is only there to fill and to look at.
 
-The rules are in `src/collection.js`, and the screen is in `src/collectionscreen.js`.
+The rules are in `src/collection/collection.js`, and the screen is in `src/collection/collectionscreen.js`.
 
 ### The opening film
 
 Every time the game is opened, an 86-second film plays before the title: caps are cast, posted and wanted by thousands, you lose nine raffles in a row, win one, seat it on Esc, take it to a meetup, and then see the next one. It ends as the title is poured. It is on the title menu as well. Any key starts it, because browsers need a key press before they allow sound, and Esc or Skip ends it. It does not start by itself with animation off, or with `?play`.
 
-- `src/film-shots.js` has the 15 shots. There are no captions: the pictures, and the words in them, tell the story. Each shot is a function of time, in beats of a 96 bpm score, so any moment can be drawn by itself. `src/film.js` is the camera and the player. The picture is wide, or tall in an upright window. A phone on its side gets the wide one, although the game itself uses its tall stage there. Check both after changing a shot.
+- `src/story/film-shots.js` has the 15 shots. There are no captions: the pictures, and the words in them, tell the story. Each shot is a function of time, in beats of a 96 bpm score, so any moment can be drawn by itself. `src/story/film.js` is the camera and the player. The picture is wide, or tall in an upright window. A phone on its side gets the wide one, although the game itself uses its tall stage there. Check both after changing a shot.
 - About forty caps are in it, listed under `CAPS` in `tools/film.mjs`, and only two come back. The one everybody wants is also the first one you lose, and the one you win goes from the parcel to your board to the meetup. A test checks this.
-- `src/film-score.js` is the score, played by the band in `src/band.js`. The drums are the game's own keyboard. It is recorded a few bars ahead while the film plays, so there are no sound files.
-- `npm run film` bakes the six sets and the caps into `film.bin`, from the same sculpts, key shapes and legends as the game. Bake again after changing a sculpt that is in the film. The room, the player and the cat come from `room.bin`, `you.bin` and `life.bin`. The crowd is `filmfolk.bin`, from `ONLY=filmfolk npm run hall`: the people of `crowd.bin`, but standing and down to their shoes, because in the film no keyboard hides their legs. Bake again after changing the OEM key shapes in `src/keysets.js` too.
+- `src/story/film-score.js` is the score, played by the band in `src/sound/band.js`. The drums are the game's own keyboard. It is recorded a few bars ahead while the film plays, so there are no sound files.
+- `npm run film` bakes the six sets and the caps into `assets/film.bin`, from the same sculpts, key shapes and legends as the game. Bake again after changing a sculpt that is in the film. The room, the player and the cat come from `assets/room.bin`, `assets/you.bin` and `assets/life.bin`. The crowd is `assets/filmfolk.bin`, from `ONLY=filmfolk npm run hall`: the people of `assets/crowd.bin`, but standing and down to their shoes, because in the film no keyboard hides their legs. Bake again after changing the OEM key shapes in `src/gear/keysets/keysets.js` too.
 - Nothing remembers that the film was seen, so it is there on every load. Scripts that need the title screen press Esc first, and `play.html?play` goes past both.
 
 **What they say about your board.** When you show it, the people from the hall come over, and strangers with them, and they talk about what is on it.
 
 - **While it is scored:** three or four of them say something quick as a part of the score lights up, about that part: the keyset, a cap on WASD, Esc. The key that they mean has a light on it. Those parts take a second longer, and a click still skips all of it.
 - **Afterwards** they go on for as long as you stay, up to 13 more, sometimes two or three people in turn.
-- **What they notice:** `sights()` in `src/onlookers.js` lists what is so tonight, about 115 things: the cap on Esc, editions, what a cap is worth, what it is (a cat, a skull, a robot, by its name), two that go together, colours, makers, full zones, the set and what it was named after, its height, the mat and what is on it, the switches and how they sound, the keyboard and what is special about it, the case, the place, and what has changed since the last meetups (`S.shown` has four of those).
+- **What they notice:** `sights()` in `src/meetup/talk/onlookers.js` lists what is so tonight, about 115 things: the cap on Esc, editions, what a cap is worth, what it is (a cat, a skull, a robot, by its name), two that go together, colours, makers, full zones, the set and what it was named after, its height, the mat and what is on it, the switches and how they sound, the keyboard and what is special about it, the case, the place, and what has changed since the last meetups (`S.shown` has four of those).
 - **Who says it:** the regulars and the visitors have lines of their own, by what they care about. Tina finds the bump, and Barbara only looks at the space bar.
-- **Fresh:** about a thousand lines in `src/onlookers-words.js`, and the browser keeps which ones have been said, over all seasons. New ones come first. Lines with a set, a mat or a keyboard in them count as new for each one.
+- **Fresh:** about a thousand lines in `src/meetup/talk/onlookers-words.js`, and the browser keeps which ones have been said, over all seasons. New ones come first. Lines with a set, a mat or a keyboard in them count as new for each one.
 - Nobody is unkind, least of all when you had less Clout than they hoped for.
 
 ### Voices
 
 Everybody with words in a speech bubble also says them, in gibberish: at the tables, at the raffle and the casting bench, overheard across the room, and in both stories. Each syllable of the text becomes a short, soft hum with its own vowel and a small hop in it, and a line hops about on five notes that sound well together. Everybody is high (235 to 470 Hz) with a small mouth, because it should sound cute. Questions go up at the end, full stops go down, capitals are louder, and a long line stops after 2.4 seconds, because reading it is quicker.
 
-- `src/voices.js` makes the sound, and nothing is recorded. A voice comes from somebody's name, so the people you know sound the same everywhere.
+- `src/sound/voices.js` makes the sound, and nothing is recorded. A voice comes from somebody's name, so the people you know sound the same everywhere.
 - The volume of the sound is also theirs. The little bubbles with only a picture in them stay silent, because there are a dozen at a time.
 - A new speech bubble calls `speak(text, who)`. `sampleVoice()` renders one to measure: about -36 dBA for a whole line, a little under the music. Measure it the way an ear hears it (dBA), because a high voice sounds louder than a low one with the same level.
 
 ### From one scene to the next
 
-You never cut from one scene to another. Something that belongs to where you are going covers the old scene, the page is drawn again behind it, and then it opens. It is drawn in the big pixels of the desk mat and in the colours of the week, by `src/between.js`:
+You never cut from one scene to another. Something that belongs to where you are going covers the old scene, the page is drawn again behind it, and then it opens. It is drawn in the big pixels of the desk mat and in the colours of the week, by `src/ui/between.js`:
 
 | Where to | What you see |
 |---|---|
@@ -905,7 +905,7 @@ You never cut from one scene to another. Something that belongs to where you are
 | The next scene of a story, and your own table at a meetup | The picture goes dark a dot at a time |
 
 - One takes a little over a second, and going to your own table and back only half of one. You go from one to the next all evening, so none of them dawdles.
-- The way into a meetup takes longer, 1.7 seconds, because you only go there once a week. Every venue has a front of its own in `src/entrance.js`: what it is built of, how its doors are made and what colour they are. The colours come from `hall-colours.js` and the light from the hour it is there, so it looks the same from outside as inside. Its name is over the door and people walk past behind the glass. Its music is on already when you get there, muffled, and it clears up as the doors open. Then the hall comes a little closer, and you walk in at its door. A new venue needs a line in `FRONTS`, and `test/between.test.mjs` says so if it is missing.
+- The way into a meetup takes longer, 1.7 seconds, because you only go there once a week. Every venue has a front of its own in `src/meetup/hall/entrance.js`: what it is built of, how its doors are made and what colour they are. The colours come from `hall-colours.js` and the light from the hour it is there, so it looks the same from outside as inside. Its name is over the door and people walk past behind the glass. Its music is on already when you get there, muffled, and it clears up as the doors open. Then the hall comes a little closer, and you walk in at its door. A new venue needs a line in `FRONTS`, and `test/between.test.mjs` says so if it is missing.
 - They come from the other side every second week, and what is random about them, such as the drips and the posts, is different every week.
 - What moves on the new scene waits until it can be seen, so cards land and words are typed after the cover has gone. It stays shut a little longer if the picture of a meetup is still coming.
 - You can't press anything on a scene that is going. As soon as the cover opens you can, except in the two stories, where the key comes later: see "How it begins". Their covers are slower as well.
@@ -943,14 +943,14 @@ The other genres have tunes of their own for the same screens. The one for the t
 
 The note in the top bar opens the **Music** menu, where you pick a genre and set how loud it is. It is under Options as well, for the title screen. **M** plays the next genre from anywhere, and says which one it is. The player nods along when you change it. The choice is kept in localStorage as `resin-lyfe-genre`, and a reset leaves it alone.
 
-- `src/genres.js` lists the genres, `src/tunes.js` has the lo-fi notes and `src/tunes-*.js` the others, `src/band.js` has the instruments, and `src/music.js` decides what to play. A new genre needs a file with all eight tunes and a line in `genres.js`. The `id` there is saved, so it can't change. There are no sound files: a tune is recorded in memory, two bars at a time, and then goes round.
+- `src/sound/genres.js` lists the genres, `src/sound/tunes.js` has the lo-fi notes and `src/tunes-*.js` the others, `src/sound/band.js` has the instruments, and `src/sound/music.js` decides what to play. A new genre needs a file with all eight tunes and a line in `genres.js`. The `id` there is saved, so it can't change. There are no sound files: a tune is recorded in memory, two bars at a time, and then goes round.
 - The music has its own volume, under the main one. It starts at 3 of 5, so that a key you press is always louder than it.
 - It goes quiet while your board is judged, and comes back with the verdict, whatever that is. It stops for the film, and while the tab is hidden.
 - After changing an instrument, compare its loudness with the others. The first bass was 17 dB louder than everything else, and small speakers hide that. The tunes of a screen are about as loud in every genre, which is what their `gain` is for.
 
 ### How it begins
 
-A new game opens with a short story in nine scenes, told by `src/opening.js`. Nobody looks at your keyboard twice, you see what they look at instead, and you go home with two of your own. It gives the two caps you start with a reason to be there, and gives you a reason to want more:
+A new game opens with a short story in nine scenes, told by `src/story/opening.js`. Nobody looks at your keyboard twice, you see what they look at instead, and you go home with two of your own. It gives the two caps you start with a reason to be there, and gives you a reason to want more:
 
 1. **Saturday, 8 pm.** You walk in at the first venue on the season's tour, and every table but yours has something on it.
 2. **Your table.** Everyone comes over. "Oh, a Keychron!" They've all had one, so then almost all of them leave.
@@ -962,18 +962,18 @@ A new game opens with a short story in nine scenes, told by `src/opening.js`. No
 8. **You only meant to look up one thing.** Pages open by themselves until it is 4:02 am: what they are, what they're worth, how many there are, and how to buy one.
 9. **Sunday, 9 am.** You have a list of the six sculpts on sale this season, $170 and eight weeks. The one from the meetup is at the top, with a ring round it.
 
-- `src/firstmeetup.js` works out the evening from the season's seed: the venue, the other tables, whose keyboard has the crowd, and your ticket. It changes nothing in the season. The keycap set round the cap is one it stands out from.
+- `src/meetup/firstmeetup.js` works out the evening from the season's seed: the venue, the other tables, whose keyboard has the crowd, and your ticket. It changes nothing in the season. The keycap set round the cap is one it stands out from.
 - The venue, the crowd and the raffle drum are the ones the weekly meetups use, so the story shows you how those go before you play one.
 - The meetup has the meetup's tune. The quiet one with the clock starts when you get home.
 - It takes its time. The words come one at a time, with a pause after every sentence. The key to the next scene comes up together with the last word on this one, whether it's told or somebody says it. Until then neither a click nor Enter does anything.
-- `src/pace.js` has the pace of both stories. `TEMPO` there makes all of it faster or slower at once, and nothing gets out of step. The other times are what they would be at a tempo of 1. A scene in `src/opening.js` or `src/closing.js` says when its words begin (`hold`). What `opening.css` moves on it has to stop before the last of them, which `test/pace.test.mjs` checks. With animation turned off everything is there at once, and so is the key.
+- `src/story/pace.js` has the pace of both stories. `TEMPO` there makes all of it faster or slower at once, and nothing gets out of step. The other times are what they would be at a tempo of 1. A scene in `src/story/opening.js` or `src/story/closing.js` says when its words begin (`hold`). What `styles/opening.css` moves on it has to stop before the last of them, which `test/pace.test.mjs` checks. With animation turned off everything is there at once, and so is the key.
 - The caps are the ones the season deals you, so what comes out of the bag is what is on your shelf and your board. Until it is open (`S.bag`), the title screen keeps the shelf empty.
 - Skip, or Esc, goes straight to week 1. If you close the game halfway, Continue starts the story again.
 - Replaying a season skips it, since you have already seen what is in that bag.
 
 ### How the story ends
 
-After the first convention there is a second story, in eight scenes, told by `src/closing.js`. It is the opening seen from the other side of the table, and it sends the player off with something to look forward to, and it says what the game is about: meeting people and having fun, and not Clout, or even keycaps. Then the recap comes, and the game goes on.
+After the first convention there is a second story, in eight scenes, told by `src/story/closing.js`. It is the opening seen from the other side of the table, and it sends the player off with something to look forward to, and it says what the game is about: meeting people and having fun, and not Clout, or even keycaps. Then the recap comes, and the game goes on.
 
 1. **Saturday, 10 pm.** They turn the lights off, a row at a time. "Your board had 716 Clout tonight. By Tuesday nobody will remember the number, and that includes you."
 2. **Your table.** Three people you know come to say goodbye. One of them remembers where you met.
@@ -985,12 +985,12 @@ After the first convention there is a second story, in eight scenes, told by `sr
 8. **Saturday, 8 pm.** The same words that the opening begins with. You come in at the door of the first place of the next season, with your keyboard on the table this time, and somebody asks if anybody is sitting there. "Pull out a chair. The best part hasn't happened yet."
 
 - It plays once in a game, whether your board had enough Clout or not. The recap has a key to see it again. Skip, or Esc, goes straight there, and if you close the game halfway it starts again.
-- `src/lastnight.js` works out who is there, from the season's seed and the people you know (`S.met`: when, where and how often you met). If you know fewer than five, the rest are regulars from the forum. A save from before the game kept that has their names, but not the places.
+- `src/story/lastnight.js` works out who is there, from the season's seed and the people you know (`S.met`: when, where and how often you met). If you know fewer than five, the rest are regulars from the forum. A save from before the game kept that has their names, but not the places.
 - The lights go down slowly before it and come up slowly after it (`slowly()` in `src/play.js`), and one scene fades into the next. With animation turned off there is only a cut.
 - It is told a little more slowly than the opening.
 - The page itself also begins in that dark, with five keys that somebody is typing on (`#boot` in `play.html`), until `src/play.js` has drawn the first screen. Nothing else may show before that: without the code there are no colours and no keycaps, so any words on the page would lie about on white. If the code doesn't come, it says so.
-- `src/story.js` tells both stories: the scenes, the keys, the words that come one at a time, and the crowd and the halls behind them. A new story is a list of scenes for it.
-- `play.html?closing` plays it by itself, and `play.html?opening` the other one, with a made-up game (`src/preview.js`). Nothing about it is saved, and your own game isn't touched. Add `&seed=5` for other people, places and keycaps.
+- `src/story/story.js` tells both stories: the scenes, the keys, the words that come one at a time, and the crowd and the halls behind them. A new story is a list of scenes for it.
+- `play.html?closing` plays it by itself, and `play.html?opening` the other one, with a made-up game (`src/story/preview.js`). Nothing about it is saved, and your own game isn't touched. Add `&seed=5` for other people, places and keycaps.
 
 ---
 
@@ -1248,6 +1248,8 @@ Keycap sets help, but can't replace caps either:
 
 Stack so far: plain JavaScript modules in the browser with no dependencies. Can be wrapped for Steam later.
 
+The files were sorted into folders on 26 December 2026, and kept their names. The [README](../README.md#where-things-are) says what is in each folder. Only the pages are in the top folder. `src/assets.js` has to stay directly in `src`, because the packed game keeps its code one folder deep as well.
+
 | Command | What it does |
 |---|---|
 | `npm run dev` | Serves the game on http://localhost:5210 as it is in the folder, with nothing to build |
@@ -1256,7 +1258,7 @@ Stack so far: plain JavaScript modules in the browser with no dependencies. Can 
 | `npm run playtest` | Plays seasons with bots, see [above](#what-the-bots-found) |
 | `npm run room`, `life`, `hall`, `film`, `mats`, `views` | Bake the pictures again. The sections about them say when |
 
-The browser keeps finished cap shapes between visits (`src/saved.js`), in a database apart from the season. If anything goes wrong there, they are worked out again.
+The browser keeps finished cap shapes between visits (`src/render/saved.js`), in a database apart from the season. If anything goes wrong there, they are worked out again.
 
 **Cut from the first version:** sound tuning, multiplayer, commissions, puzzles.
 

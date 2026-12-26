@@ -1,9 +1,9 @@
 // The crowd of a meetup is dealt a little at a time while you are at the market. It has to be the same one as when it is dealt at once.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { readySome, readyStops } from '../src/meetup.js';
-import { readyStops as atOnce } from '../src/meetup.js?again';
+import * as G from '../src/season/season.js';
+import { readySome, readyStops } from '../src/meetup/meetup.js';
+import { readyStops as atOnce } from '../src/meetup/meetup.js?again';
 
 const before = (seed) => { const S = G.newSeason(seed); G.openBag(S); return S; };
 

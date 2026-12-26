@@ -2,12 +2,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { STARTER, STARTER_MAT, deskFlex, isMat, matFlex, ownedMats, underYours } from '../src/deskgear.js';
-import { MATS } from '../src/deskmats.js';
-import { facts, wornSet } from '../src/setmarket.js';
-import { onTable } from '../src/collection.js';
-import { stops } from '../src/meetup.js';
+import * as G from '../src/season/season.js';
+import { STARTER, STARTER_MAT, deskFlex, isMat, matFlex, ownedMats, underYours } from '../src/gear/deskgear.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
+import { facts, wornSet } from '../src/season/setmarket.js';
+import { onTable } from '../src/collection/collection.js';
+import { stops } from '../src/meetup/meetup.js';
 
 /** A season at the market of `week`, with caps to put on a board. */
 function atMarket(seed, week = 1) {

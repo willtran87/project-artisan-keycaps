@@ -2,22 +2,22 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { DESK, STARTER_MAT, boardFlex, underYours, cameWith, deskFlex, goesIn, inside, isBoard, isMat, isSwitch, matFlex, priceNew, made, switchFlex } from '../src/deskgear.js';
-import { bagOf, dealtWith, evenUp, haveSet, isKeen, offersOf, theirs, worthTo } from '../src/tables.js';
-import { readyStops } from '../src/meetup.js';
-import { REALS } from '../src/realboards.js';
-import { MATS } from '../src/deskmats.js';
-import { SWITCHES, inBoards } from '../src/switches.js';
-import { KEYSETS } from '../src/keysets.js';
-import { FIRST, layoutCalled } from '../src/boards.js';
-import { facts } from '../src/setmarket.js';
-import { MM } from '../src/mechmarket.js';
-import { dice } from '../src/chance.js';
-import { STARTER, openGear } from '../src/deskgear.js';
-import { haveThis } from '../src/tables.js';
-import { dealing } from '../src/dealing.js';
-import { loudAt } from '../src/venues.js';
+import * as G from '../src/season/season.js';
+import { DESK, STARTER_MAT, boardFlex, underYours, cameWith, deskFlex, goesIn, inside, isBoard, isMat, isSwitch, matFlex, priceNew, made, switchFlex } from '../src/gear/deskgear.js';
+import { bagOf, dealtWith, evenUp, haveSet, isKeen, offersOf, theirs, worthTo } from '../src/meetup/tables.js';
+import { readyStops } from '../src/meetup/meetup.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
+import { SWITCHES, inBoards } from '../src/gear/switches/switches.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { FIRST, layoutCalled } from '../src/gear/boards/boards.js';
+import { facts } from '../src/season/setmarket.js';
+import { MM } from '../src/season/mechmarket.js';
+import { dice } from '../src/season/chance.js';
+import { STARTER, openGear } from '../src/gear/deskgear.js';
+import { haveThis } from '../src/meetup/tables.js';
+import { dealing } from '../src/meetup/dealing.js';
+import { loudAt } from '../src/meetup/hall/venues.js';
 
 /** On to this week's market, and to the next week. */
 function toMarket(S) {

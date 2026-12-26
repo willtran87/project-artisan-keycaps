@@ -2,9 +2,9 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCULPTS } from '../src/sculpts.js';
-import { renderGeometry } from '../src/gbuffer.js';
-import { pack, proof, unpack } from '../src/pack.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { renderGeometry } from '../src/render/gbuffer.js';
+import { pack, proof, unpack } from '../src/render/pack.js';
 
 const settle = (ms = 60) => new Promise((r) => { setTimeout(r, ms); });
 const view = (sculpt) => (size) => renderGeometry(sculpt, size, 0.3), seat = (sculpt) => (size) => renderGeometry(sculpt, size, 0, 1.4, true);
@@ -55,7 +55,7 @@ globalThis.Worker = class {
   postMessage(message) { const work = this.work(message).finally(() => busy.delete(work)); busy.add(work); }
   async work({ job, sculpt: id, size, save, check }) {
     asked.push(check ? `check ${id}` : id);
-    const { keep, stillRight } = await import('../src/saved.js'), sculpt = SCULPTS[id], draw = view(sculpt);
+    const { keep, stillRight } = await import('../src/render/saved.js'), sculpt = SCULPTS[id], draw = view(sculpt);
     if (check && await stillRight(save.name, sculpt, draw)) { this.onmessage({ data: { job, answer: null } }); return; }
     const g = draw(size), after = keep(save, sculpt, g, draw);
     this.onmessage({ data: { job, answer: g } });
@@ -67,7 +67,7 @@ let visits = 0;
 /** Open the page again, ask for a cap and draw it. */
 async function visit(id, size = 20) {
   asked.length = 0;
-  const { find, paint } = await import(`../src/shapes.js?${++visits}`), drawn = [], ask = { kind: 'view', sculpt: id, size }, canvas = {};
+  const { find, paint } = await import(`../src/render/shapes.js?${++visits}`), drawn = [], ask = { kind: 'view', sculpt: id, size }, canvas = {};
   let changed = null;
   await new Promise((r) => { find({ urgent: true, ask, done(g) { paint(canvas, ask, g, (now) => drawn.push(now)); r(); }, changed(g) { changed = g; } }); });
   await settle(120);
@@ -126,7 +126,7 @@ test('a database that says nothing holds no cap up', async () => {
 });
 
 test('when there are too many, those not seen for longest go, but none from this visit', async () => {
-  const { tooMany } = await import('../src/shapes.js?limit'), all = new Map([...'abcdefghij'].map((n, i) => [n, { at: i, bytes: 10 }]));
+  const { tooMany } = await import('../src/render/shapes.js?limit'), all = new Map([...'abcdefghij'].map((n, i) => [n, { at: i, bytes: 10 }]));
   assert.deepEqual(tooMany(all, 100, new Set()), []);
   assert.deepEqual(tooMany(all, 90, new Set()), ['a', 'b', 'c']);
   assert.deepEqual(tooMany(all, 90, new Set(['a', 'c'])), ['b', 'd', 'e']);

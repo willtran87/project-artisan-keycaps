@@ -1,5 +1,5 @@
 // Every position the player can be drawn in. tools/room.mjs bakes each one, and
-// src/moves.js strings them together into moves.
+// src/room/moves.js strings them together into moves.
 //
 // Positions are measured from the middle of the stool: x to the player's right,
 // y the way they face, z up. The desk's edge is 0.235 in front and its top is at

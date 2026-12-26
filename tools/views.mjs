@@ -4,24 +4,24 @@
 // venues/near/<id>.png  every dot of it, for when you zoom in
 //
 // It colours what tools/hall.mjs has baked, so run that first if a venue is new or has changed. The sizes
-// are in src/venueart.js, which shows them. Without any ids it does them all.
+// are in src/meetup/hall/venueart.js, which shows them. Without any ids it does them all.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { PLACES, VENUES } from '../src/venues.js';
-import { SMALL, VIEW } from '../src/venueart.js';
-import { planOf } from '../src/hall-map.js';
-import { layBoards } from '../src/hall-boards.js';
-import { hallColours, hallLight } from '../src/hall-colours.js';
-import { alive } from '../src/hall-life.js';
-import { drawLive, fairyLights, findLive, paintPlanes, paintSky, unpack } from '../src/room-paint.js';
-import { KEYSETS } from '../src/keysets.js';
-import { LAYOUTS } from '../src/boards.js';
-import { REALS } from '../src/realboards.js';
-import { MATS } from '../src/deskmats.js';
-import { dice, hash } from '../src/chance.js';
-import { kitFor } from '../src/kits.js';
+import { PLACES, VENUES } from '../src/meetup/hall/venues.js';
+import { SMALL, VIEW } from '../src/meetup/hall/venueart.js';
+import { planOf } from '../src/meetup/hall/hall-map.js';
+import { layBoards } from '../src/meetup/hall/hall-boards.js';
+import { hallColours, hallLight } from '../src/meetup/hall/hall-colours.js';
+import { alive } from '../src/meetup/hall/hall-life.js';
+import { drawLive, fairyLights, findLive, paintPlanes, paintSky, unpack } from '../src/room/room-paint.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { LAYOUTS } from '../src/gear/boards/boards.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
+import { dice, hash } from '../src/season/chance.js';
+import { kitFor } from '../src/season/kits.js';
 import { png } from './icon.mjs';
 
 const { floor, max, min, round } = Math;
@@ -31,7 +31,7 @@ const WEEK = { 1: 1, 2: 4, 3: 6, 4: 8 }, CAPS = ['#ff5d73', '#ffb13d', '#4fc08c'
 
 /** The whole place with nobody in it, and a keyboard on every table: { w, h, data, box }. */
 function whole(id) {
-  const raw = gunzipSync(readFileSync(new URL(`../venues/${id}.bin`, import.meta.url))), H = unpack(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+  const raw = gunzipSync(readFileSync(new URL(`../assets/venues/${id}.bin`, import.meta.url))), H = unpack(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
   const p = H.room, { size, time } = VENUES[id], kit = kitFor(WEEK[size]), light = hallLight(id, time), data = new Uint8ClampedArray(p.w * p.h * 4), d = dice(hash(`views/${id}`));
   const page = () => ({ width: 40, height: 44, data: new Uint8ClampedArray(40 * 44 * 4).fill(60) }), sky = page();
   paintPlanes(p, H.mats, hallColours(kit, id), light, data);
@@ -86,14 +86,14 @@ function fewer(pic) {
   return pic;
 }
 
-const save = (name, { w, h, data }) => { const file = png(data, w, h); writeFileSync(new URL(`../venues/${name}.png`, import.meta.url), file); return file.length; };
+const save = (name, { w, h, data }) => { const file = png(data, w, h); writeFileSync(new URL(`../assets/venues/${name}.png`, import.meta.url), file); return file.length; };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const only = process.argv.slice(2), missing = PLACES.filter((id) => !existsSync(new URL(`../venues/${id}.bin`, import.meta.url)));
+  const only = process.argv.slice(2), missing = PLACES.filter((id) => !existsSync(new URL(`../assets/venues/${id}.bin`, import.meta.url)));
   if (missing.length) throw new Error(`Run tools/hall.mjs first for ${missing.join(', ')}`);
   const [W, H] = SMALL, sheet = { w: W, h: H * PLACES.length, data: new Uint8ClampedArray(W * H * PLACES.length * 4) };
   let size = 0, near = 0;
-  mkdirSync(new URL('../venues/near', import.meta.url), { recursive: true });
+  mkdirSync(new URL('../assets/venues/near', import.meta.url), { recursive: true });
   PLACES.forEach((id, i) => {
     const place = whole(id);
     sheet.data.set(fewer(small(place, W, H)).data, i * W * H * 4);              // the list needs all of them in any case

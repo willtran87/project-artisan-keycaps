@@ -1,11 +1,11 @@
 // The meetup a season opens with. opening.js needs a page, so this is about who and what is there.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { escOf, firstMeetup, sample, standsOut } from '../src/firstmeetup.js';
-import { facts, wornSet } from '../src/setmarket.js';
-import { planOf } from '../src/hall-map.js';
-import { venueOf } from '../src/venues.js';
+import * as G from '../src/season/season.js';
+import { escOf, firstMeetup, sample, standsOut } from '../src/meetup/firstmeetup.js';
+import { facts, wornSet } from '../src/season/setmarket.js';
+import { planOf } from '../src/meetup/hall/hall-map.js';
+import { venueOf } from '../src/meetup/hall/venues.js';
 
 const SEEDS = Array.from({ length: 60 }, (_, i) => i + 1);
 

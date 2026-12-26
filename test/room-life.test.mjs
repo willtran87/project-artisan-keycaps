@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
-import { DOCKED, EVENTS, STAYS, WEATHERS, dampen, forecast, paintWeather, pick, stirUp } from '../src/room-life.js';
-import { lightAt, paintSky, skyline, unpack } from '../src/room-paint.js';
-import { KITS } from '../src/kits.js';
+import { DOCKED, EVENTS, STAYS, WEATHERS, dampen, forecast, paintWeather, pick, stirUp } from '../src/room/room-life.js';
+import { lightAt, paintSky, skyline, unpack } from '../src/room/room-paint.js';
+import { KITS } from '../src/season/kits.js';
 
 globalThis.ImageData ??= class { constructor(width, height) { Object.assign(this, { width, height, data: new Uint8ClampedArray(width * height * 4) }); } };
 const exact = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.length), open = (name) => readFileSync(new URL(`../${name}`, import.meta.url));
-const packed = exact(gunzipSync(open('life.bin'))), L = unpack(packed), route = { end: L.route - 1, boxes: L.boxes };
-const room = () => unpack(exact(open('room.bin')));
+const packed = exact(gunzipSync(open('assets/life.bin'))), L = unpack(packed), route = { end: L.route - 1, boxes: L.boxes };
+const room = () => unpack(exact(open('assets/room.bin')));
 const names = (list) => list.split(' ').map((p) => p.split('*')[0]);
 
 /** Always the same numbers. */
@@ -98,7 +98,7 @@ test('the cat and the vacuum bring nothing of the player or the stool, who may h
 });
 
 test('no pose of the player brings the painted cat back', () => {
-  const R = room(), life = stirUp(R, packed), { sprites, mats } = unpack(exact(gunzipSync(open('you.bin')))), cats = ['cat', 'cat2', 'nose'].map((m) => mats.indexOf(m));
+  const R = room(), life = stirUp(R, packed), { sprites, mats } = unpack(exact(gunzipSync(open('assets/you.bin')))), cats = ['cat', 'cat2', 'nose'].map((m) => mats.indexOf(m));
   life.tidy(Object.values(sprites));
   for (const [name, p] of Object.entries(sprites)) assert.ok(!p.mat.some((m) => cats.includes(m)), name);
 });

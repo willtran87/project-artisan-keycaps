@@ -2,12 +2,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as K from '../src/setmarket.js';
-import { KEYSETS } from '../src/keysets.js';
-import { coloursOf } from '../src/setart.js';
-import { deskFlex, getGear, goesUnder, ownedMats, ownedSwitches } from '../src/deskgear.js';
-import { MATS } from '../src/deskmats.js';
+import * as G from '../src/season/season.js';
+import * as K from '../src/season/setmarket.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { coloursOf } from '../src/gear/keysets/setart.js';
+import { deskFlex, getGear, goesUnder, ownedMats, ownedSwitches } from '../src/gear/deskgear.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
 
 const SETS = ['olivia', 'mizu', 'botanical', 'sacarbon', 'bliss'];
 

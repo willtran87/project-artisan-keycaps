@@ -2,12 +2,12 @@
 // opens a given cap; any sculpt id works, including the stand-ins. Add
 // &stem=topre to start with the Topre stem on a cap that came with both.
 
-import { SCULPTS, MODELLED } from './sculpts.js';
-import { COLORWAYS } from './colorways.js';
-import { KITS } from './kits.js';
-import { wear } from './pixels.js';
-import { VIEWS, hold, prefer } from './hand.js';
-import { STEMS, stemsOf } from './stems.js';
+import { SCULPTS, MODELLED } from './caps/sculpts.js';
+import { COLORWAYS } from './caps/colorways/colorways.js';
+import { KITS } from './season/kits.js';
+import { wear } from './ui/pixels.js';
+import { VIEWS, hold, prefer } from './ui/hand.js';
+import { STEMS, stemsOf } from './caps/stems.js';
 
 const SIZE = 96;
 const $ = (id) => document.getElementById(id);

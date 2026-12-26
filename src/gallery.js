@@ -1,14 +1,14 @@
 // The cap tray: every sculpt and colorway in the archive, searchable.
 
-import { SCULPTS, MODELLED } from './sculpts.js';
-import { COLORWAYS, namesToSearch } from './colorways.js';
-import { rollColorway } from './roll.js';
-import { describe, isLeftOut, isModelled, makerSite, makerUrl } from './caps.js';
-import { TIERS, marketOf, resale } from './market.js';
-import { drawCap, unqueue } from './render.js';
-import { VIEWS, hold } from './hand.js';
-import { KITS } from './kits.js';
-import { keysOf, typeName, wear } from './pixels.js';
+import { SCULPTS, MODELLED } from './caps/sculpts.js';
+import { COLORWAYS, namesToSearch } from './caps/colorways/colorways.js';
+import { rollColorway } from './caps/colorways/roll.js';
+import { describe, isLeftOut, isModelled, makerSite, makerUrl } from './caps/caps.js';
+import { TIERS, marketOf, resale } from './season/market.js';
+import { drawCap, unqueue } from './render/render.js';
+import { VIEWS, hold } from './ui/hand.js';
+import { KITS } from './season/kits.js';
+import { keysOf, typeName, wear } from './ui/pixels.js';
 
 const SIZE = 96;
 const $ = (id) => document.getElementById(id);

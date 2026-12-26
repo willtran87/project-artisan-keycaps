@@ -3,9 +3,9 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ABOVE, CAP, KEY, LOWEST, addCap, drawSolid, frameOf, outline, seat, solidBoard } from '../src/solidboard.js';
-import { LAYOUTS, SIZES } from '../src/boards.js';
-import { KEYSETS, PROFILES } from '../src/keysets.js';
+import { ABOVE, CAP, KEY, LOWEST, addCap, drawSolid, frameOf, outline, seat, solidBoard } from '../src/render/solidboard.js';
+import { LAYOUTS, SIZES } from '../src/gear/boards/boards.js';
+import { KEYSETS, PROFILES } from '../src/gear/keysets/keysets.js';
 
 const PIC = { w: 526, h: 292, foot: 112 };              // the wide page's
 const setOf = (profile) => Object.values(KEYSETS).find((k) => k.profile === profile);

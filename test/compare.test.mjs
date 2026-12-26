@@ -3,8 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { SCULPTS } from '../src/sculpts.js';
-import { ORDER } from '../src/archive.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { ORDER } from '../src/caps/archive.js';
 import { COLORWAYS as NAMES } from '../data/colorways.js';
 
 // That page is not in the public repository.
@@ -35,5 +35,5 @@ test('a stand-in is not called modeled', { skip }, () => {
 
 test('the game itself has nothing to do with the photos', () => {
   const src = new URL('../src/', import.meta.url);
-  for (const f of readdirSync(src)) if (f.endsWith('.js')) assert.doesNotMatch(readFileSync(new URL(f, src), 'utf8'), /cdn\.keycap-archivist|\.\.\/dev\//, f);
+  for (const f of readdirSync(src, { recursive: true })) if (f.endsWith('.js')) assert.doesNotMatch(readFileSync(new URL(f, src), 'utf8'), /cdn\.keycap-archivist|\.\.\/dev\//, f);
 });

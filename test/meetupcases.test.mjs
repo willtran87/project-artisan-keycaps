@@ -2,11 +2,11 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { CASES, caseBack, caseValue } from '../src/cases.js';
-import { bagOf, caseDue, evenUp, haveIt, offersOf, theirs, worthTo } from '../src/tables.js';
-import { selling } from '../src/dealing.js';
-import { readyStops } from '../src/meetup.js';
+import * as G from '../src/season/season.js';
+import { CASES, caseBack, caseValue } from '../src/gear/cases.js';
+import { bagOf, caseDue, evenUp, haveIt, offersOf, theirs, worthTo } from '../src/meetup/tables.js';
+import { selling } from '../src/meetup/dealing.js';
+import { readyStops } from '../src/meetup/meetup.js';
 
 /** A season at the meetup of `week`, with money, spare caps and the case `box`. */
 function atMeetup(seed, week, box = null) {

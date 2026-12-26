@@ -2,16 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { MOVES, TICK, effects, isRound, lasts, pastime, poseAt, sequence } from '../src/moves.js';
-import { EFFECTS } from '../src/room-fx.js';
-import { unpack } from '../src/room-paint.js';
+import { MOVES, TICK, effects, isRound, lasts, pastime, poseAt, sequence } from '../src/room/moves.js';
+import { EFFECTS } from '../src/room/room-fx.js';
+import { unpack } from '../src/room/room-paint.js';
 
 const every = Object.entries(MOVES).flatMap(([name, m]) => [m].flat().map((move) => ({ name, move })));
 const open = (file) => unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url));
 
 test('every pose a move asks for has been drawn, from the desk and facing you', () => {
-  const room = open(read('room.bin')), you = open(gunzipSync(read('you.bin')));
+  const room = open(read('assets/room.bin')), you = open(gunzipSync(read('assets/you.bin')));
   assert.deepEqual(you.mats, room.mats, 'baked at different times: run npm run room');
   for (const { name, move } of every) for (const from of ['idle', 'hello']) for (const { name: pose, ticks } of [...sequence(move, from), { name: move.still, ticks: 1 }]) {
     assert.ok(pose === 'typeA' || you.sprites[pose], `${name} needs ${pose}`);
@@ -32,7 +32,7 @@ test('every effect exists, and goes with poses the move holds', () => {
 
 test('the game only asks for moves there are', () => {
   let asked = 0;
-  for (const file of readdirSync(new URL('../src', import.meta.url))) for (const [, call] of read(`src/${file}`).toString().matchAll(/\breact\(([^,()]*(?:\([^)]*\)[^,()]*)*)/g)) {
+  for (const file of readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => f.replaceAll('\\', '/'))) for (const [, call] of read(`src/${file}`).toString().matchAll(/\breact\(([^,()]*(?:\([^)]*\)[^,()]*)*)/g)) {
     for (const [, name] of call.replace(/^[^?]*\?(?=\s*')/, '').matchAll(/'(\w+)'/g)) { asked++; assert.ok(MOVES[name], `${file} asks for ${name}`); }
   }
   assert.ok(asked > 20);

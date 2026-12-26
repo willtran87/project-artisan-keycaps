@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { SITES, THREADS, replied, reply, threadFor } from '../src/community.js';
+import * as G from '../src/season/season.js';
+import { SITES, THREADS, replied, reply, threadFor } from '../src/season/community.js';
 
 const rightAnswer = (S) => threadFor(S).answers.findIndex((a) => a.right);
 

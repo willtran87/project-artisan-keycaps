@@ -2,17 +2,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { layoutOf } from '../src/boards.js';
-import { sizeOfCap } from '../src/caps.js';
-import { getGear } from '../src/deskgear.js';
-import { feel, guess } from '../src/fair.js';
-import { readyStops } from '../src/meetup.js';
-import { handle } from '../src/unclaimed.js';
-import { goesOn } from '../src/sizes.js';
-import { offersOf } from '../src/tables.js';
-import { RESIN, VENUES } from '../src/venues.js';
-import { mouldsOf } from '../src/workshop.js';
+import * as G from '../src/season/season.js';
+import { layoutOf } from '../src/gear/boards/boards.js';
+import { sizeOfCap } from '../src/caps/caps.js';
+import { getGear } from '../src/gear/deskgear.js';
+import { feel, guess } from '../src/meetup/stands/fair.js';
+import { readyStops } from '../src/meetup/meetup.js';
+import { handle } from '../src/meetup/stands/unclaimed.js';
+import { goesOn } from '../src/caps/sizes.js';
+import { offersOf } from '../src/meetup/tables.js';
+import { RESIN, VENUES } from '../src/meetup/hall/venues.js';
+import { mouldsOf } from '../src/meetup/stands/workshop.js';
 
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 function toMarket(S) { G.closeDrops(S); while (G.openNext(S)); for (const d of G.invoices(S)) G.lapse(S, d.id); G.finishMail(S); }

@@ -2,16 +2,16 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { stops } from '../src/meetup.js';
-import { eveningsOf, others } from '../src/evening.js';
-import { cardOf, askedOf, earning, isOpen, signed, ticketsFor } from '../src/hunt.js';
-import { ASKS, SWAP, goesRound, isOn, knowsAll } from '../src/threeway.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { FIRST_EIGHT, VENUES, tourOf } from '../src/venues.js';
-import { SWITCHES } from '../src/switches.js';
-import { MATS } from '../src/deskmats.js';
-import { facts, wornSet } from '../src/setmarket.js';
+import * as G from '../src/season/season.js';
+import { stops } from '../src/meetup/meetup.js';
+import { eveningsOf, others } from '../src/meetup/evening.js';
+import { cardOf, askedOf, earning, isOpen, signed, ticketsFor } from '../src/meetup/hunt.js';
+import { ASKS, SWAP, goesRound, isOn, knowsAll } from '../src/meetup/threeway.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { FIRST_EIGHT, VENUES, tourOf } from '../src/meetup/hall/venues.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
+import { MATS } from '../src/gear/mats/deskmats.js';
+import { facts, wornSet } from '../src/season/setmarket.js';
 
 /** A season that has just got to the meetup of a week. */
 function meetup(seed, week) {

@@ -2,12 +2,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawFacets, drawHalved, fitOf } from '../src/facets.js';
-import { SWITCHES } from '../src/switches.js';
-import { CASES } from '../src/cases.js';
-import { bodyOf, solidSwitch } from '../src/solidswitch.js';
-import { solidCase } from '../src/solidcase.js';
-import { closer } from '../src/closer.js';
+import { drawFacets, drawHalved, fitOf } from '../src/render/facets.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
+import { CASES } from '../src/gear/cases.js';
+import { bodyOf, solidSwitch } from '../src/render/solidswitch.js';
+import { solidCase } from '../src/render/solidcase.js';
+import { closer } from '../src/ui/closer.js';
 
 const { PI } = Math, ROUND = [0.4, 1.9, 3.5, 5.2].flatMap((yaw) => [1.5, 0.7, -0.5, -1.4].map((elevation) => ({ yaw, elevation })));
 /** What you see of it from there, and whether that is a whole thing in the middle of the picture. */

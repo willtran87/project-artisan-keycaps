@@ -3,19 +3,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as G from '../src/season.js';
-import { FIRST_TIMERS, lastNight, supper } from '../src/lastnight.js';
-import { dishBy } from '../src/hall-boards.js';
-import { kitFor } from '../src/kits.js';
-import { LOCALS, REGULARS } from '../src/community.js';
-import { STARTER } from '../src/deskgear.js';
-import { VENUES, venueOf } from '../src/venues.js';
-import { planOf } from '../src/hall-map.js';
-import { firstMeetup } from '../src/firstmeetup.js';
-import { askedFor, endOf } from '../src/preview.js';
-import { layoutOf, seatOf } from '../src/boards.js';
-import { goesOn } from '../src/sizes.js';
-import { sizeOfCap } from '../src/caps.js';
+import * as G from '../src/season/season.js';
+import { FIRST_TIMERS, lastNight, supper } from '../src/story/lastnight.js';
+import { dishBy } from '../src/meetup/hall/hall-boards.js';
+import { kitFor } from '../src/season/kits.js';
+import { LOCALS, REGULARS } from '../src/season/community.js';
+import { STARTER } from '../src/gear/deskgear.js';
+import { VENUES, venueOf } from '../src/meetup/hall/venues.js';
+import { planOf } from '../src/meetup/hall/hall-map.js';
+import { firstMeetup } from '../src/meetup/firstmeetup.js';
+import { askedFor, endOf } from '../src/story/preview.js';
+import { layoutOf, seatOf } from '../src/gear/boards/boards.js';
+import { goesOn } from '../src/caps/sizes.js';
+import { sizeOfCap } from '../src/caps/caps.js';
 
 /** A season after its convention, with some people met on the way. */
 function over(seed, met = []) {
@@ -69,7 +69,7 @@ test('at supper there is a keyboard on every table, with a bowl beside it, and n
     assert.ok(dishes.filter(Boolean).length >= 2, `${seed}`);
     for (const d of dishes) if (d) assert.ok(d.x + d.r <= 19.84 && d.y + d.r <= 8 && d.y > d.r, JSON.stringify(d));
   }
-  const text = readFileSync(new URL('../src/closing.js', import.meta.url), 'utf8');
+  const text = readFileSync(new URL('../src/story/closing.js', import.meta.url), 'utf8');
   assert.ok(/By Tuesday nobody will remember the number/.test(text) && /telling them about people/.test(text));
 });
 
@@ -87,7 +87,7 @@ test('the story ends on a Saturday, 8 pm, as it began, and that is where the nex
   const S = over(6), { next } = lastNight(S), { venue } = firstMeetup(next);
   G.nextSeason(S);
   assert.deepEqual([next.seed, venueOf(S)], [S.seed, venue]);
-  const [first, last] = ['opening', 'closing'].map((f) => [...readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8').matchAll(/head: \(\) => '([^']+)'/g)].map((m) => m[1]));
+  const [first, last] = ['opening', 'closing'].map((f) => [...readFileSync(new URL(`../src/story/${f}.js`, import.meta.url), 'utf8').matchAll(/head: \(\) => '([^']+)'/g)].map((m) => m[1]));
   assert.equal(first[0], last.at(-1));
   assert.ok(last.includes('2:11 am'));
 });

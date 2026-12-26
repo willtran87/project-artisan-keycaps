@@ -1,4 +1,4 @@
-// Colours read from the archive's photos of the modelled sculpts, packed as src/photos.js describes.
+// Colours read from the archive's photos of the modelled sculpts, packed as src/caps/colorways/photos.js describes.
 // One line per sculpt, in the order of data/colorways.js. Empty: matched by hand, or nothing could be read.
 export const PARTS = {
   skull: 'body socket',

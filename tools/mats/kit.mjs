@@ -3,8 +3,8 @@
 // '#rrggbb', or a paint: (x, y) => colour, or null to leave the dot alone.
 
 import { deflateSync } from 'node:zlib';
-import { mix, ramp } from '../../src/color.js';
-import { hash, noise } from '../../src/noise.js';
+import { mix, ramp } from '../../src/render/color.js';
+import { hash, noise } from '../../src/render/noise.js';
 
 export { hash, mix, noise };
 const { abs, ceil, cos, floor, hypot, max, min, PI, round, sin } = Math;

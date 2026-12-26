@@ -3,13 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { SCULPTS } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { ORDER } from '../src/archive.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { ORDER } from '../src/caps/archive.js';
 import { COLORWAYS as NAMES } from '../data/colorways.js';
 import { PARTS, PHOTOS } from '../data/photocolors.js';
-import { pack, unpack } from '../src/photos.js';
-import { ART } from '../src/art.js';
+import { pack, unpack } from '../src/caps/colorways/photos.js';
+import { ART } from '../src/caps/art/art.js';
 
 const ids = Object.keys(PHOTOS), lines = NAMES.split('\n');
 /** What a sculpt's colorways may paint: its parts and those of its extra shapes. */
@@ -66,10 +66,10 @@ test('packing keeps clear resin and flakes', () => {
 });
 
 test('no two pieces of artwork share a name', async () => {
-  const files = readdirSync(new URL('../src/', import.meta.url)).filter((f) => /^art\d+\.js$/.test(f));
+  const files = readdirSync(new URL('../src/caps/art/', import.meta.url)).filter((f) => /^art\d+\.js$/.test(f));
   assert.ok(files.length >= 6, files.join());
   const seen = new Map();
-  for (const file of files) for (const [name, drawing] of Object.entries((await import(`../src/${file}`))[file.slice(0, -3).toUpperCase()])) {
+  for (const file of files) for (const [name, drawing] of Object.entries((await import(`../src/caps/art/${file}`))[file.slice(0, -3).toUpperCase()])) {
     assert.ok(!seen.has(name), `${name} is drawn in both ${seen.get(name)} and ${file}, so one cap gets the other's artwork`);
     assert.equal(ART[name], drawing, `${name} from ${file} is hidden by another drawing in art.js`);
     seen.set(name, file);

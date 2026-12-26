@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCULPTS, MODELLED } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { stemsOf } from '../src/stems.js';
-import { solid } from '../src/solid.js';
+import { SCULPTS, MODELLED } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { stemsOf } from '../src/caps/stems.js';
+import { solid } from '../src/render/solid.js';
 
 const find = (maker, archive, name) => {
   const id = Object.keys(SCULPTS).find((i) => SCULPTS[i].maker === maker && SCULPTS[i].archive === archive);

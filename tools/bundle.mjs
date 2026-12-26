@@ -14,10 +14,10 @@ import { gzipSync } from 'node:zlib';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url))), out = resolve(root, process.argv[2] ?? 'dist'), fresh = `${out}-new`;
 const NOTE = 'bundle.json';            // says that a folder was made here, so that it may be replaced
-const WORKER = 'pool-worker.js', FIRST = 'hypot.js', SCULPTS = 'sculpts.js';
+const WORKER = 'render/pool-worker.js', FIRST = 'render/hypot.js', SCULPTS = 'caps/sculpts.js';      // in src. Packed, they are all in one folder
 
 const stop = (why) => { rmSync(fresh, { recursive: true, force: true }); console.error(why); process.exit(1); };
-const read = (...path) => readFileSync(join(...path), 'utf8');
+const read = (...path) => readFileSync(join(...path), 'utf8'), plain = posix.basename;
 
 if (existsSync(out) && !existsSync(join(out, NOTE))) { console.error(`${out} was not made by this tool, so it is left alone. Name another folder.`); process.exit(1); }
 rmSync(fresh, { recursive: true, force: true });
@@ -30,7 +30,7 @@ for (const f of ['src', 'data', 'package.json']) cpSync(join(root, f), join(copy
 const bun = ['bun', join(homedir(), '.bun/bin/bun'), join(homedir(), '.bun/bin/bun.exe')].find((b) => spawnSync(b, ['--version']).status === 0);
 if (!bun) stop('This needs Bun, which packs the code: https://bun.sh');
 function pack(files, more = []) {
-  const how = ['build', ...files.map((f) => join(copy, 'src', f)), '--outdir', join(fresh, 'code'), '--format', 'esm', '--target', 'browser',
+  const how = ['build', ...files.map((f) => join(copy, 'src', f)), '--outdir', join(fresh, 'code'), '--entry-naming', '[name].[ext]', '--format', 'esm', '--target', 'browser',
     '--minify-whitespace', '--minify-syntax', '--define', 'BUNDLED=true', ...more];        // names stay readable, for when a player sends an error
   const { status, stderr, stdout } = spawnSync(bun, how, { encoding: 'utf8' });
   if (status !== 0) stop(`Bun could not pack ${files.join(', ')}.\n${stderr || stdout}`);
@@ -42,10 +42,11 @@ const SCRIPT = /src="src\/([\w-]+\.js)"/g;
 // Sculpts add themselves to the lists they are in as their files run, and the game deals by place in those lists. Bun
 // keeps files in order as long as they stay together. It would split some off for a worker that loads the art later on, and
 // run those first. So whatever is loaded later begins with the sculpts, which the worker has by then anyway.
-for (const f of readdirSync(join(copy, 'src'))) {
-  const text = read(copy, 'src', f), now = text.replace(/import\('\.\/([\w-]+\.js)'\)/g, (_, file) => {
-    writeFileSync(join(copy, 'src', `later-${file}`), `import './${SCULPTS}';\nexport * from './${file}';\n`);
-    return `import('./later-${file}')`;
+for (const f of readdirSync(join(copy, 'src'), { recursive: true }).filter((n) => n.endsWith('.js')).map((n) => n.replaceAll('\\', '/'))) {
+  const text = read(copy, 'src', f), up = '../'.repeat(f.split('/').length - 1) || './', now = text.replace(/import\('(\.\.?\/[\w./-]+\.js)'\)/g, (_, path) => {
+    const file = posix.join(posix.dirname(f), path), later = `later-${plain(file)}`;
+    writeFileSync(join(copy, 'src', later), `import './${SCULPTS}';\nexport * from './${file}';\n`);
+    return `import('${up}${later}')`;
   });
   if (now !== text) writeFileSync(join(copy, 'src', f), now);
 }
@@ -55,12 +56,12 @@ pack([...entries, WORKER], ['--splitting']);
 
 // The faster Math.hypot has to be there before any sculpt is loaded. Packed code runs what files share first, so
 // it would come too late. The worker therefore starts with a file of two lines that puts them in order.
-renameSync(join(fresh, 'code', WORKER), join(fresh, 'code/pool-work.js'));
+renameSync(join(fresh, 'code', plain(WORKER)), join(fresh, 'code/pool-work.js'));
 pack([FIRST]);
-writeFileSync(join(fresh, 'code', WORKER), `import './${FIRST}';\nimport './pool-work.js';\n`);
+writeFileSync(join(fresh, 'code', plain(WORKER)), `import './${plain(FIRST)}';\nimport './pool-work.js';\n`);
 
 const code = Object.fromEntries(readdirSync(join(fresh, 'code')).map((f) => [f, read(fresh, 'code', f)]));
-if (!code[FIRST].includes('Math.hypot=')) stop(`${FIRST} no longer replaces Math.hypot. See how the worker is put together here.`);
+if (!code[plain(FIRST)].includes('Math.hypot=')) stop(`${FIRST} no longer replaces Math.hypot. See how the worker is put together here.`);
 
 // --- is it still the same game? ------------------------------------------------------------------------------------
 
@@ -73,7 +74,7 @@ async function shared(files) {
   for (const has of loaded) for (const name in has) all.set(name, [...(all.get(name) ?? []), written(has[name])]);           // only now are the lists full
   return all;
 }
-const PACKED = /(?:from|import)\s*"(\.\/[\w.-]+\.js)"/g, SOURCE = /^\s*(?:(?:import|export)\s[^;]*?from|import)\s*'(\.\.?\/[\w/-]+\.js)'/gm;
+const PACKED = /(?:from|import)\s*"(\.\/[\w.-]+\.js)"/g, SOURCE = /^\s*(?:(?:import|export)\s[^;]*?from|import)\s*'(\.\.?\/[\w./-]+\.js)'/gm;
 /** Every file that has to be there before `file` can run. */
 function needs(dir, file, asks, all = new Set()) {
   for (const [, path] of read(dir, file).matchAll(asks)) {
@@ -107,12 +108,12 @@ renameSync(join(fresh, 'code'), join(fresh, folder));
 
 for (const { name, html } of pages) {
   const ahead = [...html.matchAll(SCRIPT)].flatMap((m) => [...needs(join(fresh, folder), m[1], PACKED)]).map((f) => `  <link rel="modulepreload" href="${folder}/${f}">\n`).join('');
-  writeFileSync(join(fresh, name), html.replace('</head>', `${ahead}</head>`).replace(SCRIPT, `src="${folder}/$1"`).replace(/(href="[\w-]+\.css)"/g, `$1?v=${id}"`));
+  writeFileSync(join(fresh, name), html.replace('</head>', `${ahead}</head>`).replace(SCRIPT, `src="${folder}/$1"`).replace(/(href="[\w/-]+\.css)"/g, `$1?v=${id}"`));
 }
 
 // --- everything else: what the pages, the styles or the code mention ------------------------------------------------
 
-const styles = readdirSync(root).filter((f) => f.endsWith('.css')), said = [...pages.map((p) => p.html), ...styles.map((f) => read(root, f)), ...Object.values(code)].join('\n');
+const said = [...pages.map((p) => p.html), ...readdirSync(join(root, 'styles')).map((f) => read(root, 'styles', f)), ...Object.values(code)].join('\n');
 const took = [], left = [];           // a folder counts when a path begins with it. There is a keycap set called MT3 /dev/tty, and that is no folder
 for (const f of readdirSync(root, { withFileTypes: true })) {
   const { name } = f;

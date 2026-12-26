@@ -4,7 +4,7 @@
 //
 // The room is built from simple solids, like the caps. Tracing it is slow, so
 // it happens here once. What is saved for each pixel is its material and how
-// much of each light reaches it, not its colour. src/room.js colours it live,
+// much of each light reaches it, not its colour. src/room/room.js colours it live,
 // which is how the time of day, the keyset and the player's look can change.
 // The player's positions are listed in tools/poses.mjs.
 //
@@ -16,10 +16,10 @@ import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { GLYPHS } from '../src/legend.js';
-import { unpack } from '../src/room-paint.js';
-import { COVERED, FLAT, UPRIGHT } from '../src/looks.js';
-import { BARE } from '../src/wardrobe.js';
+import { GLYPHS } from '../src/ui/legend.js';
+import { unpack } from '../src/room/room-paint.js';
+import { COVERED, FLAT, UPRIGHT } from '../src/room/looks.js';
+import { BARE } from '../src/room/wardrobe.js';
 import { POSES, RESTING } from './poses.mjs';
 
 const { min, max, abs, hypot, sin, cos, floor, sqrt, PI } = Math;
@@ -50,7 +50,7 @@ const MATS = ['none', 'floor', 'plinth', 'wall', 'trim', 'sky', 'curtain', 'post
   // The keys on the desk: their part of the set, then what they do. Some sets give each its own colour.
   'accent:Esc', 'accent:Enter', ...['Backspace', 'Tab', 'Caps Lock', 'Shift', 'Control', 'Code', 'Alt', 'plate', 'Right Shift', 'Right Alt', 'Right Code', 'Right Fn', 'Right Control'].map((key) => `mod:${key}`), 'alpha:\\', 'alpha:Space',
   'tear', 'tongue',
-  // What the player wears, in zones that src/looks.js colours. A shirt's body has a print (p, and q in the middle of it), stripes
+  // What the player wears, in zones that src/room/looks.js colours. A shirt's body has a print (p, and q in the middle of it), stripes
   // round it (h) and up it (v). Then its neck, upper arms and forearms. Legs have thighs, shins and ankles, stripes, and a line down the side.
   ...['h', 'v', 'hv', 'p', 'ph', 'pv', 'phv', 'q', 'qh', 'qv', 'qhv', 'n', 'a', 'ah', 'f', 'fh'].map((zone) => `hoodie:${zone}`), 'hoodie2:c',
   ...['t', 's', 'k'].flatMap((part) => ['', 'h', 'l', 'hl'].map((zone) => `jeans:${part}${zone}`)), 'shoe:t', 'shoe:b',
@@ -58,8 +58,8 @@ const MATS = ['none', 'floor', 'plinth', 'wall', 'trim', 'sky', 'curtain', 'post
   // Add new ones at the end, so that the numbers in room.bin, you.bin and life.bin still mean the same. Newer hats share three colours.
   'hat', 'hat2', 'hat3', 'specs', 'specs2', 'beard', 'skirt', 'skirt:h', 'skirt:v', 'skirt:hv', 'front', 'front2', 'bib', 'bib2', 'stool'];
 
-// Somebody is baked bare-headed, and everything they can have on is a layer of its own that src/wardrobe.js puts over that. So any
-// hair goes with any hat, and one more of either is one more layer. src/looks.js lists the same ones by name.
+// Somebody is baked bare-headed, and everything they can have on is a layer of its own that src/room/wardrobe.js puts over that. So any
+// hair goes with any hat, and one more of either is one more layer. src/room/looks.js lists the same ones by name.
 /** What there is for the head. FLAT ones cover the top of it, where hair would poke through. */
 const HEADS = ['phones', 'cats', 'beanie', 'cap', 'backcap', 'bucket', 'beret', 'sunvisor', 'sweatband', 'bandana', 'propeller', 'earmuffs', 'bow', 'flowers', 'crown', 'bunny', 'frog', 'mushroom', 'wizard', 'santa', 'keycap', 'headscarf', 'turban'];
 /** Hair. UPRIGHT ones stand up from the head, so they have another layer for under a flat hat. */
@@ -794,14 +794,14 @@ const JOBS = [
 
 /** One of the files there already is, unpacked. */
 function before(name) {
-  let file = readFileSync(new URL(`../${name}`, import.meta.url));
+  let file = readFileSync(new URL(`../assets/${name}`, import.meta.url));
   if (file[0] === 0x1f) file = gunzipSync(file);
   return unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
 }
 
 /** Tell a file from before about materials that were added at the end of the list since. */
 function addMats(name) {
-  const raw = readFileSync(new URL(`../${name}`, import.meta.url)), packed = raw[0] === 0x1f, file = packed ? gunzipSync(raw) : raw, size = file.readUInt32LE(0), head = JSON.parse(file.subarray(4, 4 + size));
+  const raw = readFileSync(new URL(`../assets/${name}`, import.meta.url)), packed = raw[0] === 0x1f, file = packed ? gunzipSync(raw) : raw, size = file.readUInt32LE(0), head = JSON.parse(file.subarray(4, 4 + size));
   if (head.mats.length === MATS.length) return;
   if (head.mats.some((m, i) => m !== MATS[i])) throw new Error(`${name} has other materials. Run npm run room and npm run life.`);
   write(name, { ...head, mats: MATS }, [file.subarray(4 + size)], packed ? (all) => gzipSync(all, { level: 9 }) : undefined);
@@ -814,7 +814,7 @@ export function write(name, head, planes, pack = (file) => file) {
   const size = Buffer.alloc(4);
   size.writeUInt32LE(Buffer.byteLength(json));
   const file = pack(Buffer.concat([size, Buffer.from(json), ...planes.map((p) => Buffer.from(p))]));
-  writeFileSync(fileURLToPath(new URL(`../${name}`, import.meta.url)), file);
+  writeFileSync(fileURLToPath(new URL(`../assets/${name}`, import.meta.url)), file);
   return `${name} ${(file.length / 1024).toFixed(0)} KB`;
 }
 
@@ -843,7 +843,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
     return { head: { name, x: x + x0, y: y + y0, w: w2, h: h2, ...(POSES[name] && marks(POSES[name])) }, planes };
   };
   /**
-   * What a layer changes about a pose, for src/wardrobe.js to put over it. Most of it is the same, so this is small. `bare` is measured
+   * What a layer changes about a pose, for src/room/wardrobe.js to put over it. Most of it is the same, so this is small. `bare` is measured
    * from the pose in you.bin, and the others from that. The pose the room is drawn with isn't in you.bin, but in the room's own picture.
    */
   const changes = (layer, pose) => {
@@ -863,7 +863,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
   };
   /** Write what each layer changes about every pose. */
   const wear = () => {
-    mkdirSync(new URL('../wear', import.meta.url), { recursive: true });
+    mkdirSync(new URL('../assets/wear', import.meta.url), { recursive: true });
     return layers.map((layer) => {
       const all = Object.keys(POSES).map((pose) => changes(layer, pose)).filter(Boolean);
       return write(`wear/${layer}-desk.bin`, { w: 0, h: 0, mats: MATS, planes: PLANES, sprites: all.map((s) => s.head) }, all.flatMap((s) => s.planes), (file) => gzipSync(file, { level: 9 }));

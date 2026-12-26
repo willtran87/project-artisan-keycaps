@@ -1,11 +1,11 @@
-// Builds legend.ttf from the bitmaps in src/legend.js: node tools/font.mjs
+// Builds legend.ttf from the bitmaps in src/ui/legend.js: node tools/font.mjs
 //
 // One art pixel is 100 units and the em is 12 pixels, so any font size that is
 // a multiple of 12px lands on whole screen pixels.
 
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { GLYPHS, HEIGHT } from '../src/legend.js';
+import { GLYPHS, HEIGHT } from '../src/ui/legend.js';
 
 const PX = 100, EM = 1200, ASCENT = 1000, DESCENT = 200;
 
@@ -128,5 +128,5 @@ const font = Buffer.concat([...directory, ...tags.map((t) => pad(tables[t]))]);
 const head = 12 + 16 * n + tags.slice(0, tags.indexOf('head')).reduce((a, t) => a + pad(tables[t]).length, 0);
 font.writeUInt32BE((0xb1b0afba - sum(font)) >>> 0, head + 8);
 
-writeFileSync(fileURLToPath(new URL('../legend.ttf', import.meta.url)), font);
+writeFileSync(fileURLToPath(new URL('../assets/legend.ttf', import.meta.url)), font);
 console.log(`legend.ttf: ${glyphs.length} glyphs, ${font.length} bytes`);

@@ -6,11 +6,11 @@
 import { deflateSync } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ramp } from '../src/color.js';
-import { begin, add, paint, dist, cap, rect } from '../src/sdf.js';
-import { pixelsOf } from '../src/legend.js';
-import { renderGeometry } from '../src/gbuffer.js';
-import { shade } from '../src/shade.js';
+import { ramp } from '../src/render/color.js';
+import { begin, add, paint, dist, cap, rect } from '../src/render/sdf.js';
+import { pixelsOf } from '../src/ui/legend.js';
+import { renderGeometry } from '../src/render/gbuffer.js';
+import { shade } from '../src/render/shade.js';
 
 const { min, max, floor } = Math;
 const PINK = '#e8437b', CREAM = '#fffaf2', DARK = '#2a0d1c', YAW = 0.25, ELEVATION = 0.95;
@@ -109,7 +109,7 @@ function ico(sizes) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const out = process.argv[2] ?? fileURLToPath(new URL('../favicon.ico', import.meta.url)), file = ico([16, 32, 48]);
+  const out = process.argv[2] ?? fileURLToPath(new URL('../assets/favicon.ico', import.meta.url)), file = ico([16, 32, 48]);
   writeFileSync(out, file);
   console.log(`${out}: ${file.length} bytes`);
 }

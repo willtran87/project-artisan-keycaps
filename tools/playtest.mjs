@@ -9,21 +9,21 @@
 
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
-import * as G from '../src/season.js';
-import { LAYOUTS, SIZES, layoutOf } from '../src/boards.js';
-import { CASES } from '../src/cases.js';
-import { MM, askOdds, askTake, isNew, searchOdds } from '../src/mechmarket.js';
-import { REALS } from '../src/realboards.js';
-import { checkNow, plannedPrice } from '../src/interest.js';
-import { askedNow, recordOf } from '../src/pricecheck.js';
-import { KEYSETS } from '../src/keysets.js';
-import { DESK, isBoard, isMat, isSwitch } from '../src/deskgear.js';
-import { offersOf, theirs, dealtWith, haveThis, worthTo } from '../src/tables.js';
-import { readyStops, stops } from '../src/meetup.js';
-import { others } from '../src/evening.js';
-import { cardOf } from '../src/hunt.js';
-import { comingSpecial, loudAt } from '../src/venues.js';
-import { POTS, WAYS, mouldsOf } from '../src/workshop.js';
+import * as G from '../src/season/season.js';
+import { LAYOUTS, SIZES, layoutOf } from '../src/gear/boards/boards.js';
+import { CASES } from '../src/gear/cases.js';
+import { MM, askOdds, askTake, isNew, searchOdds } from '../src/season/mechmarket.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { checkNow, plannedPrice } from '../src/season/interest.js';
+import { askedNow, recordOf } from '../src/season/pricecheck.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { DESK, isBoard, isMat, isSwitch } from '../src/gear/deskgear.js';
+import { offersOf, theirs, dealtWith, haveThis, worthTo } from '../src/meetup/tables.js';
+import { readyStops, stops } from '../src/meetup/meetup.js';
+import { others } from '../src/meetup/evening.js';
+import { cardOf } from '../src/meetup/hunt.js';
+import { comingSpecial, loudAt } from '../src/meetup/hall/venues.js';
+import { POTS, WAYS, mouldsOf } from '../src/meetup/stands/workshop.js';
 
 const BOTS = [
   ...[0, 0.05, 0.1, 0.2, 0.3, 0.45, 1].map((risk) => ({ name: `risk ${risk * 100}%`, risk })),

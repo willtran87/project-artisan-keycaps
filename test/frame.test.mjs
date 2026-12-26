@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SHAPES, place } from '../src/frame.js';
+import { SHAPES, place } from '../src/ui/frame.js';
 
 test('the stage fits inside every window, in the middle, so nothing has to scroll', () => {
   for (let w = 280; w <= 3840; w += 40) for (let h = 280; h <= 2160; h += 40) for (const dpr of [1, 1.25, 1.5, 2, 3]) {

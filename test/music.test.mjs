@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { band } from '../src/band.js';
-import { TUNES, keyOf, partsOf } from '../src/tunes.js';
-import { GENRES, genreOf } from '../src/genres.js';
-import { RULES } from '../src/season.js';
+import { band } from '../src/sound/band.js';
+import { TUNES, keyOf, partsOf } from '../src/sound/tunes.js';
+import { GENRES, genreOf } from '../src/sound/genres.js';
+import { RULES } from '../src/season/season.js';
 
 /** Every tune of every genre, with a name to know it by. */
 const ALL = GENRES.flatMap((g) => Object.entries(g.tunes()).map(([id, t]) => [`${g.id} ${id}`, t]));
@@ -44,8 +44,8 @@ test('the genre that is saved is found again, and anything else is the first one
 
 test('every bar of a melody is four beats long', () => {
   let bars = 0;
-  for (const f of readdirSync(new URL('../src', import.meta.url)).filter((n) => /^tunes.*\.js$/.test(n))) {
-    for (const [, words] of readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8').matchAll(/['`]([^'`\n]*\|[^'`\n]*)['`]/g)) {
+  for (const f of readdirSync(new URL('../src/sound', import.meta.url)).filter((n) => /^tunes.*\.js$/.test(n))) {
+    for (const [, words] of readFileSync(new URL(`../src/sound/${f}`, import.meta.url), 'utf8').matchAll(/['`]([^'`\n]*\|[^'`\n]*)['`]/g)) {
       for (const bar of words.split('|').map((b) => b.trim())) {
         if (!bar || bar.includes('$')) continue;
         assert.equal(bar.split(/\s+/).reduce((sum, w) => sum + Number(w.split(':')[1] ?? 1), 0), 8, `${f}: ${bar}`);

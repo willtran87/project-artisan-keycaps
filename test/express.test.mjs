@@ -2,11 +2,11 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as M from '../src/mechmarket.js';
-import { HINT, SHOW, WHY, arrived, comes, dueIn, hear, isSure, paid } from '../src/express.js';
-import { cheapPrice } from '../src/setmarket.js';
-import { isBoard } from '../src/deskgear.js';
+import * as G from '../src/season/season.js';
+import * as M from '../src/season/mechmarket.js';
+import { HINT, SHOW, WHY, arrived, comes, dueIn, hear, isSure, paid } from '../src/season/express.js';
+import { cheapPrice } from '../src/season/setmarket.js';
+import { isBoard } from '../src/gear/deskgear.js';
 
 const { weeks } = G.RULES;
 

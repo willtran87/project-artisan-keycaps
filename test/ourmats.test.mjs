@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { MATS, hasArt, matAlt, matCredit, matDots } from '../src/deskmats.js';
-import { OURS } from '../src/ourmats.js';
+import { MATS, hasArt, matAlt, matCredit, matDots } from '../src/gear/mats/deskmats.js';
+import { OURS } from '../src/gear/mats/ourmats.js';
 
 const reserved = Object.values(MATS).filter((m) => m.reserved), here = (path) => new URL(path, import.meta.url);
 

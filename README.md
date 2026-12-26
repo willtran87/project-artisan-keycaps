@@ -72,13 +72,33 @@ Every push to `main` packs the game and publishes it, see [pages.yml](.github/wo
 
 ### Where things are
 
+The pages are in the top folder: `play.html` is the game, `tray.html` shows every cap, `sets.html` every keycap set, and `turn.html` one cap from all sides.
+
 | Folder | |
 |---|---|
-| `src` | The game, as plain JavaScript modules. `season.js` has the rules, `play.js` the screens, `models*.js` the sculpts |
-| `test` | The tests |
-| `tools` | Makes the pictures that are drawn ahead of time: rooms, places, people, deskmats and the film |
+| `src` | The game, as plain JavaScript modules, sorted as below |
+| `styles` | The style sheets |
+| `assets` | Everything drawn ahead of time: rooms, places, people, clothes and deskmats, with the typeface and the icon |
 | `data` | The catalogue of makers, sculpts and colorways |
+| `tools` | Draws what is in `assets`, serves the game and packs it |
+| `test` | The tests |
 | `docs` | [The design of the game](docs/concept.md), and these screenshots |
+
+The script of each page is directly in `src`. `play.js` is the game's. Everything else has a folder:
+
+| In `src` | |
+|---|---|
+| `season` | The rules: weeks, money, raffles, prices and trading. No drawing in here |
+| `caps` | The artisans: their shapes in `models`, `wide`, `found` and `sirius`, their colours in `colorways`, and painted pictures in `art` |
+| `gear` | Real keyboards, keycap sets, switches, deskmats and cases |
+| `render` | Turns a shape into pixel art, in workers |
+| `meetup` | The meetups: the places in `hall`, things to do in `stands`, and what people say in `talk` |
+| `room` | Your room, and you in it |
+| `shops` | The screens where you buy and sell |
+| `collection` | The collection |
+| `story` | The opening, the film and the closing |
+| `sound` | Music, sounds and voices |
+| `ui` | Menus, the stage, and what the screens share |
 
 Everything you see is drawn in code. The keycaps are small 3D models that are turned into pixel art in the browser, and the music is played live.
 

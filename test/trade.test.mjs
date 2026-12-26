@@ -2,17 +2,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as M from '../src/mechmarket.js';
-import { sizeOfCap } from '../src/caps.js';
-import { FIRST, LAYOUTS, SIZES, layoutCalled } from '../src/boards.js';
-import { CASES, CASE_IDS, CASE_RULES, STOCK, caseBack, openCases } from '../src/cases.js';
-import { rowsOf, seatsOf } from '../src/caseart.js';
-import { KEYSETS } from '../src/keysets.js';
-import { DESK, isBoard, isMat, isSwitch, made } from '../src/deskgear.js';
-import { dice } from '../src/chance.js';
-import { STARTER } from '../src/deskgear.js';
-import { layoutOf } from '../src/boards.js';
+import * as G from '../src/season/season.js';
+import * as M from '../src/season/mechmarket.js';
+import { sizeOfCap } from '../src/caps/caps.js';
+import { FIRST, LAYOUTS, SIZES, layoutCalled } from '../src/gear/boards/boards.js';
+import { CASES, CASE_IDS, CASE_RULES, STOCK, caseBack, openCases } from '../src/gear/cases.js';
+import { rowsOf, seatsOf } from '../src/gear/caseart.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { DESK, isBoard, isMat, isSwitch, made } from '../src/gear/deskgear.js';
+import { dice } from '../src/season/chance.js';
+import { STARTER } from '../src/gear/deskgear.js';
+import { layoutOf } from '../src/gear/boards/boards.js';
 
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 const copy = (v) => JSON.parse(JSON.stringify(v));

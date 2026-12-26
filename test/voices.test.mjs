@@ -3,9 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LONGEST, babble, strength, voiceOf } from '../src/voices.js';
-import { AFTER, OVERHEARD_ABOUT, VERDICT } from '../src/sayings.js';
-import { REGULARS } from '../src/community.js';
+import { LONGEST, babble, strength, voiceOf } from '../src/sound/voices.js';
+import { AFTER, OVERHEARD_ABOUT, VERDICT } from '../src/meetup/talk/sayings.js';
+import { REGULARS } from '../src/season/community.js';
 
 const LINES = [...AFTER.passed, ...AFTER.failed, 'Oh, a Keychron! That was my first one, too.', 'I put it where Esc was. ARE THERE MORE??', 'We met at the 24-hour Café, remember?', 'Hm.', '7'];
 
@@ -47,10 +47,10 @@ test('no voice is much louder than another, because each hum is evened out by ho
 
 test('whoever has a speech bubble is heard: in the stories, at the tables and across the room', () => {
   const src = (f) => readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8');
-  assert.match(src('story'), /quip\(text, wait = 0[^]*?speak\(text, who/);
-  assert.match(src('closeup'), /says\.textContent = line \?\? ''[^\n]*speak\(line, stop\.name\)/);
-  assert.match(src('hallscreen'), /words\.textContent = said\.text[^]*?speak\(said\.text, list\.find[^\n]*said\.who/);
-  for (const [call] of src('hall').matchAll(/onSay\(\{ at: [^}]*text[^;]*?\}\)/g)) assert.match(call, /who: voiceBy\(p\)|ask: true/, call);
+  assert.match(src('story/story'), /quip\(text, wait = 0[^]*?speak\(text, who/);
+  assert.match(src('meetup/closeup'), /says\.textContent = line \?\? ''[^\n]*speak\(line, stop\.name\)/);
+  assert.match(src('meetup/hall/hallscreen'), /words\.textContent = said\.text[^]*?speak\(said\.text, list\.find[^\n]*said\.who/);
+  for (const [call] of src('meetup/hall/hall').matchAll(/onSay\(\{ at: [^}]*text[^;]*?\}\)/g)) assert.match(call, /who: voiceBy\(p\)|ask: true/, call);
   // Every quip says who it is, unless it is you.
-  for (const f of ['opening', 'closing']) for (const [call] of src(f).matchAll(/quip\((?:[^()]|\([^()]*\))*\)/g)) assert.match(call, /, '(yours)'\)$|, '', [^)]+\)$/, call);
+  for (const f of ['story/opening', 'story/closing']) for (const [call] of src(f).matchAll(/quip\((?:[^()]|\([^()]*\))*\)/g)) assert.match(call, /, '(yours)'\)$|, '', [^)]+\)$/, call);
 });

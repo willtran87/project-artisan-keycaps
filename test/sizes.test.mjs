@@ -2,17 +2,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { LAYOUTS, layoutCalled } from '../src/boards.js';
-import { REALS } from '../src/realboards.js';
-import { isStandIn, sizeOfCap } from '../src/caps.js';
-import { CASES } from '../src/cases.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { SCULPTS, shapeOf } from '../src/sculpts.js';
-import { CAST, OFF_ROW, SEEN, WIDTHS, atHome, bulkOf, designOf, goesOn, halfOf, placesFor, profileOf, readSize, sizeOf } from '../src/sizes.js';
-import { SIZED, WIDE } from '../src/wide.js';
-import { filledOn, fitOf, roomOn, sizeName } from '../src/fit.js';
-import { renderGeometry } from '../src/gbuffer.js';
+import * as G from '../src/season/season.js';
+import { LAYOUTS, layoutCalled } from '../src/gear/boards/boards.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { isStandIn, sizeOfCap } from '../src/caps/caps.js';
+import { CASES } from '../src/gear/cases.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { SCULPTS, shapeOf } from '../src/caps/sculpts.js';
+import { CAST, OFF_ROW, SEEN, WIDTHS, atHome, bulkOf, designOf, goesOn, halfOf, placesFor, profileOf, readSize, sizeOf } from '../src/caps/sizes.js';
+import { SIZED, WIDE } from '../src/caps/wide/wide.js';
+import { filledOn, fitOf, roomOn, sizeName } from '../src/caps/fit.js';
+import { renderGeometry } from '../src/render/gbuffer.js';
 
 const POND = 'edenflow';
 /** A cap of the koi pond, from the name of its colorway. */

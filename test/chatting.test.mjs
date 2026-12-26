@@ -3,19 +3,19 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { BOOK, CHAT, TOPICS, levelOf, read, talkWith, tastesOf, visitors } from '../src/chatting.js';
-import { FOLK } from '../src/chats-folk.js';
-import { GOODBYE, HELLO, KINDS, NAMES } from '../src/chats-guests.js';
-import * as PLAY from '../src/chats-play.js';
-import { LOCALS, REGULARS } from '../src/community.js';
-import { stops } from '../src/meetup.js';
-import { FROM_AFAR } from '../src/regulars.js';
-import { NEWS } from '../src/market.js';
-import { offersOf, theirs } from '../src/tables.js';
-import { VENUES, venueOf } from '../src/venues.js';
-import { remarks } from '../src/talk.js';
-import { dice, hash } from '../src/chance.js';
+import * as G from '../src/season/season.js';
+import { BOOK, CHAT, TOPICS, levelOf, read, talkWith, tastesOf, visitors } from '../src/meetup/talk/chatting.js';
+import { FOLK } from '../src/meetup/talk/chats-folk.js';
+import { GOODBYE, HELLO, KINDS, NAMES } from '../src/meetup/talk/chats-guests.js';
+import * as PLAY from '../src/meetup/talk/chats-play.js';
+import { LOCALS, REGULARS } from '../src/season/community.js';
+import { stops } from '../src/meetup/meetup.js';
+import { FROM_AFAR } from '../src/meetup/regulars.js';
+import { NEWS } from '../src/season/market.js';
+import { offersOf, theirs } from '../src/meetup/tables.js';
+import { VENUES, venueOf } from '../src/meetup/hall/venues.js';
+import { remarks } from '../src/meetup/talk/talk.js';
+import { dice, hash } from '../src/season/chance.js';
 
 /** A season that has just got to a meetup. */
 function meetup(seed, week, S = null) {

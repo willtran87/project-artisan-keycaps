@@ -7,13 +7,13 @@
 // fade each of them by itself), the colours of what is in it, and `build`, which
 // lists its solids. `frames` are versions of it with something moved.
 
-import { SCULPTS } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { KEYSETS, PROFILES, STARTER } from '../src/keysets.js';
-import { coloursOf } from '../src/setart.js';
-import { legendDots } from '../src/setlegend.js';
-import { GLYPHS, pixelsOf } from '../src/legend.js';
-import { material } from '../src/sdf.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { KEYSETS, PROFILES, STARTER } from '../src/gear/keysets/keysets.js';
+import { coloursOf } from '../src/gear/keysets/setart.js';
+import { legendDots } from '../src/gear/keysets/setlegend.js';
+import { GLYPHS, pixelsOf } from '../src/ui/legend.js';
+import { material } from '../src/render/sdf.js';
 
 const { min, max, abs, hypot, sin, cos, tan, floor, round, sqrt, PI } = Math;
 

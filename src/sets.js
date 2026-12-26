@@ -1,11 +1,11 @@
 // The catalogue of keycap sets: every one in the game, drawn, with where its facts came from.
 
-import { KEYSETS, MATERIALS, PROFILES } from './keysets.js';
-import { setBoard, setSide } from './setart.js';
-import { pickup } from './pickup.js';
-import { buildOf, creditOf, flexOf, madeOf, suits, worthOf } from './setwords.js';
-import { KITS } from './kits.js';
-import { wear } from './pixels.js';
+import { KEYSETS, MATERIALS, PROFILES } from './gear/keysets/keysets.js';
+import { setBoard, setSide } from './gear/keysets/setart.js';
+import { pickup } from './ui/pickup.js';
+import { buildOf, creditOf, flexOf, madeOf, suits, worthOf } from './gear/keysets/setwords.js';
+import { KITS } from './season/kits.js';
+import { wear } from './ui/pixels.js';
 
 wear(KITS[1]);
 const $ = (id) => document.getElementById(id);

@@ -4,14 +4,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ABOVE, LOWEST } from '../src/solidboard.js';
-import { FIRST, LAYOUTS } from '../src/boards.js';
-import { placeMat, riseOf } from '../src/matspot.js';
-import { newSeason, seatedOn } from '../src/season.js';
+import { ABOVE, LOWEST } from '../src/render/solidboard.js';
+import { FIRST, LAYOUTS } from '../src/gear/boards/boards.js';
+import { placeMat, riseOf } from '../src/ui/matspot.js';
+import { newSeason, seatedOn } from '../src/season/season.js';
 
 test('the solid keyboard has the keys of the one drawn on the page', () => {
   // setart.js keeps its rows to itself, so they are read from its source.
-  const art = readFileSync(new URL('../src/setart.js', import.meta.url), 'utf8'), from = art.indexOf('const run = (text'), to = art.indexOf('];\n', art.indexOf('const LAYOUT = [')) + 3;
+  const art = readFileSync(new URL('../src/gear/keysets/setart.js', import.meta.url), 'utf8'), from = art.indexOf('const run = (text'), to = art.indexOf('];\n', art.indexOf('const LAYOUT = [')) + 3;
   const rows = new Function(`${art.slice(from, to)} return LAYOUT;`)(), { keys, w, h } = LAYOUTS[FIRST], same = (legend) => (legend === ':' ? ';' : legend);
   assert.equal(rows.length, h);
   assert.equal(rows.flat().length, keys.length);

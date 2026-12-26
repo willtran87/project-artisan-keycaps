@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 Object.assign(globalThis, { document: globalThis.document ?? { createElement: () => ({ style: {}, getContext: () => ({}) }), documentElement: {}, addEventListener() {} } });
-const { matTone } = await import('../src/pixels.js');
-const { KITS } = await import('../src/kits.js');
+const { matTone } = await import('../src/ui/pixels.js');
+const { KITS } = await import('../src/season/kits.js');
 
 test('no pattern stops halfway across a wide window', () => {
   const W = 512, H = 216, SIDE = 48;

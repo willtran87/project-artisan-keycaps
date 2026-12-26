@@ -2,8 +2,8 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FINGER, nearestBox, nearestKey, reachOf, spotUnder } from '../src/reach.js';
-import { LAYOUTS } from '../src/boards.js';
+import { FINGER, nearestBox, nearestKey, reachOf, spotUnder } from '../src/ui/reach.js';
+import { LAYOUTS } from '../src/gear/boards/boards.js';
 
 const box = (left, top, size) => ({ left, top, right: left + size, bottom: top + size });
 

@@ -4,17 +4,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { FACTS } from '../data/found.js';
-import { FOUND, FOUND_LISTS } from '../src/founds.js';
-import { isFound } from '../src/found.js';
-import { SCULPTS, MODELLED } from '../src/sculpts.js';
-import { COLORWAYS, namesToSearch } from '../src/colorways.js';
-import { ORDER } from '../src/archive.js';
-import { describe, makerSite, makerUrl, sizeNamed } from '../src/caps.js';
-import { stemsOf } from '../src/stems.js';
-import { TIERS, marketOf } from '../src/market.js';
-import { KINDS } from '../src/collection.js';
-import { mouldsBy } from '../src/workshop.js';
-import * as G from '../src/season.js';
+import { FOUND, FOUND_LISTS } from '../src/caps/found/founds.js';
+import { isFound } from '../src/caps/found/found.js';
+import { SCULPTS, MODELLED } from '../src/caps/sculpts.js';
+import { COLORWAYS, namesToSearch } from '../src/caps/colorways/colorways.js';
+import { ORDER } from '../src/caps/archive.js';
+import { describe, makerSite, makerUrl, sizeNamed } from '../src/caps/caps.js';
+import { stemsOf } from '../src/caps/stems.js';
+import { TIERS, marketOf } from '../src/season/market.js';
+import { KINDS } from '../src/collection/collection.js';
+import { mouldsBy } from '../src/meetup/stands/workshop.js';
+import * as G from '../src/season/season.js';
 
 // The page that compares caps with photos is not in the public repository.
 const withPhotos = existsSync(new URL('../dev/photos.js', import.meta.url)) ? (await import('../dev/photos.js')).withPhotos : null;

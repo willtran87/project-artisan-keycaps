@@ -3,17 +3,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { colorwayOf, colourFamily, sizeOfCap } from '../src/caps.js';
-import { deskFlex, inside, isSwitch, switchFlex } from '../src/deskgear.js';
-import { stops } from '../src/meetup.js';
-import { LOUD, RESIN, SPECIAL, TIMES, VENUES, comingSpecial, loudAt, placeOf, tourOf, venueOf } from '../src/venues.js';
-import { CASTING, POTS, WAYS, canMake, casterOf, mouldsBy, mouldsOf, nameFor, seedOf } from '../src/workshop.js';
-import { SWITCHES } from '../src/switches.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { marketOf } from '../src/market.js';
-import * as Book from '../src/collection.js';
+import * as G from '../src/season/season.js';
+import { colorwayOf, colourFamily, sizeOfCap } from '../src/caps/caps.js';
+import { deskFlex, inside, isSwitch, switchFlex } from '../src/gear/deskgear.js';
+import { stops } from '../src/meetup/meetup.js';
+import { LOUD, RESIN, SPECIAL, TIMES, VENUES, comingSpecial, loudAt, placeOf, tourOf, venueOf } from '../src/meetup/hall/venues.js';
+import { CASTING, POTS, WAYS, canMake, casterOf, mouldsBy, mouldsOf, nameFor, seedOf } from '../src/meetup/stands/workshop.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { marketOf } from '../src/season/market.js';
+import * as Book from '../src/collection/collection.js';
 
 const seeds = (id, n) => { const all = []; for (let seed = 1; all.length < n; seed++) if (tourOf(seed).includes(id)) all.push(seed); return all; };
 /** A season in the market of a week, with cash to spend. */

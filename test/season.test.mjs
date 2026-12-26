@@ -2,12 +2,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { layoutOf } from '../src/boards.js';
-import { STARTER } from '../src/deskgear.js';
-import { sizeOfCap } from '../src/caps.js';
-import { goesOn, placesFor } from '../src/sizes.js';
-import { SCULPTS } from '../src/sculpts.js';
+import * as G from '../src/season/season.js';
+import { layoutOf } from '../src/gear/boards/boards.js';
+import { STARTER } from '../src/gear/deskgear.js';
+import { sizeOfCap } from '../src/caps/caps.js';
+import { goesOn, placesFor } from '../src/caps/sizes.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
 
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 

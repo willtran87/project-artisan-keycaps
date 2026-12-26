@@ -2,19 +2,19 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as W from '../src/sayings.js';
-import { LOCALS, REGULARS, chatter, threadFor } from '../src/community.js';
-import { stops } from '../src/meetup.js';
-import { FROM_AFAR } from '../src/regulars.js';
-import { NEWS } from '../src/market.js';
-import { LAYOUTS } from '../src/boards.js';
-import { KEYSETS } from '../src/keysets.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { THREADS } from '../src/threads.js';
-import { VENUES, venueOf } from '../src/venues.js';
-import { aboutCap, aboutTheirs, another, atTables, chatLines, fill, overheard, readingTime } from '../src/talk.js';
-import { dice } from '../src/chance.js';
+import * as G from '../src/season/season.js';
+import * as W from '../src/meetup/talk/sayings.js';
+import { LOCALS, REGULARS, chatter, threadFor } from '../src/season/community.js';
+import { stops } from '../src/meetup/meetup.js';
+import { FROM_AFAR } from '../src/meetup/regulars.js';
+import { NEWS } from '../src/season/market.js';
+import { LAYOUTS } from '../src/gear/boards/boards.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { THREADS } from '../src/season/threads.js';
+import { VENUES, venueOf } from '../src/meetup/hall/venues.js';
+import { aboutCap, aboutTheirs, another, atTables, chatLines, fill, overheard, readingTime } from '../src/meetup/talk/talk.js';
+import { dice } from '../src/season/chance.js';
 
 /** A season that has just got to a meetup. */
 function meetup(seed, week) {

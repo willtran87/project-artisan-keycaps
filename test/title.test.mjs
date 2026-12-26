@@ -1,8 +1,8 @@
 // The name of a cap, typed out in keycaps at the top of its page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { breakName } from '../src/pixels.js';
-import { SHAPES } from '../src/frame.js';
+import { breakName } from '../src/ui/pixels.js';
+import { SHAPES } from '../src/ui/frame.js';
 
 const width = (words, size) => words.length * size * 0.56, squash = (s) => s.replace(/\s+/g, '');
 const at = (shape, name) => breakName(name, SHAPES[shape].words, SHAPES[shape].long, 4, width);

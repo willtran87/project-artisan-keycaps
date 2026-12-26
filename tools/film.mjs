@@ -1,7 +1,7 @@
 // Lights and bakes the sets of the opening film to film.bin: node tools/film.mjs
 //
 // Like the player's room, what is saved for each pixel is its material and how much of
-// each light reaches it, not its colour. src/film-paint.js colours it live, so a lamp can
+// each light reaches it, not its colour. src/story/film-paint.js colours it live, so a lamp can
 // click on, a monitor can flicker and a spotlight can sweep. Caps are saved as the way
 // each pixel faces, so that a light can move over them too.
 //
@@ -13,10 +13,10 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { availableParallelism } from 'node:os';
 import { deflateSync, gzipSync } from 'node:zlib';
 import { SETS, nearest, start, struck } from './film-sets.mjs';
-import { SCULPTS, shapeOf } from '../src/sculpts.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { renderGeometry } from '../src/gbuffer.js';
-import { shade } from '../src/shade.js';
+import { SCULPTS, shapeOf } from '../src/caps/sculpts.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { renderGeometry } from '../src/render/gbuffer.js';
+import { shade } from '../src/render/shade.js';
 
 const { min, max, abs, hypot, floor, round, sqrt, PI } = Math;
 const len = (x, y, z) => sqrt(x * x + y * y + z * z), unit = (v) => { const l = len(...v); return v.map((c) => c / l); };
@@ -205,7 +205,7 @@ function assemble(name, f, result, jobs) {
 if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const began = Date.now(), [, , flag, which, file, extra, how] = process.argv;
   if (flag === '--look') {
-    const { paintSet } = await import('../src/film-paint.js'), set = SETS[which], jobs = setJobs(which).filter((j) => !extra || set.frames[j.f].name === extra), result = await work(jobs), f = jobs[0].f;
+    const { paintSet } = await import('../src/story/film-paint.js'), set = SETS[which], jobs = setJobs(which).filter((j) => !extra || set.frames[j.f].name === extra), result = await work(jobs), f = jobs[0].f;
     const planes = assemble(which, f, result, jobs), data = Object.fromEntries(planesOf(set).map((p, i) => [p, planes[i]])), out = new Uint8ClampedArray(set.view.w * set.view.h * 4);
     paintSet({ ...data, w: set.view.w, h: set.view.h, mats: set.mats, colours: set.colours, lights: Object.keys(set.lights) }, how ? JSON.parse(how).lights : Object.fromEntries(Object.keys(set.lights).map((l) => [l, [0.8, '#ffffff']])), out, how ? JSON.parse(how) : {});
     writeFileSync(file, png(out, set.view.w, set.view.h));
@@ -242,7 +242,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
     const size = Buffer.alloc(4);
     size.writeUInt32LE(Buffer.byteLength(json));
     const packed = gzipSync(Buffer.concat([size, Buffer.from(json), ...body.map((p) => Buffer.from(p.buffer, p.byteOffset, p.length))]), { level: 9 });
-    writeFileSync(fileURLToPath(new URL('../film.bin', import.meta.url)), packed);
+    writeFileSync(fileURLToPath(new URL('../assets/film.bin', import.meta.url)), packed);
     console.log(`film.bin ${(packed.length / 1024).toFixed(0)} KB`);
   }
   console.log(`${((Date.now() - began) / 1000).toFixed(1)} s`);

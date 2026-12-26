@@ -2,20 +2,20 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
+import * as G from '../src/season/season.js';
 
-import { priceNew } from '../src/deskgear.js';
-import { depthAt, FAIR, feel as Feel, forGuess, guess as Guess, nowFeeling, nowWeighing, pushOf } from '../src/fair.js';
-import { lighter, readyStops, shownOn, stops } from '../src/meetup.js';
-import { onTable } from '../src/collection.js';
-import { REALS } from '../src/realboards.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { STRAYS, basket, whoseIs } from '../src/strays.js';
-import { offersOf } from '../src/tables.js';
-import { EVENTS } from '../src/sayings.js';
-import { early, comes, due, paid, swapped } from '../src/express.js';
-import { LOOKS, couldBe, handle } from '../src/unclaimed.js';
-import { VENUES, eventAt, venueOf } from '../src/venues.js';
+import { priceNew } from '../src/gear/deskgear.js';
+import { depthAt, FAIR, feel as Feel, forGuess, guess as Guess, nowFeeling, nowWeighing, pushOf } from '../src/meetup/stands/fair.js';
+import { lighter, readyStops, shownOn, stops } from '../src/meetup/meetup.js';
+import { onTable } from '../src/collection/collection.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { STRAYS, basket, whoseIs } from '../src/meetup/stands/strays.js';
+import { offersOf } from '../src/meetup/tables.js';
+import { EVENTS } from '../src/meetup/talk/sayings.js';
+import { early, comes, due, paid, swapped } from '../src/season/express.js';
+import { LOOKS, couldBe, handle } from '../src/meetup/stands/unclaimed.js';
+import { VENUES, eventAt, venueOf } from '../src/meetup/hall/venues.js';
 
 function toMarket(S) { G.closeDrops(S); while (G.openNext(S)); for (const d of G.invoices(S)) G.lapse(S, d.id); S.phase = 'mail'; G.finishMail(S); return S; }
 /** The market of the week when a season goes there. */

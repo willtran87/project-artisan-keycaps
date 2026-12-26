@@ -1,0 +1,93 @@
+/* Shared by the season and the cap tray. Colours come from the week's kit:
+   src/pixels.js sets them, along with the drawn keycaps and desk mats. */
+@font-face { font-family: Legend; src: url(../assets/legend.ttf) format("truetype"); font-display: block; }
+
+:root { --stage: 480px; --cap: 96px; color-scheme: light; }
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  /* Text on a surface reads these four. Each surface below sets its own. */
+  --ink: var(--desk-ink); --soft: var(--desk-soft); --good: var(--desk-good); --bad: var(--desk-bad);
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1rem/1.45 Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", sans-serif;
+}
+canvas { image-rendering: pixelated; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { line-height: 1.15; font-weight: 700; text-wrap: balance; }
+b { font-weight: 700; }
+i { font-style: normal; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.soft { color: var(--soft); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.num { font: 400 24px/1 Legend, sans-serif; }        /* multiples of 12px keep it sharp */
+.hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- keycap buttons --- */
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.key {
+  --up: var(--alpha-up); --down: var(--alpha-down);
+  flex: none; height: 51px; min-width: 51px; padding: 0 5px;
+  border: solid transparent; border-width: 9px 9px 18px;
+  border-image: var(--up) 18 18 36 fill / 9px 9px 18px;
+  background: none; color: var(--alpha-ink);
+  font: inherit; font-weight: 700; line-height: 21px; white-space: nowrap; cursor: pointer;
+}
+.key span { display: block; }
+.key:hover { filter: brightness(1.05); }
+.key:active, .key[aria-pressed="true"] { border-image-source: var(--down); }
+.key:active span, .key[aria-pressed="true"] span { transform: translateY(8px); }
+.key.accent { --up: var(--accent-up); --down: var(--accent-down); color: var(--accent-ink); }
+.key:disabled { opacity: .45; filter: saturate(.4); cursor: default; }
+
+/* --- names typed in keycaps --- */
+.typed { display: grid; justify-items: start; }
+.typed-row { display: flex; }
+.typed-row + .typed-row { margin-top: calc(var(--s) * -1px); }
+.typed canvas { width: calc(var(--s) * 16px); height: calc(var(--s) * 18px); }
+.typed .space { width: calc(var(--s) * 8px); }
+.typed-rest { margin-top: 4px; line-height: 1.15; font-weight: 700; }           /* the end of a name too long to type */
+
+/* --- the desk mat --- */
+.mat {
+  background: var(--mat-0) var(--mat-art) right 50% / 1440px 520px; image-rendering: pixelated;
+  border-radius: 16px; outline: 2px dashed var(--mat-1); outline-offset: -11px;
+}
+
+footer { grid-column: 1 / -1; padding: 18px 28px 22px; background: var(--panel); color: var(--panel-soft); font-size: .92rem; }
+
+/* --- the cap tray ----------------------------------------------------------------- */
+.tray-page { display: grid; grid-template-columns: calc(var(--stage) + 80px) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+.desk { position: sticky; top: 0; align-self: start; display: grid; gap: 14px; padding: 24px; }
+.desk .mat { display: grid; place-items: center; background: var(--mat-0) var(--mat-wide) center / 1440px 520px; }
+#stage { width: var(--stage); height: var(--stage); cursor: grab; touch-action: pan-y; }
+#stage:active { cursor: grabbing; }
+.plate-name { min-height: 72px; margin-bottom: 12px; }
+#cap-origin { font-size: 1.15rem; font-weight: 700; }
+#cap-finish, #cap-source { color: var(--soft); }
+.tray { --ink: var(--panel-ink); --soft: var(--panel-soft); padding: 28px 28px 40px; background: var(--panel); color: var(--ink); }
+.row + .row { margin-top: 30px; }
+.row h2 { font-size: 1.25rem; }
+.row h2 a { font-weight: 400; color: var(--soft); margin-left: 8px; font-size: 1rem; }
+.wells { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.well { position: relative; width: calc(var(--cap) + 12px); height: calc(var(--cap) + 12px); padding: 6px; border: 0; border-radius: 10px; background: var(--desk); cursor: pointer; }
+.well canvas { width: var(--cap); height: var(--cap); }
+.well[aria-pressed="true"] { background: var(--mat-0); box-shadow: 0 0 0 3px var(--alpha); }
+.well.rolled::after { content: ""; position: absolute; right: 8px; top: 8px; width: 8px; height: 8px; background: var(--accent); }
+/* An empty switch: housing and a cross-shaped stem. */
+.well.empty { background: var(--mod); }
+.well.empty::before, .well.empty::after { content: ""; position: absolute; inset: 0; margin: auto; }
+.well.empty::before { width: 48px; height: 48px; background: var(--panel); }
+.well.empty::after {
+  width: 24px; height: 24px;
+  background: linear-gradient(var(--accent) 0 0) center / 24px 8px no-repeat, linear-gradient(var(--accent) 0 0) center / 8px 24px no-repeat;
+}
+.well.empty:hover::after { filter: brightness(1.2); }
+
+@media (max-width: 1000px) {
+  .tray-page { display: block; }
+  .desk { position: static; padding: 16px; }
+  .tray { padding: 24px 16px 32px; }
+}

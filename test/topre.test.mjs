@@ -1,16 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { COLORWAYS } from '../src/colorways.js';
-import { SCULPTS } from '../src/sculpts.js';
-import { LAYOUTS, layoutOf } from '../src/boards.js';
-import { REALS } from '../src/realboards.js';
-import { SWITCHES } from '../src/switches.js';
-import { STARTER } from '../src/deskgear.js';
-import { sizeNamed, sizeOfCap } from '../src/caps.js';
-import { placesFor } from '../src/sizes.js';
-import { fitOf } from '../src/fit.js';
-import { stemsOf } from '../src/stems.js';
+import * as G from '../src/season/season.js';
+import { COLORWAYS } from '../src/caps/colorways/colorways.js';
+import { SCULPTS } from '../src/caps/sculpts.js';
+import { LAYOUTS, layoutOf } from '../src/gear/boards/boards.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
+import { STARTER } from '../src/gear/deskgear.js';
+import { sizeNamed, sizeOfCap } from '../src/caps/caps.js';
+import { placesFor } from '../src/caps/sizes.js';
+import { fitOf } from '../src/caps/fit.js';
+import { stemsOf } from '../src/caps/stems.js';
 
 const HHKB = 'hhkb';
 const every = Object.keys(COLORWAYS).flatMap((id) => COLORWAYS[id].map((cw, real) => ({ id, cw, real, stems: stemsOf(SCULPTS[id], cw), size: sizeNamed(id, cw.name) })));

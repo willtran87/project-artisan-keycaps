@@ -2,17 +2,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../src/collection.js';
-import * as G from '../src/season.js';
-import { stops } from '../src/meetup.js';
-import { SITES } from '../src/community.js';
-import { REALS } from '../src/realboards.js';
+import * as C from '../src/collection/collection.js';
+import * as G from '../src/season/season.js';
+import { stops } from '../src/meetup/meetup.js';
+import { SITES } from '../src/season/community.js';
+import { REALS } from '../src/gear/boards/realboards.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { CASES, STOCK } from '../src/cases.js';
-import { MATS, drawMat, matDots } from '../src/deskmats.js';
-import { PLACES, VENUES, tourOf, weeksOf } from '../src/venues.js';
-import { SMALL, VIEW } from '../src/venueart.js';
-import { closer } from '../src/closer.js';
+import { CASES, STOCK } from '../src/gear/cases.js';
+import { MATS, drawMat, matDots } from '../src/gear/mats/deskmats.js';
+import { PLACES, VENUES, tourOf, weeksOf } from '../src/meetup/hall/venues.js';
+import { SMALL, VIEW } from '../src/meetup/hall/venueart.js';
+import { closer } from '../src/ui/closer.js';
 
 const { ONLINE, MEETUP, OWNED } = C;
 const begin = (seed = 7) => { const S = G.newSeason(seed); G.openBag(S); return S; };
@@ -159,7 +159,7 @@ test('every place can come up, in the weeks that its card says, and has its pict
   assert.deepEqual([...seen].sort(), [...PLACES].sort());
   assert.deepEqual([...PLACES].sort(), Object.keys(VENUES).sort());
   // Bytes 16 to 24 of a PNG say how large it is.
-  const size = (name) => { const file = new URL(`../venues/${name}.png`, import.meta.url); assert.ok(existsSync(file), `run tools/views.mjs for ${name}`); const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  const size = (name) => { const file = new URL(`../assets/venues/${name}.png`, import.meta.url); assert.ok(existsSync(file), `run tools/views.mjs for ${name}`); const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
   for (const id of PLACES) {
     assert.deepEqual(size(id), VIEW, id);
     const [w, h] = size(`near/${id}`);
@@ -213,13 +213,13 @@ test('a drawing covers the whole mat, also when it turns up after the canvas was
 
 test('the art of a mat can be opened from its card, and going back finds that card again', () => {
   // Going back from a menu looks for a key called menu- and its name, which has to be the picture on the card.
-  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), menus = read('src/menus.js'), name = menus.match(/show\('(\w+)'\)\), then: game\.collection\.snug/)[1];
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), menus = read('src/ui/menus.js'), name = menus.match(/show\('(\w+)'\)\), then: game\.collection\.snug/)[1];
   assert.match(menus, new RegExp(`\\n {4}${name}: \\(\\) => .*game\\.collection\\.closeup\\(\\)`));
-  assert.ok(read('src/collectionscreen.js').includes(`'data-key': 'menu-${name}'`));
+  assert.ok(read('src/collection/collectionscreen.js').includes(`'data-key': 'menu-${name}'`));
 });
 
 test('whatever you have seen of the other lists can be turned on its card, and has a zoom', () => {
-  const src = readFileSync(new URL('../src/collectionscreen.js', import.meta.url), 'utf8'), turns = src.match(/const TURNS = new Set\(\[(.*?)\]\)/)[1].match(/\w+/g);
+  const src = readFileSync(new URL('../src/collection/collectionscreen.js', import.meta.url), 'utf8'), turns = src.match(/const TURNS = new Set\(\[(.*?)\]\)/)[1].match(/\w+/g);
   assert.deepEqual([...turns, 'mat', 'place'].sort(), Object.keys(C.KINDS).sort());        // a mat is flat, and a place is a room
 });
 
@@ -248,9 +248,9 @@ test('a place can be looked at closer and dragged about, but never off the stage
 
 test('a small picture of a mat is the whole mat', () => {
   // Nothing may cut a piece off it: not the code that makes it, and not a style sheet.
-  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), shot = read('src/deskshop.js').match(/function shot\([\s\S]*?\n {2}\}/)[0];
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), shot = read('src/shops/deskshop.js').match(/function shot\([\s\S]*?\n {2}\}/)[0];
   assert.match(shot, /Math\.min\(width \/ w, tall \/ high\)/);
-  for (const file of readdirSync(new URL('..', import.meta.url)).filter((f) => f.endsWith('.css'))) for (const [rule] of read(file).matchAll(/[^{}]*\.mat-shot(?![\w-])[^{}]*\{[^}]*\}/g)) assert.doesNotMatch(rule, /max-height|max-width|overflow|height:/, `${file}: ${rule.trim()}`);
+  for (const file of readdirSync(new URL('../styles', import.meta.url)).map((f) => `styles/${f}`)) for (const [rule] of read(file).matchAll(/[^{}]*\.mat-shot(?![\w-])[^{}]*\{[^}]*\}/g)) assert.doesNotMatch(rule, /max-height|max-width|overflow|height:/, `${file}: ${rule.trim()}`);
 });
 
 /** A season on its own, up to a verdict: you win the raffles you can pay for. */

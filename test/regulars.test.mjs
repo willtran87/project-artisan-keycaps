@@ -2,14 +2,14 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import { stops } from '../src/meetup.js';
-import { CREW, FROM_AFAR, PEOPLE, isRegular, regularLook } from '../src/regulars.js';
-import { LOCALS, REGULARS } from '../src/community.js';
-import { INTROS } from '../src/sayings.js';
-import { PARTS, readLook } from '../src/looks.js';
-import { REALS } from '../src/realboards.js';
-import { SWITCHES } from '../src/switches.js';
+import * as G from '../src/season/season.js';
+import { stops } from '../src/meetup/meetup.js';
+import { CREW, FROM_AFAR, PEOPLE, isRegular, regularLook } from '../src/meetup/regulars.js';
+import { LOCALS, REGULARS } from '../src/season/community.js';
+import { INTROS } from '../src/meetup/talk/sayings.js';
+import { PARTS, readLook } from '../src/room/looks.js';
+import { REALS } from '../src/gear/boards/realboards.js';
+import { SWITCHES } from '../src/gear/switches/switches.js';
 
 /** A season that has just got to a meetup, or the one of a later week in the same season. */
 function meetup(seed, week, S = G.newSeason(seed)) {

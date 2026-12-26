@@ -2,11 +2,11 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as M from '../src/mechmarket.js';
-import * as P from '../src/pricecheck.js';
-import * as I from '../src/interest.js';
-import { KEYSETS } from '../src/keysets.js';
+import * as G from '../src/season/season.js';
+import * as M from '../src/season/mechmarket.js';
+import * as P from '../src/season/pricecheck.js';
+import * as I from '../src/season/interest.js';
+import { KEYSETS } from '../src/gear/keysets/keysets.js';
 
 const save = (S) => JSON.parse(JSON.stringify(S));
 /** A season in its market, `week` weeks in, with no news to close r/mechmarket. */

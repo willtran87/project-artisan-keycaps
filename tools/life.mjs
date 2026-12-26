@@ -1,6 +1,6 @@
 // Models what moves in the player's room apart from the player, and bakes it to
 // life.bin: node tools/life.mjs. That is the cat, its tree, a robot vacuum, the
-// plant and the curtains. src/room-life.js decides when each of them moves.
+// plant and the curtains. src/room/room-life.js decides when each of them moves.
 //
 // The first sprite, `bare`, is not a sprite but a correction: the room as room.bin
 // has it, with the tree and the vacuum's dock put in and the cat taken out. The
@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { gzipSync } from 'node:zlib';
-import { unpack } from '../src/room-paint.js';
+import { unpack } from '../src/room/room-paint.js';
 import { POSES, RESTING } from './poses.mjs';
 import { FURNITURE, H, isYours, LIT, M, MATS, MUG_ON_DESK, PLANES, SHELL, W, add, ball, box, casement, cat, egg, foliage, group, hull, inside, limb, meld, person, post, project, region, setScene, spin, trace } from './room.mjs';
 
@@ -210,7 +210,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
     w.on('error', fail);
     next();
   })));
-  const file = readFileSync(new URL('../room.bin', import.meta.url)), { room } = unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+  const file = readFileSync(new URL('../assets/room.bin', import.meta.url)), { room } = unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
   if (unpack(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)).mats.join() !== MATS.join()) throw new Error('room.bin is older than room.mjs. Run npm run room first.');
   const bare = Object.fromEntries(PLANES.map((p) => [p, Buffer.concat(STRIPS.map((_, i) => results[`bare${i}`][p]))]));
   const cats = ['cat', 'cat2', 'nose', 'white', 'ink'].map((m) => M[m]), mine = [...cats, M.led, M.plastic, M.dark];
@@ -235,7 +235,7 @@ if (isMainThread && process.argv[1] && fileURLToPath(import.meta.url) === proces
   const size = Buffer.alloc(4);
   size.writeUInt32LE(Buffer.byteLength(json));
   const packed = gzipSync(Buffer.concat([size, Buffer.from(json), ...sprites.flatMap((s) => s.planes.map((p) => Buffer.from(p)))]), { level: 9 });
-  writeFileSync(new URL('../life.bin', import.meta.url), packed);
+  writeFileSync(new URL('../assets/life.bin', import.meta.url), packed);
   console.log(`life.bin ${(packed.length / 1024).toFixed(0)} KB, ${sprites.length} sprites, route of ${ROUTE.length} with the boxes at ${NEAR_BOXES}, ${((Date.now() - started) / 1000).toFixed(1)} s`);
 } else if (!isMainThread && workerData === 'life') {
   parentPort.on('message', (name) => {

@@ -3,12 +3,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../src/season.js';
-import * as D from '../src/raffle.js';
-import { bagOf, dealtWith, evenUp, fromThem, gotTonight, hadFrom, haveThis, offersOf, theirs } from '../src/tables.js';
-import { lighter, readyStops, stops } from '../src/meetup.js';
-import { owns } from '../src/setmarket.js';
-import { ownsGear } from '../src/deskgear.js';
+import * as G from '../src/season/season.js';
+import * as D from '../src/meetup/stands/raffle.js';
+import { bagOf, dealtWith, evenUp, fromThem, gotTonight, hadFrom, haveThis, offersOf, theirs } from '../src/meetup/tables.js';
+import { lighter, readyStops, stops } from '../src/meetup/meetup.js';
+import { owns } from '../src/season/setmarket.js';
+import { ownsGear } from '../src/gear/deskgear.js';
 
 /** A meetup that you have just walked into, with money and a few caps to spare. */
 function arrive(seed, week) {
