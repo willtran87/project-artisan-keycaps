@@ -110,4 +110,4 @@ Resin Lyfe is a fan project. **Sculpts and names belong to their makers, who did
 - Prices and resale values are estimates, and raffle odds are softened. The people and their posts are invented.
 - Some deskmats show old paintings, prints and photographs that are free to use, redrawn in pixels. The game names the source of each on its card. One of them is *Cosmic Cliffs in the Carina Nebula* by NASA, ESA, CSA, and STScI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this game.
 
-There is no licence on the code so far, so all rights are reserved.
+The code is released under the [MIT License](LICENSE).
