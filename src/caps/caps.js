@@ -53,7 +53,7 @@ const LEFT_OUT = {
 /** Is this colorway of a modelled sculpt drawn as a plain key for want of its real shape? */
 export const isLeftOut = (id, cw) => LEFT_OUT[id] === true || !!LEFT_OUT[id]?.includes(cw.at);
 
-export const makerUrl = (s) => (s.facts ? s.facts.url : `https://keycap-archivist.com/maker/${s.maker.toLowerCase().replace(/\s+/g, '-')}/`);
+export const makerUrl = (s) => (s.facts ? s.facts.url : `https://keycap-archivist.com/maker/${s.maker.toLowerCase().replace(/[.’']/g, '').replace(/\s+/g, '-')}/`);
 /** Where that is. */
 export const makerSite = (s) => (s.facts ? `Where we found ${s.name}: ${new URL(s.facts.url).hostname.replace(/^www\./, '')}` : `See ${s.maker} in Keycap Archivist`);
 

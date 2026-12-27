@@ -45,7 +45,7 @@ import { rollColorway } from '../src/caps/colorways/roll.js';
 import { add, begin } from '../src/render/sdf.js';
 import { renderGeometry } from '../src/render/gbuffer.js';
 import { TIERS, hypeOf, marketOf, resale } from '../src/season/market.js';
-import { describe, colourFamily } from '../src/caps/caps.js';
+import { describe, colourFamily, makerUrl } from '../src/caps/caps.js';
 
 const ids = Object.keys(SCULPTS);
 
@@ -114,4 +114,16 @@ test('prices stay inside the range the research found', () => {
   const all = ORDER.slice(0, 400).flatMap((id) => COLORWAYS[id].slice(0, 30).map((cw) => hypeOf(id, cw.name).label));
   const share = (l) => all.filter((x) => x === l).length / all.length;
   assert.ok(Math.abs(share('Unloved') - 0.1) < 0.02 && Math.abs(share('Hyped') - 0.07) < 0.02);
+});
+
+test('Keycap Archivist maker URLs drop punctuation that 404s', () => {
+  assert.equal(makerUrl({ maker: 'B.o.B Handcraft' }), 'https://keycap-archivist.com/maker/bob-handcraft/');
+  assert.equal(makerUrl({ maker: 'shirouu.kaps' }), 'https://keycap-archivist.com/maker/shirouukaps/');
+  assert.equal(makerUrl({ maker: 'Gaia’s Creature' }), 'https://keycap-archivist.com/maker/gaias-creature/');
+  assert.equal(makerUrl({ maker: 'Ochre + Moss' }), 'https://keycap-archivist.com/maker/ochre-+-moss/');
+  assert.equal(makerUrl({ maker: 'rtg_caps_' }), 'https://keycap-archivist.com/maker/rtg_caps_/');
+  for (const id of ORDER) {
+    const slug = makerUrl(SCULPTS[id]).replace('https://keycap-archivist.com/maker/', '').slice(0, -1);
+    assert.doesNotMatch(slug, /[.’'\s]/, `${id}: ${SCULPTS[id].maker} -> ${slug}`);
+  }
 });
