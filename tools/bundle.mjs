@@ -122,7 +122,7 @@ for (const f of readdirSync(root, { withFileTypes: true })) {
   (asked ? took : left).push(name);
   if (asked) cpSync(join(root, name), join(fresh, name), { recursive: true });
 }
-for (const { name } of pages) for (const [, file] of read(fresh, name).matchAll(/(?:href|src)="([^"#?:]+)[^"]*"/g)) if (!existsSync(join(fresh, file))) stop(`${name} asks for ${file}, which is not there.`);
+for (const { name } of pages) for (const [, file] of read(fresh, name).matchAll(/(?:href|src)="([^"#?:]+)(?:[#?][^"]*)?"/g)) if (!existsSync(join(fresh, file))) stop(`${name} asks for ${file}, which is not there.`);
 
 writeFileSync(join(fresh, NOTE), `${JSON.stringify({ id, made: new Date().toISOString() })}\n`);
 rmSync(out, { recursive: true, force: true });
