@@ -216,12 +216,17 @@ export function menuScreens(game) {
         h('p', {}, 'Your look and your options stay as they are.'),
         h('div', { class: 'keys' }, key('Keep my progress', back, { id: 'keep', accent: true }), key('Reset all progress', game.forget, { id: 'forget' }))] };
     },
-    credits: () => ({ title: 'Credits', body: [
-      h('p', { class: 'big' }, 'Sculpts and names belong to their makers, who did not make or endorse this game.'),
-      h('p', {}, 'Prices and resale values are estimates based on the real hobby, and raffle odds are softened. Run sizes come from Keycap Archivist where it lists them.'),
-      h('p', {}, 'r/mechmarket and the MechMarket Discord are real, and have no part in this game. What\'s posted on them here is invented.'),
-      h('p', {}, h('i', { class: 'rolled' }), 'Caps marked with a small square have generated colorways that were never released.'),
-      h('p', {}, 'Look through ', h('a', { href: 'tray.html' }, 'the cap tray'), ' or ', h('a', { href: 'sets.html' }, 'the keycap sets'), '.')] }),
+    credits: () => {
+      const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+      return { title: 'Credits', body: [
+        h('p', { class: 'big' }, 'Sculpts and names belong to their makers, who did not make or endorse this game.'),
+        h('p', {}, 'Artisan details and run sizes come from ', ext('https://keycap-archivist.com/', 'Keycap Archivist'), ', ', ext('https://matrixzj.github.io', 'matrixzj'), ', ', ext('https://geekhack.org/', 'Geekhack'), ', ', ext('https://artisancollector.com/', 'Artisan Collector'), ', and pages linked on each cap\'s card. Keycap set details come from ', ext('https://matrixzj.github.io', 'matrixzj\'s keycap archive'), '.'),
+        h('p', {}, 'Switch names and force curves come from ', ext('https://github.com/ThereminGoat/force-curves', 'ThereminGoat'), ', ', ext('https://www.switchesdb.com', 'SwitchesDB'), ', ', ext('https://chart-studio.plotly.com/~haata', 'HaaTa'), ', and ', ext('https://github.com/bluepylons/Open-Switch-Curve-Meter', 'bluepylons'), '. Profile and stem dimensions reference ', ext('https://github.com/rsheldiii/KeyV2', 'KeyV2'), ', ', ext('https://github.com/riskable/keycap_playground', 'Keycap Playground'), ', ', ext('https://keycaps.info', 'keycaps.info'), ', ', ext('https://github.com/endeavoursc/cherry-mx-keycaps', 'cherry-mx-keycaps'), ', and ', ext('https://github.com/yatara-cc/z-butt-openscad', 'Z-Butt'), '.'),
+        h('p', {}, 'Free-to-use deskmat art is credited on each mat\'s card, including Cosmic Cliffs by NASA, ESA, CSA, and STScI (', ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ', changed for this game).'),
+        h('p', {}, 'Prices and resale values are estimates based on the real hobby, and raffle odds are softened. r/mechmarket and the MechMarket Discord are real, and have no part in this game. What\'s posted on them here is invented.'),
+        h('p', {}, h('i', { class: 'rolled' }), 'Caps marked with a small square have generated colorways that were never released.'),
+        h('p', {}, 'Look through ', h('a', { href: 'tray.html' }, 'the cap tray'), ' or ', h('a', { href: 'sets.html' }, 'the keycap sets'), '.')] };
+    },
   };
 
   // --- opening and closing them -----------------------------------------------------------------------

@@ -60,7 +60,8 @@ footer { grid-column: 1 / -1; padding: 18px 28px 22px; background: var(--panel);
 
 /* --- the cap tray ----------------------------------------------------------------- */
 .tray-page { display: grid; grid-template-columns: calc(var(--stage) + 80px) minmax(0, 1fr); grid-template-rows: 1fr auto; }
-.desk { position: sticky; top: 0; align-self: start; display: grid; gap: 14px; padding: 24px; }
+.tray-page footer { grid-column: 2; border-top: 2px solid color-mix(in srgb, var(--panel-ink) 12%, transparent); }
+.desk { grid-row: 1 / -1; position: sticky; top: 0; align-self: start; display: grid; gap: 14px; padding: 24px; }
 .desk .mat { display: grid; place-items: center; background: var(--mat-0) var(--mat-wide) center / 1440px 520px; }
 #stage { width: var(--stage); height: var(--stage); cursor: grab; touch-action: pan-y; }
 #stage:active { cursor: grabbing; }
