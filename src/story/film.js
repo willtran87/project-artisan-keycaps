@@ -61,8 +61,8 @@ const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = 
  */
 export { rgba };
 export class Camera {
-  constructor({ reel, R, crowd, look }, { kit, shape = 'wide', px }) {
-    Object.assign(this, { reel, R, crowd, kit, look, ...VIEWS[shape], wide: shape === 'wide', px, bags: new Map(), always: new Map(), t: 0, until: 0 });
+  constructor({ reel, R, crowd, look }, { kit, shape = 'wide', px, fromGate = false }) {
+    Object.assign(this, { reel, R, crowd, kit, look, fromGate, ...VIEWS[shape], wide: shape === 'wide', px, bags: new Map(), always: new Map(), t: 0, until: 0 });
     this.c = sheet(round(this.w * px), round(this.h * px));
     this.g = this.picture = this.c.getContext('2d', { alpha: false });
     this.nowhere = sheet(1, 1).getContext('2d');
@@ -321,7 +321,7 @@ export function openFilm({ h, key, kit, gate = false, onend, leave = (change) =>
     stage.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
     el.dataset.shape = shape;
     if (!reel || (camera && camera.wide === (shape === 'wide') && camera.px === px)) return;
-    camera = new Camera(reel, { kit, shape, px });
+    camera = new Camera(reel, { kit, shape, px, fromGate: gate });
     canvas.width = camera.c.width;
     canvas.height = camera.c.height;
     paint();
@@ -352,7 +352,12 @@ export function openFilm({ h, key, kit, gate = false, onend, leave = (change) =>
     if (playing || over || !reel) return;
     playing = true;
     el.classList.remove('waiting');
-    stage.querySelector('.film-gate')?.remove();
+    paint();
+    const gateEl = stage.querySelector('.film-gate');
+    if (gateEl) {
+      if (still()) gateEl.remove();
+      else { gateEl.classList.add('leaving'); setTimeout(() => gateEl.remove(), 800); }
+    }
     el.focus({ preventScroll: true });          // Tab goes on to Skip
     before = performance.now();
     requestAnimationFrame(step);
@@ -381,18 +386,30 @@ export function openFilm({ h, key, kit, gate = false, onend, leave = (change) =>
   const away = () => { const s = speaker(); if (document.hidden) { if (playing) s?.ctx.suspend(); } else { if (playing) s?.ctx.resume(); before = performance.now(); } };
 
   let asked = !gate;
-  function begin() { asked = true; el.onclick = null; el.querySelector('.film-gate')?.classList.add('going'); start(); }
+  function begin() {
+    if (asked) return;
+    asked = true;
+    el.querySelector('[data-key="film-go"]')?.setAttribute('aria-pressed', 'true');
+    start();
+  }
 
   stage.append(skip);
-  // A click will do as well, wherever it is but on Skip, which stays on top.
-  if (gate) { el.onclick = (e) => { if (!skip.contains(e.target)) { wake(); begin(); } }; el.classList.add('waiting'); skip.before(h('div', { class: 'film-gate' }, key(matchMedia('(pointer: coarse)').matches ? 'Tap to start' : 'Press any key', () => {}, { id: 'film-go', accent: true }))); }
+  // Only the button starts it on click; Skip stays on top.
+  if (gate) {
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    el.classList.add('waiting');
+    skip.before(h('div', { class: 'film-gate' },
+      h('div', { class: 'film-poster-wrap', 'aria-hidden': 'true' },
+        h('img', { class: 'film-poster', src: asset('bench-still.png'), alt: '' })),
+      key(coarse ? 'Tap to start' : 'Press any key', () => { wake(); begin(); }, { id: 'film-go', accent: true })));
+  }
   document.body.classList.add('filming');
   document.body.append(el);
   addEventListener('keydown', keys, { capture: true });
   addEventListener('resize', resized);
   document.addEventListener('visibilitychange', away);
   fit();
-  (el.querySelector('[data-key="film-go"]') ?? el).focus({ preventScroll: true });
+  el.focus({ preventScroll: true });
   if (volume()) music.ahead(0);
   load().then((r) => { if (over) return; reel = r; fit(); if (asked) start(); }).catch((e) => { console.warn('The film could not be loaded.', e); end(); });
 

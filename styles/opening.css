@@ -209,13 +209,13 @@
 /* --- moving parts --- */
 @media (prefers-reduced-motion: no-preference) {
   [data-scene="lights"] .fresh .place.there { animation: lightsout calc(6.4s * var(--tempo)) calc(3s * var(--tempo)) steps(4, jump-start) both; }
-  .typing { animation: dusk .25s .25s backwards; }                                        /* not at all if it's quick */
+  .typing, .boot-title { animation: dusk .25s .25s backwards; }                                        /* not at all if it's quick */
   .typing i::before { animation: tapped 1.5s .25s steps(1) infinite; }
   .typing i:nth-child(2)::before { animation-delay: .73s; }
   .typing i:nth-child(3)::before { animation-delay: .49s; }
   .typing i:nth-child(4)::before { animation-delay: 1.21s; }
   .typing i:nth-child(5)::before { animation-delay: .97s; }
-  .boot.up .typing { animation: dawn .15s both; }                                        /* before there is anything behind them */
+  .boot.up :is(.typing, .boot-title) { animation: dawn .15s both; }                                        /* before there is anything behind them */
   .fresh .given { animation: pushed calc(.9s * var(--tempo)) calc(1.2s * var(--tempo)) backwards cubic-bezier(.2, .8, .3, 1); }
   /* How long the words, the bubbles and the scene take. The scenes in src/opening.js and src/closing.js count on it, and --tempo is TEMPO in src/pace.js. */
   .story .word { animation: spoken calc(.45s * var(--tempo)) calc(var(--at) * var(--tempo)) backwards; }
@@ -260,10 +260,24 @@
 
 /* While the game loads: the same dark, and five keys that somebody is typing on. */
 .boot { display: grid; place-content: center; justify-items: center; color: #fff1e6; text-align: center; animation: none; }
-.typing { display: flex; gap: 12px; }
+.boot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 14% 18%, rgb(210 220 255 / .38) 99%, transparent),
+    radial-gradient(2px 2px at 28% 12%, rgb(210 220 255 / .24) 99%, transparent),
+    radial-gradient(2px 2px at 42% 24%, rgb(210 220 255 / .32) 99%, transparent),
+    radial-gradient(2px 2px at 63% 14%, rgb(210 220 255 / .38) 99%, transparent),
+    radial-gradient(2px 2px at 78% 22%, rgb(210 220 255 / .26) 99%, transparent),
+    radial-gradient(2px 2px at 88% 36%, rgb(210 220 255 / .34) 99%, transparent),
+    radial-gradient(2px 2px at 20% 42%, rgb(210 220 255 / .22) 99%, transparent),
+    radial-gradient(2px 2px at 72% 46%, rgb(210 220 255 / .28) 99%, transparent);
+}
+.boot-title { position: relative; font: 400 48px/1 Legend, sans-serif; letter-spacing: 3px; color: #fff1e6; text-shadow: 4px 4px 0 #2a123d; margin-bottom: 28px; }
+.typing { position: relative; display: flex; gap: 12px; }
 .typing i { --top: #fff1e6; --edge: #d9bfb8; position: relative; width: 40px; height: 48px; background: #7d6070; box-shadow: -4px 0 #7d6070, 4px 0 #7d6070, 0 4px #4d3a4c; }
 .typing i::before { content: ""; position: absolute; left: 0; top: -8px; width: 40px; height: 40px; background: var(--top); box-shadow: -4px 0 var(--edge), 4px 0 var(--edge), 0 4px var(--edge), 0 -4px var(--top); }
 .typing i:first-child { --top: #e8437b; --edge: #a92c5a; }
 .boot p { display: none; }
 .boot.broke p { display: block; padding: 0 24px; }
-.boot.broke .typing { display: none; }
+.boot.broke :is(.typing, .boot-title) { display: none; }
+.boot.broke::before { display: none; }
