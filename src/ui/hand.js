@@ -42,7 +42,7 @@ async function picture(view) {
 
 /** The stem somebody last chose. It is kept for the next cap that comes with it. */
 let wanted = 'mx';
-export const prefer = (stem) => { if (STEMS[stem]) wanted = stem; };
+export const prefer = (stem) => { if (Object.hasOwn(STEMS, stem)) wanted = stem; };
 
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 

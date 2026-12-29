@@ -574,7 +574,6 @@ function turnBack(S, by = RULES.weeks) {
   back(S.orders, 'due');
   back(S.mm.parcels, 'week');
   back(S.ics, 'week', 'opens');
-  back(S.checks, 'week');
   back([...S.caps, ...S.keysets, ...(S.helped ? [S.helped] : [])], 'week');
 }
 
@@ -598,7 +597,7 @@ export function nextSeason(S) {
   turnBack(S);
   const seed = seedAfter(S), before = S.makers, mine = [...S.caps, ...onTheWay(S).map((p) => p.cap)];
   S.been = [...new Set([...S.been, ...S.tour].reverse())].reverse();
-  Object.assign(S, { season: S.season + 1, seed, rng: seed | 0, week: 0, tour: tourOf(seed), banned: [], flips: {}, parted: {}, oldNews: [], news: null, stats: { ...NOTHING_YET } });
+  Object.assign(S, { season: S.season + 1, seed, rng: seed | 0, week: 0, tour: tourOf(seed), banned: [], flips: {}, parted: {}, oldNews: [], news: null, checks: [], stats: { ...NOTHING_YET } });
   // Colorways of seasons ago can be raffled again, but none that you have.
   S.seen = mine.map((c) => (c.cw.real === undefined ? c.name : `${c.sculpt}/${c.cw.real}`));
   S.makers = lineUp(S, before);
