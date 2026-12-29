@@ -59,7 +59,7 @@ function repliesFor(S, value, top) {
 /** What you asked about this week, if you did. */
 export const askedNow = (S) => S.checks.find((c) => c.week === S.week) ?? null;
 /** The one before that, whose answer is known by now. */
-export const askedLast = (S) => S.checks.filter((c) => c.week < S.week).at(-1) ?? null;
+export const askedLast = (S) => S.checks.filter((c) => c.week >= 1 && c.week < S.week).at(-1) ?? null;
 
 /** Show something of yours in the thread. It costs nothing, but one a week is polite. */
 export function askThread(S, it) {
@@ -76,7 +76,7 @@ export const wasRight = (c, r) => Math.abs(r.price - c.top) <= c.top * PC.near;
 
 /** How often somebody has been right so far. This week's answer isn't known yet. */
 export function recordOf(S, who) {
-  const past = S.checks.filter((c) => c.week < S.week).flatMap((c) => c.said.filter((r) => r.who === who).map((r) => wasRight(c, r)));
+  const past = S.checks.filter((c) => c.week >= 1 && c.week < S.week).flatMap((c) => c.said.filter((r) => r.who === who).map((r) => wasRight(c, r)));
   return { right: past.filter(Boolean).length, of: past.length };
 }
 

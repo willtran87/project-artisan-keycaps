@@ -995,7 +995,7 @@ const zoneCells = () => h('div', { class: 'tally' }, ((k) => h('div', { 'data-zo
 
 // --- meetup and the end ------------------------------------------------------------------------------------
 
-const hall = hallScreens({ get S() { return S; }, h, key, cx, wide, picture, badge, nameOf, made, ui, thock, look: playerLook, over: (kind, how = kind === 'dusk' ? aside() : {}) => go(kind, how.from ? () => { draw(); $('scene').firstElementChild?.classList.add('landed'); } : draw, how), redraw: () => draw(), redrawSide: () => redrawSide(), bigSeat: (cap, slot, one) => seatButton(cap, slot, one, 'table'), turntable, wholeBoard, capFigure, misfit, colour, presence, roll, thud, save, clout, desk, sets, cases: gear.cases,
+const hall = hallScreens({ get S() { return S; }, h, key, cx, wide, picture, badge, nameOf, made, ui, thock, look: playerLook, over: (kind, how = kind === 'dusk' ? aside() : {}) => go(kind, how.from ? () => { draw(); $('scene').firstElementChild?.classList.add('landed'); } : draw, how), redraw: () => draw(), redrawSide: () => redrawSide(), bigSeat: (cap, slot, one) => seatButton(cap, slot, one, 'table'), turntable, wholeBoard, capFigure, misfit, colour, presence, roll, thud, save, clout, desk, sets, cases: gear.cases, board: gear.board,
   met,
   /** The money you know you have. If you passed, the prize for it is there already, but nobody has told you. */
   purse: () => (ui.before ?? S).cash,

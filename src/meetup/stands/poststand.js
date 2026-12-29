@@ -2,12 +2,15 @@
 // and the shelf with parcels that nobody came for. closeup.js has the people behind them and the card beside them.
 // season.js knows what is in the post, and unclaimed.js has the rules for the shelf.
 
+import { LAYOUTS } from '../../gear/boards/boards.js';
 import { CASES } from '../../gear/cases.js';
 import { about as gearFacts } from '../../gear/deskgear.js';
+import { layoutArt } from '../../gear/gearart.js';
 import { burst } from '../../ui/motion.js';
 import { KEYSETS } from '../../gear/keysets/keysets.js';
 import { EVENTS, POST } from '../talk/sayings.js';
 import { addsTonight, canAdjust, canCollect, capById, collectPost, inPost, keepParcel } from '../../season/season.js';
+import { facts as setFacts, wornSet } from '../../season/setmarket.js';
 import { setClose } from '../../gear/keysets/setart.js';
 import { adds, capCard, parcelArt, thingCard } from './standparts.js';
 import { another, lineFor } from '../talk/talk.js';
@@ -24,10 +27,24 @@ export function setArt(id, css) {
 /** And of something for your desk. */
 function gearArt(play, item, css) {
   if (CASES[item.id]) return play.cases.box(item.id, [], css, round(css * 0.7));
-  const c = play.desk.shot(item, css, round(css * 0.7)), [w, tall] = [c.style.width, c.style.height].map(parseFloat);
+  let c;
+  if (LAYOUTS[item.id]) {
+    const l = LAYOUTS[item.id], width = Math.max(css, l.w * 2 + 8);
+    if (play.board) c = play.board(item.id, width);
+    else {
+      const own = wornSet(play.S);
+      c = layoutArt(l, setFacts(own), { width, shine: own.shine });
+      c.className = 'flat';
+      c.style.width = `${c.width}px`;
+      c.style.height = `${c.height}px`;
+    }
+  } else c = play.desk.shot(item, css, round(css * 0.7));
+  const [w, tall] = [c.style.width, c.style.height].map(parseFloat);
   if (w > css) Object.assign(c.style, { width: `${css}px`, height: `${round((tall * css) / w)}px` });      // a small keyboard on a phone
   return c;
 }
+
+const gearName = (id) => (LAYOUTS[id] ? `${LAYOUTS[id].name} keyboard` : (gearFacts(id) ?? CASES[id]).name);
 
 /** The counter. `wear(uid)` is the key that takes a cap to your own table, or null. */
 export function postCounter(play, { at, say, crew, changed, wear }) {
@@ -38,9 +55,9 @@ export function postCounter(play, { at, say, crew, changed, wear }) {
   function things() {
     const { fetched } = S.event;
     if (fetched) return [...fetched.caps.map((uid) => capById(S, uid)).filter(Boolean).map((cap) => ({ cap, name: cap.name })), ...fetched.sets.map((uid) => S.keysets.find((k) => k.uid === uid)).filter(Boolean).map((k) => plain(k, 'set', k.id, KEYSETS[k.id].name)),
-      ...fetched.gear.map((id) => plain(S.owned.find((g) => g.id === id) ?? { id }, 'gear', id, (gearFacts(id) ?? CASES[id]).name)), ...fetched.back.map(({ name, refund }) => ({ kind: 'lost', name, refund }))];
+      ...fetched.gear.map((id) => plain(S.owned.find((g) => g.id === id) ?? { id }, 'gear', id, gearName(id))), ...fetched.back.map(({ name, refund }) => ({ kind: 'lost', name, refund }))];
     const { caps, sets, gear } = inPost(S);
-    return [...caps.map((p) => (p.from === 'box' ? { kind: 'box', name: 'A blind box' } : { cap: p.cap, name: p.cap.name })), ...sets.map((o) => plain(o, 'set', o.set, KEYSETS[o.set].name)), ...gear.map((g) => plain(g, 'gear', g.id, (gearFacts(g.id) ?? CASES[g.id]).name))];
+    return [...caps.map((p) => (p.from === 'box' ? { kind: 'box', name: 'A blind box' } : { cap: p.cap, name: p.cap.name })), ...sets.map((o) => plain(o, 'set', o.set, KEYSETS[o.set].name)), ...gear.map((g) => plain(g, 'gear', g.id, gearName(g.id)))];
   }
   const art = (t, css, i) => (t.cap ? picture(t.cap, css) : t.kind === 'set' ? setArt(t.id, round(css * 0.9)) : t.kind === 'gear' ? gearArt(play, t.it, round(css * 1.1)) : parcelArt(h, i, round(css * 0.8), t.kind === 'lost'));
   function refresh() {

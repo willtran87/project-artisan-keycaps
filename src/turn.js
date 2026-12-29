@@ -19,7 +19,9 @@ $('stem').append(cap.controls);
 const option = (value, text) => Object.assign(document.createElement('option'), { value, textContent: text });
 
 const ids = [...MODELLED];
-let id = SCULPTS[asked.get('cap')] ? asked.get('cap') : ids[0];
+const validCap = (q) => typeof q === 'string' && Object.hasOwn(SCULPTS, q) && Object.hasOwn(COLORWAYS, q) && Array.isArray(COLORWAYS[q]) && COLORWAYS[q].length > 0;
+const askedCap = asked.get('cap');
+let id = validCap(askedCap) ? askedCap : ids[0];
 if (!ids.includes(id)) ids.unshift(id);
 const sculptOption = (i) => option(i, `${SCULPTS[i].name} (${SCULPTS[i].maker})`);
 $('sculpt').append(...ids.map(sculptOption));
@@ -40,11 +42,12 @@ function label(cw) {
 }
 
 function pick(next, n = 0) {
-  id = next;
+  id = validCap(next) ? next : ids[0];
+  const list = COLORWAYS[id], idx = Number.isInteger(n) && n >= 0 && n < list.length ? n : 0;
   $('sculpt').value = id;
-  $('colorway').replaceChildren(...COLORWAYS[id].map((cw, i) => option(i, label(cw))));
-  $('colorway').value = COLORWAYS[id][n] ? n : 0;
-  dress(n);
+  $('colorway').replaceChildren(...list.map((cw, i) => option(i, label(cw))));
+  $('colorway').value = idx;
+  dress(idx);
 }
 
 $('sculpt').onchange = (e) => pick(e.target.value);
